@@ -189,12 +189,13 @@ nav.tabs a:active svg{transform:scale(.9)}
 .ab-wa{background:var(--ink);color:#fff}
 body.detail nav.tabs,body.detail .fab{display:none}
 body.detail .abar{display:block}
-.gal2{display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.gal2{display:flex;flex-direction:column;gap:10px;padding-top:10px}
 .gview{position:relative;border-radius:18px;overflow:hidden}
 .gview .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gview .track::-webkit-scrollbar{display:none}
-.gview .ph2{flex:none;width:100%;height:240px;scroll-snap-align:center;background:#E5E7EB;color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:13px}
-.gview .gtop{top:12px;left:12px;right:12px}
+.gview .ph2{flex:none;width:100%;height:290px;scroll-snap-align:center;background:#E5E7EB;color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:13px}
+.gtop2{display:flex;justify-content:space-between;align-items:center}
+.gtop2 .rb{box-shadow:none;background:var(--soft)}
 .gdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.65);transition:all .2s}
 .gdots i.on{width:20px;border-radius:4px;background:#fff}
@@ -412,7 +413,7 @@ function renderCar(id){var c=CARS.filter(function(x){return x.id===id})[0];if(!c
  var sim=CARS.filter(function(x){return x.id!==c.id&&(x.cls===c.cls||Math.abs(x.price-c.price)<=30)}).slice(0,4);
  var star='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>';
  var h='<div class="wrap" style="display:flex;flex-direction:column;gap:22px;padding-bottom:20px">'
- +'<div class="gal2"><div class="gview"><div class="gtop"><button class="rb" aria-label="Geri" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rb'+(on?' on':'')+'" id="dStar" aria-label="Seçilmişlərə əlavə et" aria-pressed="'+on+'" onclick="favToggle('+c.id+');this.classList.toggle(\'on\')">'+star+'</button></div><div class="track" id="gtrack" onscroll="galSync()">'+PH.map(function(t,i){return '<button class="ph2" onclick="openViewer('+i+')" aria-label="Şəkli böyüt">'+t+'</button>'}).join('')+'</div><div class="gdots" id="gdots">'+PH.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>'
+ +'<div class="gal2"><div class="gtop2"><button class="rb" aria-label="Geri" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rb'+(on?' on':'')+'" id="dStar" aria-label="Seçilmişlərə əlavə et" aria-pressed="'+on+'" onclick="favToggle('+c.id+');this.classList.toggle(\'on\')">'+star+'</button></div><div class="gview"><div class="track" id="gtrack" onscroll="galSync()">'+PH.map(function(t,i){return '<button class="ph2" onclick="openViewer('+i+')" aria-label="Şəkli böyüt">'+t+'</button>'}).join('')+'</div><div class="gdots" id="gdots">'+PH.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>'
  +'<div class="thumbs">'+PH.map(function(t,i){return '<button class="th'+(i?'':' on')+'" onclick="galGo('+i+')" aria-label="Şəkil '+(i+1)+'">'+(i+1)+'</button>'}).join('')+'</div></div>'
  +'<div class="dh" style="padding-top:2px"><span class="tag" style="align-self:flex-start;background:#EEF2FF">'+c.cls+'</span><h1>'+carName(c)+', '+c.year+'</h1><div class="pr">'+c.price+' ₼ <small>/ gün</small></div></div>'
  +'<div class="specs">'+spec('tr','Sürətlər qutusu',c.tr)+spec('fuel','Yanacaq',c.fuel)+spec('year','Buraxılış ili',c.year)+spec('seats','Yer sayı',c.seats)+spec('eng','Mühərrik',c.eng)+spec('cls','Sinif',c.cls)+'</div>'
