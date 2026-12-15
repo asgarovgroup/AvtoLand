@@ -219,7 +219,7 @@ function route(keep){
  document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===v)});
  if(v==='car')renderCar(+m[1]);if(v==='fav')renderFav();if(v==='home')render();if(v==='menu'){if(!keep)langOpen=false;renderMenu()}if(v==='page')renderPage(pk);if(v==='admin')renderAdmin();
  if(!keep)window.scrollTo(0,v==='home'?homeY:0);onScroll()}
-function onScroll(){var f=document.querySelector('#v-home .foot');var on=$('v-home').classList.contains('on')&&$('cars').getBoundingClientRect().top<40&&!(f&&f.getBoundingClientRect().top<window.innerHeight-90);$('fab').classList.toggle('show',on)}
+function onScroll(){var f=document.querySelector('#v-home .foot');var on=$('v-home').classList.contains('on')&&$('cars').getBoundingClientRect().top<40&&!(f&&f.getBoundingClientRect().top<window.innerHeight);$('fab').classList.toggle('show',on)}
 window.addEventListener('hashchange',function(){route()});window.addEventListener('scroll',onScroll,{passive:true});
 FAV=FAV.filter(function(id){return CARS.some(function(c){return c.id===id})});try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}
 applyI18n();render();route();
