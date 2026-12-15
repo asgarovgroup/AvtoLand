@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"noCars":"Hələ elan yoxdur","noCarsP":"Tezliklə burada icarə şirkətlərinin avtomobilləri yerləşdiriləcək.",
 "foot.about":"Azərbaycanda avtomobil icarəsi şirkətlərini bir platformada birləşdiririk.","foot.group":"Asgarov Group layihəsi",
 "verified":"Yoxlanılmış şirkət","theme":"Tema","th.light":"Açıq","th.dark":"Tünd","th.auto":"Avtomatik",
 "cab.err":"Şirkət kodu və ya şifrə yanlışdır.","cab.blocked":"Şirkətin hesabı bloklanıb. Bizimlə əlaqə saxlayın.","cab.ok":"Xoş gəldiniz, {name}! Şirkət kabineti tezliklə istifadəyə veriləcək.",
@@ -31,6 +32,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"noCars":"Объявлений пока нет","noCarsP":"Скоро здесь появятся автомобили прокатных компаний.",
 "foot.about":"Объединяем компании по аренде автомобилей в Азербайджане на одной платформе.","foot.group":"Проект Asgarov Group",
 "verified":"Проверенная компания","theme":"Тема","th.light":"Светлая","th.dark":"Тёмная","th.auto":"Авто",
 "cab.err":"Неверный код компании или пароль.","cab.blocked":"Аккаунт компании заблокирован. Свяжитесь с нами.","cab.ok":"Добро пожаловать, {name}! Кабинет компании скоро будет доступен.",
@@ -62,6 +64,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"noCars":"No listings yet","noCarsP":"Cars from rental companies will appear here soon.",
 "foot.about":"We bring car rental companies in Azerbaijan together on one platform.","foot.group":"An Asgarov Group project",
 "verified":"Verified company","theme":"Theme","th.light":"Light","th.dark":"Dark","th.auto":"Auto",
 "cab.err":"Incorrect company code or password.","cab.blocked":"This company account has been blocked. Please contact us.","cab.ok":"Welcome, {name}! The company account will be available soon.",

@@ -68,6 +68,7 @@ function renderAdmin(){
    +'<div class="arow"><span>Avtomobil</span><b>'+carsOf(c.id)+'</b></div>'
    +'<div class="abtns"><button class="abtn" onclick="admForm(\''+c.id+'\')">Düzəliş et</button><button class="abtn" onclick="admCopy(\''+c.id+'\')">'+(AD.flash===c.id?'Kopyalandı ✓':'Girişi kopyala')+'</button><a class="abtn" href="'+credWa(c)+'" target="_blank" rel="noopener">WhatsApp</a><button class="abtn" onclick="admToggle(\''+c.id+'\')">'+(c.active?'Blokla':'Aktivləşdir')+'</button><button class="abtn red" onclick="admDel(\''+c.id+'\')">'+(AD.confirm===c.id?'Silinsin? Təsdiqlə':'Sil')+'</button></div></div>'}).join('')||'<p class="count">Hələ şirkət yoxdur.</p>'}
  else{
+  if(!ALL_CARS.length)h+='<p class="count">Hələ avtomobil yoxdur.</p>';
   h+=ALL_CARS.map(function(c){var co=coById(c.co),hid=DB.hidden.indexOf(c.id)>=0,st=!co?'Şirkət silinib':!co.active?'Şirkət bloklanıb':hid?'Gizlədilib':'Saytda';
    return '<div class="acard'+(st==='Saytda'?'':' off')+'"><h4>'+esc(carName(c))+', '+c.year+'<span class="badge'+(st==='Saytda'?'':' off')+'">'+st+'</span></h4><div class="arow"><span>Şirkət</span><b>'+esc(co?co.name:'—')+'</b></div><div class="arow"><span>Qiymət</span><b>'+money(c.price)+' / gün</b></div><div class="abtns"><a class="abtn" href="#/avto/'+c.id+'">Bax</a><button class="abtn" onclick="admCar('+c.id+')">'+(hid?'Saytda göstər':'Gizlət')+'</button></div></div>'}).join('')}
  $('v-admin').innerHTML=h+'</div>'}
