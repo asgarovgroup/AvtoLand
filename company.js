@@ -1,0 +1,93 @@
+/* AvtoLand.az — şirkət səhifəsi və şirkət kabineti */
+var IC={phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+ plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ cam:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>'};
+function digits(x){return String(x||'').replace(/\D/g,'')}
+function findCo(id){return DB.companies.filter(function(c){return c.id===id})[0]||(typeof DEMO_CO!=='undefined'&&DEMO?DEMO_CO.filter(function(c){return c.id===id})[0]:null)}
+
+/* ---------- ŞİRKƏT SƏHİFƏSİ ---------- */
+function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.hash='#/';return}
+ var cars=CARS.filter(function(c){return c.co===id}),tel=digits(co.phone),wa=digits(co.wa)||tel;
+ var h='<div class="wrap" style="display:flex;flex-direction:column;gap:18px;padding-bottom:24px">'
+ +'<div class="gtop2"><button class="rb" aria-label="'+t('back')+'" onclick="goBack()">'+IC.back+'</button></div>'
+ +'<div class="cohero"><span class="coav">'+esc2(co.name.charAt(0))+'</span><h1>'+esc2(co.name)+'</h1><p>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(cars.length)+'</p>'
+ +(co.about?'<p class="coabout">'+esc2(co.about)+'</p>':'')
+ +'<div class="coact">'
+ +(tel?'<a class="ab-call" href="tel:+'+tel+'">'+IC.phone+t('call')+'</a>':'')
+ +'<a class="ab-wa" href="https://wa.me/'+wa+'?text='+encodeURIComponent(t('wa.co'))+'" target="_blank" rel="noopener">'+WA_SVG+'WhatsApp</a>'
+ +'</div>'
+ +(co.addr?'<a class="comap" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(co.addr+', Azərbaycan')+'" target="_blank" rel="noopener">'+IC.pin+t('map')+'</a>':'')
+ +'</div>'
+ +'<h2 class="h2 rac">'+U(t('coCars'))+'</h2>'
+ +(cars.length?'<div class="grid">'+cars.map(carHTML).join('')+'</div>':'<p class="count" style="text-align:center;padding:24px 0">'+t('noCoCars')+'</p>')
+ +'</div>';
+ $('v-co').innerHTML=h}
+
+/* ---------- ŞİRKƏT KABİNETİ ---------- */
+var CB={tab:'cars',form:null,photos:[],msg:'',ok:false,confirm:null};
+function cabCo(){var id=null;try{id=sessionStorage.getItem('al_co')}catch(e){}var c=id&&DB.companies.filter(function(x){return x.id===id})[0];return c&&c.active?c:null}
+function cabOut(){try{sessionStorage.removeItem('al_co')}catch(e){}CB={tab:'cars',form:null,photos:[],msg:'',ok:false,confirm:null};renderCab()}
+function myCars(co){return DB.cars.filter(function(c){return c.co===co.id})}
+function saveDB2(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){return false}syncData();return true}
+function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap'),d=$('cabDash');if(!lw||!d)return;
+ if(!co){lw.style.display='';d.style.display='none';d.innerHTML='';return}
+ lw.style.display='none';d.style.display='';
+ var cars=myCars(co),act=cars.filter(function(c){return c.status==='active'}).length,pen=cars.filter(function(c){return c.status==='pending'}).length,busy=cars.filter(function(c){return c.busy}).length;
+ var h='<div class="dhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLowerCase()+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
+ +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'
+ +'<div class="anote">'+t('d.localNote')+'</div>';
+ if(CB.form){h+=carForm(co)}
+ else{
+  h+='<div class="seg" style="grid-template-columns:1fr 1fr"><button class="'+(CB.tab==='cars'?'on':'')+'" onclick="CB.tab=\'cars\';CB.msg=\'\';renderCab()">'+t('d.cars')+'</button><button class="'+(CB.tab==='profile'?'on':'')+'" onclick="CB.tab=\'profile\';CB.msg=\'\';renderCab()">'+t('d.profile')+'</button></div>';
+  if(CB.msg)h+='<p class="cabmsg'+(CB.ok?' ok':'')+'" style="display:block;margin:0">'+esc2(CB.msg)+'</p>';
+  if(CB.tab==='cars'){
+   h+='<button class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="openCarForm(\'new\')">'+IC.plus+t('d.add')+'</button>';
+   h+=cars.length?cars.slice().reverse().map(function(c){var st=c.status==='active'?'<span class="badge">'+t('d.active')+'</span>':c.status==='rejected'?'<span class="badge off">'+t('d.rejected')+'</span>':'<span class="badge pend">'+t('d.pending')+'</span>';
+    return '<div class="acard dcar"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':IC.cam)+'</span><span style="flex:1;min-width:0"><b>'+esc2(carName(c))+', '+c.year+'</b><small>'+money(c.price)+' / '+t('perDay')+'</small></span>'+st+'</div>'
+    +'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button><button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div></div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
+  }else{
+   h+='<form class="acard" onsubmit="return saveProfile(this)">'
+   +fld2(t('phone'),'phone',co.phone,'type="tel" placeholder="+994 50 000 00 00"')
+   +fld2('WhatsApp','wa',co.wa,'type="tel" placeholder="+994 50 000 00 00"')
+   +fld2(t('p.addr'),'addr',co.addr,'maxlength="80"')
+   +'<label class="afield">'+t('p.about')+'<textarea class="inp ta" name="about" maxlength="300" rows="4">'+esc2(co.about||'')+'</textarea></label>'
+   +'<button class="btn-main" type="submit">'+t('d.save')+'</button></form>';
+  }
+ }
+ d.innerHTML=h}
+function fld2(label,name,val,extra){return '<label class="afield">'+label+'<input class="inp" name="'+name+'" value="'+esc2(val||'')+'" '+(extra||'')+'></label>'}
+function sel2(label,name,opts,val,lab){return '<label class="afield">'+label+'<select class="inp" name="'+name+'">'+opts.map(function(o){return '<option value="'+esc2(o)+'"'+(String(o)===String(val)?' selected':'')+'>'+esc2(lab?lab(o):o)+'</option>'}).join('')+'</select></label>'}
+function clean2(x){return String(x||'').replace(/[<>"'`]/g,'').trim()}
+function saveProfile(f){var co=cabCo();if(!co)return false;var e=f.elements;co.phone=clean2(e.phone.value);co.wa=clean2(e.wa.value);co.addr=clean2(e.addr.value)||'Bakı';co.about=clean2(e.about.value);
+ CB.ok=saveDB2();CB.msg=CB.ok?t('f.saved'):t('f.full');renderCab();return false}
+function toggleBusy(id){var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;c.busy=!c.busy;saveDB2();renderCab()}
+function delCar(id){if(CB.confirm!==id){CB.confirm=id;renderCab();return}DB.cars=DB.cars.filter(function(x){return x.id!==id});CB.confirm=null;saveDB2();renderCab()}
+function openCarForm(id){CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
+function carForm(co){var c=CB.form==='new'?{brand:'Toyota',model:'',year:new Date().getFullYear(),cls:'Sedan',tr:'Avtomat',fuel:'Benzin',seats:5,eng:'',price:'',dep:100,age:21,exp:2,km:250,del:false}:DB.cars.filter(function(x){return x.id===CB.form})[0];
+ var yrs=[];for(var y=new Date().getFullYear()+1;y>=2005;y--)yrs.push(y);
+ return '<form class="acard new" onsubmit="return saveCar(this)"><h4>'+(CB.form==='new'?t('d.newCar'):t('d.editCar'))+'</h4>'
+ +'<div class="afield">'+t('f.photos')+'<div class="pstrip" id="pstrip">'+photoStrip()+'</div></div>'
+ +'<div class="two">'+sel2(t('f.brand'),'brand',BRANDS.map(function(b){return b.n}),c.brand)+fld2(t('f.model'),'model',c.model,'maxlength="30" placeholder="Camry"')+'</div>'
+ +'<div class="two">'+sel2(t('year'),'year',yrs,c.year)+fld2(t('priceDayCur'),'price',c.price,'type="number" inputmode="numeric" min="1"')+'</div>'
+ +'<div class="two">'+sel2(t('class'),'cls',CLASSES,c.cls,vv)+sel2(t('trans'),'tr',TRANS,c.tr,vv)+'</div>'
+ +'<div class="two">'+sel2(t('fuel'),'fuel',['Benzin','Dizel','Hibrid','Elektrik','Qaz'],c.fuel,vv)+sel2(t('seats'),'seats',[2,4,5,7,8,9],c.seats)+'</div>'
+ +'<div class="two">'+fld2(t('eng'),'eng',c.eng,'maxlength="10" placeholder="2.0 L"')+fld2(t('dep')+', ₼','dep',c.dep,'type="number" inputmode="numeric" min="0"')+'</div>'
+ +'<div class="two">'+fld2(t('minAge'),'age',c.age,'type="number" inputmode="numeric" min="18"')+fld2(t('exp'),'exp',c.exp,'type="number" inputmode="numeric" min="0"')+'</div>'
+ +'<div class="two">'+fld2(t('km')+', '+t('u.km'),'km',c.km,'type="number" inputmode="numeric" min="0"')+sel2(t('del'),'del',['1','0'],c.del?'1':'0',function(o){return o==='1'?t('yes'):t('no')})+'</div>'
+ +(CB.msg?'<p class="cabmsg" style="display:block;margin:0">'+esc2(CB.msg)+'</p>':'')
+ +'<div class="abtns"><button class="abtn blue" type="submit">'+t('d.save')+'</button><button class="abtn" type="button" onclick="CB.form=null;CB.msg=\'\';CB.photos=[];renderCab()">'+t('d.cancel')+'</button></div></form>'}
+function photoStrip(){return CB.photos.map(function(p,i){return '<span class="pth"><img alt="" src="'+p+'"><button type="button" aria-label="'+t('d.del')+'" onclick="CB.photos.splice('+i+',1);$(\'pstrip\').innerHTML=photoStrip()">×</button></span>'}).join('')
+ +(CB.photos.length<6?'<label class="padd">'+IC.cam+'<small>'+t('f.addPhoto')+'</small><input type="file" accept="image/*" multiple hidden onchange="addPhotos(this)"></label>':'')}
+function addPhotos(inp){var files=[].slice.call(inp.files||[]).slice(0,6-CB.photos.length);var left=files.length;if(!left)return;
+ files.forEach(function(f){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var M=1000,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h));var cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+   if(CB.photos.length<6)CB.photos.push(cv.toDataURL('image/jpeg',.72));if(--left===0)$('pstrip').innerHTML=photoStrip()};im.onerror=function(){if(--left===0)$('pstrip').innerHTML=photoStrip()};im.src=rd.result};rd.readAsDataURL(f)});inp.value=''}
+function saveCar(f){var co=cabCo();if(!co)return false;var e=f.elements,num=function(n,d){var v=parseInt(e[n].value,10);return isNaN(v)?d:v};
+ var d={brand:e.brand.value,model:clean2(e.model.value),year:num('year',2020),cls:e.cls.value,tr:e.tr.value,fuel:e.fuel.value,seats:num('seats',5),eng:clean2(e.eng.value),price:num('price',0),dep:num('dep',0),age:num('age',21),exp:num('exp',0),km:num('km',0),del:e.del.value==='1',photos:CB.photos.slice()};
+ if(!d.model||!d.price){CB.msg=t('f.req');renderCab();return false}
+ var c;if(CB.form==='new'){c={id:Date.now(),co:co.id,status:'pending',busy:false,created:Date.now()};DB.cars.push(c)}else{c=DB.cars.filter(function(x){return x.id===CB.form})[0];if(c.status==='rejected')c.status='pending'}
+ for(var k in d)c[k]=d[k];
+ var wasNew=CB.form==='new';
+ if(!saveDB2()){CB.msg=t('f.full');if(wasNew)DB.cars.pop();renderCab();return false}
+ CB.form=null;CB.photos=[];CB.ok=true;CB.msg=wasNew?t('f.sent'):t('f.saved');renderCab();return false}

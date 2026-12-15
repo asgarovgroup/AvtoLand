@@ -4,8 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>AvtoLand.az — avtomobil icarəsi platforması</title>
+<meta name="description" content="AvtoLand.az — Azərbaycanda avtomobil icarəsi şirkətləri bir platformada. Avtomobilləri qiymət, marka və sinfə görə müqayisə edin, şirkətlə birbaşa WhatsApp ilə əlaqə saxlayın.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AvtoLand">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AvtoLand.az">
+<meta property="og:title" content="AvtoLand.az — avtomobil icarəsi">
+<meta property="og:description" content="Azərbaycanda avtomobil icarəsi şirkətləri bir platformada.">
+<meta property="og:image" content="https://asgarovgroup.github.io/AvtoLand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://asgarovgroup.github.io/AvtoLand/">
+<meta property="og:locale" content="az_AZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asgarovgroup.github.io/AvtoLand/og.png">
 <meta name="theme-color" content="#ffffff" id="tc">
 <script>(function(){var t="light";try{t=localStorage.getItem("theme")||"light"}catch(e){}var d=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");if(d)document.getElementById("tc").content="#0D0F14";var sp=0;try{sp=!sessionStorage.getItem("al_sp")}catch(e){}if(sp){r.classList.add("splash");document.getElementById("tc").content="#1D4ED8"}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,7 +387,7 @@ html.splash body{overflow:hidden}
 .brow .bn{display:flex;flex-direction:column;align-items:flex-start}
 .bback{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:14px;font-weight:600;color:var(--blue);padding:4px 0}
 .bhead{display:flex;align-items:center;gap:12px;padding:4px 0 2px}.bhead b{display:block;font-size:18px;font-weight:600}.bhead small{display:block;font-size:12px;color:var(--mute)}
-.sheet-r{z-index:32;transform:translateX(100%)}.sheet-r.on{transform:none}
+.sheet-r{z-index:32;transform:translateX(100vw);visibility:hidden;transition:transform .4s cubic-bezier(.22,.61,.36,1),visibility 0s .4s}.sheet-r.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.22,.61,.36,1),visibility 0s}
 .mback{width:38px;height:38px;box-shadow:none;background:var(--soft);margin-right:-2px}
 .ctag{flex:none;background:var(--tint);color:var(--blue);font-size:14px;font-weight:600;letter-spacing:1.5px;padding:8px 15px;border-radius:10px;border:1px solid rgba(29,78,216,.18)}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -410,6 +427,33 @@ html.splash body{overflow:hidden}
 nav.tabs{border-top:1px solid var(--line)}
 .fabout{margin:0;max-width:280px;font-size:12px;line-height:1.5;color:var(--mute)}
 .bsubt2{font-size:10.5px;line-height:1.35;color:var(--mute);max-width:260px;text-wrap:balance}
+#cabDash{display:flex}
+.phimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gview .ph2 img,.th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.th{overflow:hidden;padding:0}
+.vimg.hasimg{aspect-ratio:auto;background:none}.vimg img{width:100%;height:auto;display:block}
+.busyb{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:999px;background:rgba(11,11,15,.72);color:#fff;font-size:10px;font-weight:600}
+.busynote{margin-top:-8px;padding:10px 14px;border-radius:12px;background:#FEF3C7;color:#92400E;font-size:13px;line-height:1.45}
+.report{align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);padding:6px 10px}
+.colg{font-family:Montserrat,sans-serif;font-weight:700;font-size:20px;color:#fff!important;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),#1D4ED8!important}
+.cohero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 16px;border:1px solid var(--line);border-radius:20px}
+.coav{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:28px;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),#1D4ED8;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 6px rgba(23,63,180,.22);flex:none}
+.coav.sm{width:44px;height:44px;border-radius:13px;font-size:20px}
+.cohero h1{margin:6px 0 0;font-size:20px;font-weight:600}.cohero p{margin:0;font-size:13px;color:var(--mute)}
+.cohero .coabout{color:var(--ink2);font-size:14px;line-height:1.5;margin-top:4px}
+.coact{display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap}
+.comap{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--blue);margin-top:4px}
+.dhead{display:flex;align-items:center;gap:12px}.dhead b{display:block;font-size:17px;font-weight:600}.dhead small{display:block;font-size:12px;color:var(--mute)}
+.dcrow{display:flex;align-items:center;gap:12px}.dcrow b{display:block;font-size:14px;font-weight:600}.dcrow small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.dthumb{width:64px;height:48px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--mute);flex:none}.dthumb img{width:100%;height:100%;object-fit:cover}
+.badge.pend{background:#FEF3C7;color:#92400E}
+.pstrip{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pth{position:relative;width:76px;height:58px;border-radius:10px;overflow:hidden}.pth img{width:100%;height:100%;object-fit:cover}
+.pth button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:1}
+.padd{width:76px;height:58px;border-radius:10px;border:1.5px dashed var(--blue);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.padd small{font-size:9px;font-weight:600}
+.ta{height:auto;padding:10px 14px;resize:vertical;font-size:15px}
+select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.pcount{display:inline-flex;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DC2626;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;margin-left:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -480,12 +524,14 @@ nav.tabs{border-top:1px solid var(--line)}
 <a class="reg" href="#/menyu/qeydiyyat"><span class="hico" style="width:40px;height:40px;border-radius:12px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="flex:1"><b data-i="reg.b"></b><small data-i="reg.s"></small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
 <a class="adminlink" href="#/admin">Admin</a>
 </div>
+<div class="wrap" id="cabDash" style="display:none;padding-top:16px;padding-bottom:24px;flex-direction:column;gap:14px"></div>
 </section>
 
 <!-- MENYU -->
 <section class="view" id="v-menu"></section>
 <section class="view" id="v-page"></section>
 <section class="view" id="v-admin"></section>
+<section class="view" id="v-co"></section>
 </div>
 
 <button class="fab" id="fab" onclick="openSheet('filter')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i="filters"></span></button>
@@ -541,8 +587,9 @@ nav.tabs{border-top:1px solid var(--line)}
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=39"></script>
-<script src="app.js?v=39"></script>
-<script src="admin.js?v=39"></script>
+<script src="i18n.js?v=41"></script>
+<script src="app.js?v=41"></script>
+<script src="admin.js?v=41"></script>
+<script src="company.js?v=41"></script>
 </body>
 </html>
