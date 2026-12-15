@@ -66,6 +66,16 @@ function coOf(id){for(var i=0;i<COMPANIES.length;i++)if(COMPANIES[i].id===id)ret
 function carName(c){return c.brand+' '+c.model}
 function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1)}
 
+/* ---------- REKLAM SLAYDERİ ---------- */
+/* Reklam əlavə etmək üçün: {img:'şəkil.jpg', href:'https://...'} — boşdursa öz reklam slaydımız göstərilir */
+var ADS=[];
+var adTimer=null,adIdx=0,adHold=false;
+function renderAds(){var sl=ADS.length?ADS.map(function(a){return '<a class="banner adimg" href="'+a.href+'" target="_blank" rel="noopener"><img src="'+a.img+'" alt=""><span class="adlbl" data-i="ad.tag"></span></a>'}):['<a class="banner" href="#/menyu/reklam"><span class="adlbl" data-i="ad.tag"></span><h2 data-ih="ad.h"></h2><span class="btn-dark" data-i="ad.btn"></span></a>'];
+ $('adtrack').innerHTML=sl.join('');$('addots').innerHTML=sl.length>1?sl.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join(''):'';
+ clearInterval(adTimer);if(sl.length>1){adTimer=setInterval(function(){if(adHold||!$('v-home').classList.contains('on'))return;var tr=$('adtrack'),n=tr.children.length;adIdx=(Math.round(tr.scrollLeft/tr.clientWidth)+1)%n;tr.scrollTo({left:adIdx*tr.clientWidth,behavior:'smooth'})},5000);
+  var tr=$('adtrack');tr.addEventListener('touchstart',function(){adHold=true},{passive:true});tr.addEventListener('touchend',function(){setTimeout(function(){adHold=false},3000)},{passive:true})}}
+function adSync(){var tr=$('adtrack'),i=Math.round(tr.scrollLeft/tr.clientWidth);document.querySelectorAll('#addots i').forEach(function(d,k){d.classList.toggle('on',k===i)})}
+
 /* ---------- KATALOQ ---------- */
 function filtered(st){st=st||S;var r=CARS.filter(function(c){
  if(st.companies.length&&st.companies.indexOf(c.co)<0)return false;
@@ -263,6 +273,6 @@ function route(keep){
 function onScroll(){var f=document.querySelector('#v-home .foot');var on=$('v-home').classList.contains('on')&&$('cars').getBoundingClientRect().top<40&&!(f&&f.getBoundingClientRect().top<window.innerHeight);$('fab').classList.toggle('show',on)}
 window.addEventListener('hashchange',function(){route()});window.addEventListener('scroll',onScroll,{passive:true});
 FAV=FAV.filter(function(id){return CARS.some(function(c){return c.id===id})});try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}
-applyI18n();render();route();
+renderAds();applyI18n();render();route();
 (function(){var r=document.documentElement,sp=$('splash');if(!r.classList.contains('splash')||!sp)return;try{sessionStorage.setItem('al_sp','1')}catch(e){}
  setTimeout(function(){sp.classList.add('hide');setTimeout(function(){r.classList.remove('splash');applyTheme()},420)},1150)})();
