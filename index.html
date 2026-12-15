@@ -2,161 +2,326 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<title>AvtoLand.az — avtomobil icarəsi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AvtoLand.az — avtomobil icarəsi platforması</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#ffffff;overflow:hidden;overscroll-behavior:none}
-a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E40AF}
-.ns{scrollbar-width:none}.ns::-webkit-scrollbar{display:none}
-main>*{flex-shrink:0}
-main{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-[hidden]{display:none!important}
+:root{--blue:#1D4ED8;--ink:#0B0B0F;--mute:#6B7280;--line:#E5E7EB;--soft:#F3F4F6;--nav:64px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input,select{font:inherit}
+.app{max-width:480px;margin:0 auto;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:8px 16px 4px}
+.logo{justify-self:center;font-family:Montserrat,sans-serif;font-size:25px;line-height:1;letter-spacing:.3px}
+.logo b{font-weight:600;letter-spacing:1.5px;margin-right:-1.5px}.logo span{font-weight:300;color:var(--blue)}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .2s}
+.icon-btn:active{background:var(--soft)}
+.wrap{padding:0 20px}
+.stack{display:flex;flex-direction:column;gap:28px;padding-top:12px}
+.banner{height:230px;border-radius:20px;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 24px;transition:transform .2s}
+.banner:active{transform:scale(.99)}
+.tag{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--blue);background:#fff;padding:4px 8px;border-radius:6px}
+.banner h2{margin:0;font-size:22px;font-weight:700;line-height:1.25}
+.btn-dark{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;transition:opacity .2s,transform .2s}
+.btn-dark:active{transform:scale(.98);opacity:.9}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row-head h3{margin:0;font-size:17px;font-weight:700}
+.row-head a{font-size:13px;font-weight:600;color:var(--blue)}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.co{flex:none;width:112px;border-radius:14px;background:var(--soft);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1.5px solid transparent;position:relative;transition:border-color .2s,background .2s;scroll-snap-align:start}
+.co .lg{width:44px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue)}
+.co b{font-size:12px;font-weight:600}.co small{font-size:10px;color:var(--mute)}
+.co.sel{border-color:var(--blue);background:#EEF2FF}
+.co .ck{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--blue);display:none;align-items:center;justify-content:center}
+.co.sel .ck{display:flex}
+.search{display:flex;gap:8px}
+.sfield{flex:1;min-width:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line);border-radius:12px;text-align:left;transition:border-color .2s}
+.sfield:active{border-color:var(--ink)}
+.sfield small{display:block;font-size:10px;color:var(--mute)}
+.sfield span{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbtn{flex:none;width:48px;height:48px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative}
+.dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#3B82F6;border:1.5px solid var(--ink);display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:#EEF2FF;color:var(--blue);font-size:12px;font-weight:600}
+.chip button{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip button:active{background:#DBE4FF}
+.clear{font-size:12px;font-weight:600;color:var(--mute);height:32px;padding:0 6px}
+.count{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.car{border-radius:14px;background:var(--soft);overflow:hidden;display:flex;flex-direction:column;animation:fade .3s ease}
+.car .ph{height:112px;background:#E5E7EB;color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:11px;position:relative}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.heart:active{transform:scale(.88)}
+.heart.on svg{fill:#E11D48;stroke:#E11D48}
+.car .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.car .cl{font-size:10px;font-weight:600;color:var(--blue)}
+.car .nm{font-size:14px;font-weight:700}
+.car .mt{font-size:11px;color:var(--mute)}
+.car .co2{font-size:11px;color:var(--mute)}
+.car .pr{margin-top:4px;font-size:15px;font-weight:700}.car .pr small{font-size:11px;font-weight:400;color:var(--mute)}
+.empty{text-align:center;padding:40px 20px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:12px}
+.empty .ic{width:64px;height:64px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.empty h4{margin:0;color:var(--ink);font-size:16px;font-weight:700}
+.empty p{margin:0;font-size:13px;line-height:1.5}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ECEEF2;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:var(--mute);transition:color .2s}
+nav.tabs a svg{stroke:currentColor;transition:transform .2s}
+nav.tabs a.on{color:var(--blue);font-weight:600}
+nav.tabs a:active svg{transform:scale(.9)}
+.fab{position:fixed;z-index:15;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);right:max(16px,calc(50% - 224px));height:40px;display:flex;align-items:center;gap:6px;padding:0 15px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(11,11,15,.25);transform:translateY(90px);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none}
+.fab.show{transform:none;opacity:1;pointer-events:auto}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(11,11,15,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:31;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;max-height:88vh;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.sheet .grab{align-self:center;width:40px;height:4px;border-radius:2px;background:#D1D5DB;margin:10px 0 4px}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 8px}
+.sh-head h3{margin:0;font-size:18px;font-weight:700}
+.x{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.sh-body{overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
+.sh-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #F0F1F4}
+.btn-line{height:50px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.btn-main{height:50px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.lbl{font-size:13px;font-weight:700;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
+.seg button{height:38px;border-radius:9px;font-size:13px;font-weight:500;transition:background .2s}
+.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;transition:all .2s}
+.pick button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.inp{height:48px;width:100%;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+.inp:focus{border-color:var(--ink)}
+.cap{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mute)}
+.blist{display:flex;flex-direction:column}
+.brow{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #F0F1F4;text-align:left;width:100%}
+.brow .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid #C9CDD5;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.brow.on .bx{background:var(--ink);border-color:var(--ink)}
+.brow span{flex:1;font-size:15px;font-weight:500}.brow small{color:var(--mute);font-size:12px}
+.side{position:fixed;z-index:31;top:0;bottom:0;right:0;width:min(330px,88vw);background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:calc(10px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.side.on{transform:none}
+.mitem{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid #F0F1F4;font-size:15px;font-weight:500}
+.mitem .mi{width:36px;height:36px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.mitem .ar{margin-left:auto}
+.mitem:active{opacity:.6}
+.lang{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
+.lang button{height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600}
+.lang button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h3{margin:0;font-size:18px;font-weight:700}.card p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;color:#374151}
+.page-title{margin:4px 0 0;font-size:22px;font-weight:700}
 </style>
 </head>
 <body>
-<div style="position: fixed; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 480px; margin: 0 auto; background: #ffffff; color: #0B0B0F; font-family: Montserrat, sans-serif; font-weight: 300; letter-spacing: 0.3px; display: flex; flex-direction: column; overflow: hidden">
+<div class="app">
 
-<header style="flex: none; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; padding: 2px 16px">
-<span aria-hidden="true"></span>
-<span style="justify-self: center; display: flex; flex-direction: column; align-items: stretch; gap: 6px"><span style="font-family: Montserrat, sans-serif; font-size: 25px; line-height: 1"><span style="font-weight: 600; letter-spacing: 1.5px; margin-right: -1.5px">AVTO</span><span style="font-weight: 300; color: #1D4ED8">LAND.AZ</span></span></span>
-<button aria-label="Menyu" onclick="openMenu()" style="justify-self: end; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; padding: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<!-- ANA SƏHİFƏ -->
+<section class="view on" id="v-home">
+<header>
+<span></span>
+<a class="logo" href="#/" aria-label="AvtoLand.az ana səhifə"><b>AVTO</b><span>LAND.AZ</span></a>
+<button class="icon-btn" aria-label="Menyu" onclick="openSide()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
-
-<main class="ns" onscroll="onMainScroll(this)" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; padding: 6px 0 28px">
-
-<div style="padding: 0 20px">
-<a href="#top" aria-label="Reklam yeri: şirkətinizin reklamını yerləşdirin" style="height: 230px; border-radius: 20px; background: #1D4ED8; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 0 24px; box-sizing: border-box">
-<span style="font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: #1D4ED8; background: #ffffff; padding: 4px 8px; border-radius: 6px">REKLAM YERİ</span>
-<span style="font-size: 22px; font-weight: 600; line-height: 1.25">Şirkətinizin reklamı<br>burada ola bilər</span>
-<span style="margin-top: 4px; background: #0B0B0F; color: #ffffff; font-size: 14px; font-weight: 600; padding: 11px 18px; border-radius: 10px">Reklam yerləşdir</span>
+<div class="wrap stack">
+<a class="banner" href="#/elaqe" onclick="openSide();return false">
+<span class="tag">REKLAM</span>
+<h2>Reklamınızı burada<br>yerləşdirin</h2>
+<span class="btn-dark">Ətraflı məlumat</span>
 </a>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="row-head"><h3>İcarə şirkətləri</h3><a href="#/" onclick="clearCompanies();return false" id="coAll">Hamısı</a></div>
+<div class="hscroll" id="companies"></div>
 </div>
 
-<section style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px">
-<h2 style="margin: 0; font-weight: 600; font-size: 16px">İcarə şirkətləri</h2>
-<a href="#top" style="font-size: 13px; font-weight: 500">Daha çox</a>
+<div id="cars" style="display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px">
+<div class="search">
+<button class="sfield" onclick="openSheet('brand')" aria-label="Avtomobil markasını seçin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="flex:1;min-width:0"><small>Avtomobil markası</small><span id="brandLabel">Bütün markalar</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="fbtn" aria-label="Filtrlər" onclick="openSheet('filter')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><i class="dot" id="fdot"></i></button>
 </div>
-<div class="ns" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px">
-<div style="flex: none; width: 112px; border-radius: 14px; background: #F3F4F6; padding: 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px"><div style="width: 44px; height: 44px; border-radius: 10px; background: #ffffff; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 10px">Loqo</div><span style="font-size: 12px; font-weight: 500">[Şirkət adı]</span><span style="font-size: 10px; color: #6B7280">[Say] avtomobil</span></div>
-<div style="flex: none; width: 112px; border-radius: 14px; background: #F3F4F6; padding: 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px"><div style="width: 44px; height: 44px; border-radius: 10px; background: #ffffff; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 10px">Loqo</div><span style="font-size: 12px; font-weight: 500">[Şirkət adı]</span><span style="font-size: 10px; color: #6B7280">[Say] avtomobil</span></div>
-<div style="flex: none; width: 112px; border-radius: 14px; background: #F3F4F6; padding: 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px"><div style="width: 44px; height: 44px; border-radius: 10px; background: #ffffff; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 10px">Loqo</div><span style="font-size: 12px; font-weight: 500">[Şirkət adı]</span><span style="font-size: 10px; color: #6B7280">[Say] avtomobil</span></div>
+<div class="chips" id="active"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+</div>
 </div>
 </section>
 
-<section id="cars" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px">
-<div style="display: flex; gap: 8px; align-items: stretch">
-<label style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 0 12px; border: 1px solid #E5E7EB; border-radius: 12px; background: #ffffff; font-size: 10px; color: #6B7280">Marka və model
-<span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Hamısı" style="flex: 1; min-width: 0; border: 0; padding: 0; outline: none; background: transparent; font: 400 16px Montserrat, sans-serif; color: #0B0B0F"></span></label>
-<button aria-label="Filtr" onclick="openFilter()" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: #0B0B0F; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button>
-</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<a href="#top" style="display: flex; flex-direction: column; border-radius: 14px; background: #F3F4F6; overflow: hidden; color: #0B0B0F">
-<div style="width: 100%; height: 112px; background: #E5E7EB; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 11px">Şəkil</div>
-<div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 10px; font-weight: 500; color: #1D4ED8">Sedan</span>
-<span style="font-size: 14px; font-weight: 600">Hyundai Elantra</span>
-<span style="font-size: 11px; color: #6B7280">Avtomat | Benzin</span>
-<span style="margin-top: 4px; font-size: 15px; font-weight: 600">[Qiymət] ₼ <span style="font-size: 11px; font-weight: 300; color: #6B7280">/gün</span></span>
-</div>
-</a>
-<a href="#top" style="display: flex; flex-direction: column; border-radius: 14px; background: #F3F4F6; overflow: hidden; color: #0B0B0F">
-<div style="width: 100%; height: 112px; background: #E5E7EB; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 11px">Şəkil</div>
-<div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 10px; font-weight: 500; color: #1D4ED8">SUV</span>
-<span style="font-size: 14px; font-weight: 600">Kia Sportage</span>
-<span style="font-size: 11px; color: #6B7280">Avtomat | Benzin</span>
-<span style="margin-top: 4px; font-size: 15px; font-weight: 600">[Qiymət] ₼ <span style="font-size: 11px; font-weight: 300; color: #6B7280">/gün</span></span>
-</div>
-</a>
-<a href="#top" style="display: flex; flex-direction: column; border-radius: 14px; background: #F3F4F6; overflow: hidden; color: #0B0B0F">
-<div style="width: 100%; height: 112px; background: #E5E7EB; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 11px">Şəkil</div>
-<div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 10px; font-weight: 500; color: #1D4ED8">Ekonom</span>
-<span style="font-size: 14px; font-weight: 600">Toyota Prius</span>
-<span style="font-size: 11px; color: #6B7280">Avtomat | Hibrid</span>
-<span style="margin-top: 4px; font-size: 15px; font-weight: 600">[Qiymət] ₼ <span style="font-size: 11px; font-weight: 300; color: #6B7280">/gün</span></span>
-</div>
-</a>
-<a href="#top" style="display: flex; flex-direction: column; border-radius: 14px; background: #F3F4F6; overflow: hidden; color: #0B0B0F">
-<div style="width: 100%; height: 112px; background: #E5E7EB; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 11px">Şəkil</div>
-<div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 10px; font-weight: 500; color: #1D4ED8">Premium</span>
-<span style="font-size: 14px; font-weight: 600">Mercedes E-Class</span>
-<span style="font-size: 11px; color: #6B7280">Avtomat | Dizel</span>
-<span style="margin-top: 4px; font-size: 15px; font-weight: 600">[Qiymət] ₼ <span style="font-size: 11px; font-weight: 300; color: #6B7280">/gün</span></span>
-</div>
-</a>
-<a href="#top" style="display: flex; flex-direction: column; border-radius: 14px; background: #F3F4F6; overflow: hidden; color: #0B0B0F">
-<div style="width: 100%; height: 112px; background: #E5E7EB; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 11px">Şəkil</div>
-<div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 10px; font-weight: 500; color: #1D4ED8">Ekonom</span>
-<span style="font-size: 14px; font-weight: 600">Kia Rio</span>
-<span style="font-size: 11px; color: #6B7280">Avtomat | Benzin</span>
-<span style="margin-top: 4px; font-size: 15px; font-weight: 600">[Qiymət] ₼ <span style="font-size: 11px; font-weight: 300; color: #6B7280">/gün</span></span>
-</div>
-</a>
-<a href="#top" style="display: flex; flex-direction: column; border-radius: 14px; background: #F3F4F6; overflow: hidden; color: #0B0B0F">
-<div style="width: 100%; height: 112px; background: #E5E7EB; color: #6B7280; display: flex; align-items: center; justify-content: center; font-size: 11px">Şəkil</div>
-<div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 10px; font-weight: 500; color: #1D4ED8">SUV</span>
-<span style="font-size: 14px; font-weight: 600">Toyota Prado</span>
-<span style="font-size: 11px; color: #6B7280">Avtomat | Benzin</span>
-<span style="margin-top: 4px; font-size: 15px; font-weight: 600">[Qiymət] ₼ <span style="font-size: 11px; font-weight: 300; color: #6B7280">/gün</span></span>
-</div>
-</a>
+<!-- SEÇİLMİŞLƏR -->
+<section class="view" id="v-fav">
+<div class="wrap" style="padding-top:16px;display:flex;flex-direction:column;gap:16px">
+<h1 class="page-title">Seçilmişlər</h1>
+<div class="grid" id="favGrid"></div>
 </div>
 </section>
 
-</main>
-
-<div id="fabOn" hidden style="position: absolute; right: 16px; bottom: 74px; z-index: 6">
-<button onclick="openFilter()" style="height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 999px; border: 0; background: #0B0B0F; color: #ffffff; font: 500 13px Montserrat, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(11,11,15,0.25)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtr</button>
+<!-- KABİNET -->
+<section class="view" id="v-cab">
+<div class="wrap" style="padding-top:16px;display:flex;flex-direction:column;gap:16px">
+<h1 class="page-title">Şəxsi kabinet</h1>
+<div class="note">Avtomobil icarəyə götürmək üçün qeydiyyat tələb olunmur. Kabinet icarə şirkətləri üçün nəzərdə tutulub.</div>
+<form class="card" onsubmit="return false">
+<h3>Şirkət hesabına giriş</h3>
+<label class="cap">Mobil nömrə<input class="inp" type="tel" inputmode="tel" placeholder="+994 __ ___ __ __" autocomplete="tel"></label>
+<label class="cap">Şifrə<input class="inp" type="password" placeholder="••••••••" autocomplete="current-password"></label>
+<button class="btn-main" type="submit">Daxil olun</button>
+<a href="#/kabinet" style="text-align:center;font-size:13px;color:var(--mute)">Şifrəni unutmusunuz?</a>
+</form>
+<div class="card">
+<h3>Şirkətinizi qeydiyyatdan keçirin</h3>
+<p>Avtomobillərinizi AvtoLand.az platformasında yerləşdirin və sorğuları birbaşa WhatsApp vasitəsilə qəbul edin.</p>
+<button class="btn-line" type="button">Qeydiyyat</button>
+</div>
+</div>
+</section>
 </div>
 
-<nav aria-label="Alt menyu" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #ECEEF2; background: #ffffff; padding: 4px 0 max(2px, env(safe-area-inset-bottom))">
-<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; color: #1D4ED8; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Avtomobillər</a>
-<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; color: #6B7280; font-size: 11px; font-weight: 300"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Seçilmişlər</a>
-<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; color: #6B7280; font-size: 11px; font-weight: 300"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Kabinet</a>
+<button class="fab" id="fab" onclick="openSheet('filter')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtrlər</button>
+
+<nav class="tabs" aria-label="Əsas menyu"><div class="in">
+<a href="#/" data-tab="home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Avtomobillər</a>
+<a href="#/secilmisler" data-tab="fav"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Seçilmişlər</a>
+<a href="#/kabinet" data-tab="cab"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Kabinet</a>
+</div></nav>
+
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+
+<!-- MARKA -->
+<div class="sheet" id="sh-brand" role="dialog" aria-label="Avtomobil markası">
+<span class="grab"></span>
+<div class="sh-head"><h3>Avtomobil markası</h3><button class="x" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-body">
+<input class="inp" type="search" placeholder="Marka və ya model axtarın" oninput="renderBrands(this.value)" id="bq">
+<div class="blist" id="blist"></div>
+</div>
+<div class="sh-foot"><button class="btn-line" onclick="S.brands=[];renderBrands();">Sıfırla</button><button class="btn-main" onclick="applyAll()" id="bApply">Göstər</button></div>
+</div>
+
+<!-- FİLTR -->
+<div class="sheet" id="sh-filter" role="dialog" aria-label="Filtrlər">
+<span class="grab"></span>
+<div class="sh-head"><h3>Filtrlər</h3><button class="x" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-body">
+<div><div class="lbl">Sıralama</div><div class="seg" id="sortSeg"></div></div>
+<div><div class="lbl">Gündəlik qiymət, ₼</div>
+<div class="two"><label class="cap">Minimum<input class="inp" id="pmin" type="number" inputmode="numeric" placeholder="0" oninput="S.pmin=this.value;updCount()"></label><label class="cap">Maksimum<input class="inp" id="pmax" type="number" inputmode="numeric" placeholder="500" oninput="S.pmax=this.value;updCount()"></label></div>
+<div class="pick" style="margin-top:10px" id="pquick"></div></div>
+<div><div class="lbl">Sinif</div><div class="pick" id="classPick"></div></div>
+<div><div class="lbl">Sürətlər qutusu</div><div class="pick" id="transPick"></div></div>
+</div>
+<div class="sh-foot"><button class="btn-line" onclick="resetFilters()">Sıfırla</button><button class="btn-main" onclick="applyAll()" id="fApply">Göstər</button></div>
+</div>
+
+<!-- MENYU -->
+<aside class="side" id="side" role="dialog" aria-label="Menyu">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="logo" style="font-size:20px"><b>AVTO</b><span>LAND.AZ</span></span><button class="x" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav style="display:flex;flex-direction:column">
+<a class="mitem" href="#/" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>Avtomobillər<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="mitem" href="#/secilmisler" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Seçilmişlər<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="mitem" href="#/kabinet" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>Şəxsi kabinet<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="mitem" href="#/kabinet" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 21h8V9l-8-2"/></svg></span>Şirkət qeydiyyatı<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="mitem" href="#/" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6"/></svg></span>Reklam və əməkdaşlıq<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="mitem" href="#/" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span>Bizimlə əlaqə<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<div class="lbl" style="margin:0">Dil</div>
+<div class="lang" id="lang">
+<button data-l="az" class="on"><svg width="20" height="13" viewBox="0 0 36 24"><rect width="36" height="8" fill="#00B5E2"/><rect y="8" width="36" height="8" fill="#EF3340"/><rect y="16" width="36" height="8" fill="#509E2F"/><circle cx="17" cy="12" r="3.4" fill="#fff"/><circle cx="18" cy="12" r="2.8" fill="#EF3340"/></svg>AZ</button>
+<button data-l="ru"><svg width="20" height="13" viewBox="0 0 36 24"><rect width="36" height="8" fill="#fff" stroke="#E5E7EB"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/></svg>RU</button>
+<button data-l="en"><svg width="20" height="13" viewBox="0 0 36 24"><rect width="36" height="24" fill="#012169"/><path d="M0 0L36 24M36 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0L36 24M36 0L0 24" stroke="#C8102E" stroke-width="1.8"/><path d="M18 0V24M0 12H36" stroke="#fff" stroke-width="7"/><path d="M18 0V24M0 12H36" stroke="#C8102E" stroke-width="4"/></svg>EN</button>
+</div>
+</div>
+</aside>
 
-<div id="filterOpen" hidden style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end">
-<button aria-label="Filtri bağla" onclick="closeFilter()" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(11,11,15,0.45); cursor: pointer"></button>
-<div role="dialog" aria-label="Filtr" style="position: relative; background: #ffffff; border-radius: 20px 20px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 20px">
-<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D1D5DB"></span>
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 600; font-size: 18px">Filtr</span><button aria-label="Bağla" onclick="closeFilter()" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: #F3F4F6; border-radius: 12px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 500">Gündəlik qiymət, ₼</span>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #6B7280">Min<input type="number" inputmode="numeric" placeholder="0" style="height: 46px; width: 100%; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 12px; padding: 0 14px; font: 400 15px Montserrat, sans-serif; color: #0B0B0F; background: #ffffff"></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #6B7280">Max<input type="number" inputmode="numeric" placeholder="500" style="height: 46px; width: 100%; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 12px; padding: 0 14px; font: 400 15px Montserrat, sans-serif; color: #0B0B0F; background: #ffffff"></label></div></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 500">Sinif</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><button style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #0B0B0F; background: #0B0B0F; color: #ffffff; font: 400 13px Montserrat, sans-serif; cursor: pointer">Hamısı</button><button style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #ffffff; color: #0B0B0F; font: 400 13px Montserrat, sans-serif; cursor: pointer">Ekonom</button><button style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #ffffff; color: #0B0B0F; font: 400 13px Montserrat, sans-serif; cursor: pointer">Sedan</button><button style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #ffffff; color: #0B0B0F; font: 400 13px Montserrat, sans-serif; cursor: pointer">SUV</button><button style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #ffffff; color: #0B0B0F; font: 400 13px Montserrat, sans-serif; cursor: pointer">Premium</button><button style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #ffffff; color: #0B0B0F; font: 400 13px Montserrat, sans-serif; cursor: pointer">Minivan</button></div></div>
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; font-weight: 500">Sırala<select style="height: 46px; width: 100%; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 12px; padding: 0 14px; font: 400 15px Montserrat, sans-serif; color: #0B0B0F; background: #ffffff"><option>Əvvəlcə yenilər</option><option>Əvvəlcə ucuz</option><option>Əvvəlcə baha</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; font-weight: 500">Marka<select style="height: 46px; width: 100%; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 12px; padding: 0 14px; font: 400 15px Montserrat, sans-serif; color: #0B0B0F; background: #ffffff"><option>Hamısı</option><option>Chevrolet</option><option>Hyundai</option><option>Kia</option><option>Mercedes-Benz</option><option>Nissan</option><option>Toyota</option></select></label>
-<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px"><button onclick="closeFilter()" style="height: 50px; border-radius: 12px; border: 1px solid #E5E7EB; background: #ffffff; font: 500 14px Montserrat, sans-serif; color: #0B0B0F; cursor: pointer">Təmizlə</button><button onclick="closeFilter()" style="height: 50px; border-radius: 12px; border: 0; background: #0B0B0F; font: 500 14px Montserrat, sans-serif; color: #ffffff; cursor: pointer">Nəticələri göstər</button></div>
-</div>
-</div>
-
-<div id="menuOpen" hidden style="position: absolute; inset: 0; display: flex; justify-content: flex-end">
-<button aria-label="Menyunu bağla" onclick="closeMenu()" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(11,11,15,0.45); cursor: pointer"></button>
-<div role="dialog" aria-label="Menyu" style="position: relative; width: 300px; height: 100%; background: #ffffff; display: flex; flex-direction: column; gap: 24px; padding: 14px 20px 28px; box-sizing: border-box">
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 600; font-size: 18px">Menyu</span><button aria-label="Bağla" onclick="closeMenu()" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: #F3F4F6; border-radius: 12px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0F1F4"><span style="font-size: 15px; font-weight: 300">Dil</span><div role="group" aria-label="Dil seçimi" style="display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #F3F4F6"><button aria-label="Azərbaycan" data-lang="az" aria-pressed="true" onclick="pickLang('az')" style="height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 8px; border: 0; background: #ffffff; cursor: pointer; font: 500 12px Montserrat, sans-serif; color: #0B0B0F"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 36 24"><clipPath id="m-az"><rect width="36" height="24" rx="4"/></clipPath><g clip-path="url(#m-az)"><rect width="36" height="8" fill="#00B5E2"/><rect y="8" width="36" height="8" fill="#EF3340"/><rect y="16" width="36" height="8" fill="#509E2F"/><circle cx="17" cy="12" r="3.4" fill="#ffffff"/><circle cx="18" cy="12" r="2.8" fill="#EF3340"/><path d="M21.6 10.4l.4 1 1.05-.2-.7.8.7.8-1.05-.2-.4 1-.4-1-1.05.2.7-.8-.7-.8 1.05.2z" fill="#ffffff"/></g></svg>AZ</button><button aria-label="Русский" data-lang="ru" aria-pressed="false" onclick="pickLang('ru')" style="height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; font: 500 12px Montserrat, sans-serif; color: #0B0B0F"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 36 24"><clipPath id="m-ru"><rect width="36" height="24" rx="4"/></clipPath><g clip-path="url(#m-ru)"><rect width="36" height="8" fill="#ffffff"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/></g><rect x="0.5" y="0.5" width="35" height="23" rx="3.5" fill="none" stroke="#E5E7EB"/></svg>RU</button><button aria-label="English" data-lang="en" aria-pressed="false" onclick="pickLang('en')" style="height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; font: 500 12px Montserrat, sans-serif; color: #0B0B0F"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 36 24"><clipPath id="m-en"><rect width="36" height="24" rx="4"/></clipPath><g clip-path="url(#m-en)"><rect width="36" height="24" fill="#012169"/><path d="M0 0L36 24M36 0L0 24" stroke="#ffffff" stroke-width="5"/><path d="M0 0L36 24M36 0L0 24" stroke="#C8102E" stroke-width="1.8"/><path d="M18 0V24M0 12H36" stroke="#ffffff" stroke-width="7"/><path d="M18 0V24M0 12H36" stroke="#C8102E" stroke-width="4"/></g></svg>EN</button></div></div>
-<div style="display: flex; flex-direction: column">
-<a href="#top" style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; color: #0B0B0F; font-size: 15px; font-weight: 300; border-bottom: 1px solid #F0F1F4">Şirkəti əlavə et<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-<a href="#top" style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; color: #0B0B0F; font-size: 15px; font-weight: 300; border-bottom: 1px solid #F0F1F4">Reklam və əməkdaşlıq<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-<a href="#top" style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; color: #0B0B0F; font-size: 15px; font-weight: 300; border-bottom: 1px solid #F0F1F4">Əlaqə<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-</div>
-</div>
-</div>
-</div>
 <script>
-function show(id,v){document.getElementById(id).hidden=!v}
-function openMenu(){show('menuOpen',1)}function closeMenu(){show('menuOpen',0)}
-function onMainScroll(el){var t=document.getElementById('cars');show('fabOn',t.getBoundingClientRect().top-el.getBoundingClientRect().top<60)}
-function openFilter(){show('filterOpen',1)}function closeFilter(){show('filterOpen',0)}
-function pickLang(c){document.querySelectorAll('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===c;b.style.background=on?'#ffffff':'transparent';b.setAttribute('aria-pressed',on?'true':'false');});try{localStorage.setItem('lang',c)}catch(e){}}
-try{var l=localStorage.getItem('lang');if(l)pickLang(l)}catch(e){}
+var COMPANIES=[{id:'a',name:'Şirkət A'},{id:'b',name:'Şirkət B'},{id:'c',name:'Şirkət C'},{id:'d',name:'Şirkət D'}];
+var CARS=[
+{id:1,brand:'Hyundai',model:'Elantra',cls:'Sedan',tr:'Avtomat',fuel:'Benzin',price:55,co:'a'},
+{id:2,brand:'Kia',model:'Sportage',cls:'SUV',tr:'Avtomat',fuel:'Benzin',price:80,co:'b'},
+{id:3,brand:'Toyota',model:'Prius',cls:'Ekonom',tr:'Avtomat',fuel:'Hibrid',price:45,co:'a'},
+{id:4,brand:'Mercedes-Benz',model:'E-Class',cls:'Premium',tr:'Avtomat',fuel:'Dizel',price:150,co:'c'},
+{id:5,brand:'Kia',model:'Rio',cls:'Ekonom',tr:'Avtomat',fuel:'Benzin',price:40,co:'b'},
+{id:6,brand:'Toyota',model:'Land Cruiser Prado',cls:'SUV',tr:'Avtomat',fuel:'Benzin',price:120,co:'c'},
+{id:7,brand:'Hyundai',model:'Tucson',cls:'SUV',tr:'Avtomat',fuel:'Benzin',price:85,co:'d'},
+{id:8,brand:'Chevrolet',model:'Cobalt',cls:'Ekonom',tr:'Mexanika',fuel:'Benzin',price:35,co:'d'}
+];
+var CLASSES=['Ekonom','Sedan','SUV','Premium','Minivan'],TRANS=['Avtomat','Mexanika'];
+var SORTS=[['new','Yenilər'],['cheap','Ucuz'],['exp','Baha']];
+var QUICK=[['','50','50 ₼-dək'],['50','100','50–100 ₼'],['100','','100 ₼-dən çox']];
+var S={companies:[],brands:[],classes:[],trans:[],pmin:'',pmax:'',sort:'new'};
+var FAV=[];try{FAV=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
+var X='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var CK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+function $(id){return document.getElementById(id)}
+function coName(id){for(var i=0;i<COMPANIES.length;i++)if(COMPANIES[i].id===id)return COMPANIES[i].name}
+function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1)}
+function filtered(st){st=st||S;var r=CARS.filter(function(c){
+ if(st.companies.length&&st.companies.indexOf(c.co)<0)return false;
+ if(st.brands.length&&st.brands.indexOf(c.brand)<0)return false;
+ if(st.classes.length&&st.classes.indexOf(c.cls)<0)return false;
+ if(st.trans.length&&st.trans.indexOf(c.tr)<0)return false;
+ if(st.pmin!==''&&c.price<+st.pmin)return false;
+ if(st.pmax!==''&&c.price>+st.pmax)return false;return true});
+ r.sort(function(a,b){return st.sort==='cheap'?a.price-b.price:st.sort==='exp'?b.price-a.price:b.id-a.id});return r}
+function carHTML(c){var on=FAV.indexOf(c.id)>=0;return '<article class="car"><div class="ph">Şəkil<button class="heart'+(on?' on':'')+'" aria-label="Seçilmişlərə əlavə et" aria-pressed="'+on+'" onclick="favToggle('+c.id+',this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div><div class="bd"><span class="cl">'+c.cls+'</span><span class="nm">'+c.brand.replace('Mercedes-Benz','Mercedes')+' '+c.model+'</span><span class="mt">'+c.tr+' | '+c.fuel+'</span><span class="co2">'+coName(c.co)+'</span><span class="pr">'+c.price+' ₼ <small>/ gün</small></span></div></article>'}
+function renderCompanies(){$('companies').innerHTML=COMPANIES.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var sel=S.companies.indexOf(co.id)>=0;return '<button class="co'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="pickCompany(\''+co.id+'\')"><span class="ck">'+CK+'</span><span class="lg">'+co.name.slice(-1)+'</span><b>'+co.name+'</b><small>'+n+' avtomobil</small></button>'}).join('')}
+function renderActive(){var h=[];
+ S.companies.forEach(function(v){h.push(chip(coName(v),"rm('companies','"+v+"')"))});
+ S.brands.forEach(function(v){h.push(chip(v,"rm('brands','"+v+"')"))});
+ S.classes.forEach(function(v){h.push(chip(v,"rm('classes','"+v+"')"))});
+ S.trans.forEach(function(v){h.push(chip(v,"rm('trans','"+v+"')"))});
+ if(S.pmin!==''||S.pmax!=='')h.push(chip((S.pmin||0)+'–'+(S.pmax||'∞')+' ₼',"S.pmin='';S.pmax='';render()"));
+ if(h.length>1)h.push('<button class="clear" onclick="resetFilters(1);clearCompanies()">Hamısını təmizlə</button>');
+ $('active').innerHTML=h.join('');$('active').style.display=h.length?'flex':'none';
+ $('fdot').style.display=(S.classes.length||S.trans.length||S.pmin!==''||S.pmax!=='')?'block':'none'}
+function chip(t,fn){return '<span class="chip">'+t+'<button aria-label="'+t+' silin" onclick="'+fn+'">'+X+'</button></span>'}
+function rm(k,v){toggle(S[k],v);render()}
+function render(){renderCompanies();renderActive();var r=filtered();
+ $('count').textContent=r.length+' avtomobil tapıldı';
+ $('grid').innerHTML=r.length?r.map(carHTML).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h4>Avtomobil tapılmadı</h4><p>Filtrləri dəyişin və ya sıfırlayın.</p></div>';
+ $('brandLabel').textContent=S.brands.length?S.brands.join(', '):'Bütün markalar';renderFav()}
+function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0});
+ $('favGrid').innerHTML=r.length?r.map(carHTML).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h4>Seçilmiş avtomobil yoxdur</h4><p>Bəyəndiyiniz avtomobilin üzərindəki ürək işarəsinə toxunun.</p><a class="btn-dark" href="#/">Avtomobillərə baxın</a></div>'}
+function favToggle(id,el){toggle(FAV,id);try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}var on=FAV.indexOf(id)>=0;document.querySelectorAll('.heart').forEach(function(h){if(h.getAttribute('onclick').indexOf('('+id+',')>0){h.classList.toggle('on',on);h.setAttribute('aria-pressed',on)}});if(location.hash.indexOf('secilmis')>=0)renderFav()}
+function pickCompany(id){toggle(S.companies,id);render();if(S.companies.indexOf(id)>=0)setTimeout(function(){$('cars').scrollIntoView({behavior:'smooth',block:'start'})},120)}
+function clearCompanies(){S.companies=[];render()}
+function renderBrands(q){q=(q||$('bq').value||'').toLowerCase();var map={};CARS.forEach(function(c){(map[c.brand]=map[c.brand]||[]).push(c.model)});
+ $('blist').innerHTML=Object.keys(map).sort().filter(function(b){return !q||b.toLowerCase().indexOf(q)>=0||map[b].join(' ').toLowerCase().indexOf(q)>=0}).map(function(b){var on=S.brands.indexOf(b)>=0;return '<button class="brow'+(on?' on':'')+'" onclick="toggle(S.brands,\''+b+'\');renderBrands()"><span class="bx">'+(on?CK:'')+'</span><span>'+b+'</span><small>'+map[b].length+'</small></button>'}).join('')||'<p class="count">Heç nə tapılmadı</p>';updCount()}
+function renderFilter(){
+ $('sortSeg').innerHTML=SORTS.map(function(s){return '<button class="'+(S.sort===s[0]?'on':'')+'" onclick="S.sort=\''+s[0]+'\';renderFilter()">'+s[1]+'</button>'}).join('');
+ $('pquick').innerHTML=QUICK.map(function(q){var on=S.pmin===q[0]&&S.pmax===q[1];return '<button class="'+(on?'on':'')+'" onclick="S.pmin=\''+q[0]+'\';S.pmax=\''+q[1]+'\';renderFilter()">'+q[2]+'</button>'}).join('');
+ $('classPick').innerHTML=CLASSES.map(function(c){return '<button class="'+(S.classes.indexOf(c)>=0?'on':'')+'" onclick="toggle(S.classes,\''+c+'\');renderFilter()">'+c+'</button>'}).join('');
+ $('transPick').innerHTML=TRANS.map(function(c){return '<button class="'+(S.trans.indexOf(c)>=0?'on':'')+'" onclick="toggle(S.trans,\''+c+'\');renderFilter()">'+c+'</button>'}).join('');
+ $('pmin').value=S.pmin;$('pmax').value=S.pmax;updCount()}
+function updCount(){var n=filtered().length;$('fApply').textContent=n+' avtomobili göstər';$('bApply').textContent=n+' avtomobili göstər'}
+function resetFilters(silent){S.classes=[];S.trans=[];S.pmin='';S.pmax='';S.sort='new';if(silent)return render();renderFilter()}
+function applyAll(){closeAll();render();setTimeout(function(){$('cars').scrollIntoView({behavior:'smooth',block:'start'})},200)}
+var openId=null;
+function openSheet(n){closeAll(true);openId='sh-'+n;if(n==='filter')renderFilter();if(n==='brand'){$('bq').value='';renderBrands()}$('scrim').classList.add('on');$(openId).classList.add('on');document.body.style.overflow='hidden'}
+function openSide(){closeAll(true);openId='side';$('scrim').classList.add('on');$('side').classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(keep){['sh-brand','sh-filter','side'].forEach(function(i){$(i).classList.remove('on')});if(!keep){$('scrim').classList.remove('on');document.body.style.overflow=''}openId=null}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lang button').forEach(function(x){x.classList.toggle('on',x===b)});try{localStorage.setItem('lang',b.dataset.l)}catch(e){}}});
+try{var l=localStorage.getItem('lang');if(l)document.querySelector('#lang [data-l="'+l+'"]').click()}catch(e){}
+function route(){var h=location.hash,v=h.indexOf('secilmis')>=0?'fav':h.indexOf('kabinet')>=0?'cab':'home';
+ ['home','fav','cab'].forEach(function(k){$('v-'+k).classList.toggle('on',k===v)});
+ document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===v)});
+ if(v==='fav')renderFav();window.scrollTo(0,0);onScroll()}
+function onScroll(){var on=$('v-home').classList.contains('on')&&$('cars').getBoundingClientRect().top<40;$('fab').classList.toggle('show',on)}
+window.addEventListener('hashchange',route);window.addEventListener('scroll',onScroll,{passive:true});
+render();route();
 </script>
 </body>
 </html>
