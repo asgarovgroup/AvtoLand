@@ -494,13 +494,10 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .car.vip .ph,.car.prem .ph{margin:2px 2px 0;border-radius:12px 12px 0 0}
 .premsec{display:flex;flex-direction:column;gap:12px}
 .hico.gold{background:linear-gradient(135deg,#E6C65C,#D4AF37)}
-.premrow{margin:0 -20px;padding:2px 0 6px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
-.premtrack{display:flex;width:max-content;padding-left:20px}
-.premtrack.run{animation:marq var(--dur,30s) linear infinite}
-.premrow:active .premtrack.run,.premrow:hover .premtrack.run{animation-play-state:paused}
-@keyframes marq{to{transform:translateX(-50%)}}
-.premtrack .car{flex:none;width:calc((min(100vw,480px) - 52px)/2);margin-right:12px;animation:none}
-@media (prefers-reduced-motion:reduce){.premtrack.run{animation-duration:calc(var(--dur,30s)*3)}}
+.premrow{margin:0 -20px;padding:2px 0 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.premrow::-webkit-scrollbar{display:none}
+.premtrack{display:flex;width:max-content;padding:0 8px 0 20px}
+.premtrack .car{flex:none;width:calc((min(100vw,480px) - 52px)/2);margin-right:12px;scroll-snap-align:start;animation:none}
 
 .co.pro{border-color:#D4AF37}
 .badge.vip{background:#DBEAFE;color:#1D4ED8}.badge.prem{background:#FEF3C7;color:#92400E}
@@ -690,9 +687,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=65"></script>
-<script src="app.js?v=65"></script>
-<script src="admin.js?v=65"></script>
-<script src="company.js?v=65"></script>
+<script src="i18n.js?v=66"></script>
+<script src="app.js?v=66"></script>
+<script src="admin.js?v=66"></script>
+<script src="company.js?v=66"></script>
 </body>
 </html>
