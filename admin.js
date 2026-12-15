@@ -53,6 +53,24 @@ function admSave(f){var e=f.elements,name=clean(e.name.value);
 
 AD.pp={};AD.pr={};
 function admMonet(){if(!DB.monet&&AD.confirm!=='monet'){AD.confirm='monet';renderAdmin();return}DB.monet=!DB.monet;AD.confirm=null;AD.flashMsg=DB.monet?'Ödənişli xidmətlər aktivləşdirildi: VIP, Premium və tariflər indi hamıya görünür.':'Ödənişli xidmətlər söndürüldü və gizlədildi.';saveDB();renderAdmin()}
+function stSum(k,from,to){var s=0;for(var i=from;i<to;i++){var o=ST.d[dkey(Date.now()-i*DAY)];if(o)s+=o[k]||0}return s}
+function pctHTML(cur,prev){if(!prev)return cur?'<span class="pct up">yeni</span>':'<span class="pct">—</span>';var p=Math.round((cur-prev)/prev*100);return '<span class="pct '+(p>0?'up':p<0?'down':'')+'">'+(p>0?'↑ ':p<0?'↓ ':'')+Math.abs(p)+'%</span>'}
+function statsHTML(){stLoad();var per=AD.per||1,h='';
+ h+='<div class="seg" style="grid-template-columns:1fr 1fr 1fr">'+[[1,'Bu gün'],[7,'7 gün'],[30,'30 gün']].map(function(x){return '<button class="'+(per===x[0]?'on':'')+'" onclick="AD.per='+x[0]+';renderAdmin()">'+x[1]+'</button>'}).join('')+'</div>';
+ var cmp=per===1?'dünənə nisbətən':'əvvəlki '+per+' günə nisbətən';
+ function T(lbl,k){var c=0,p=0;(k.split('+')).forEach(function(x){c+=stSum(x,0,per);p+=stSum(x,per,per*2)});return '<div class="stile"><small>'+lbl+'</small><b>'+c+'</b>'+pctHTML(c,p)+'</div>'}
+ var cv=stSum('c',0,per),ct=stSum('w',0,per)+stSum('p',0,per),cvp=stSum('c',per,per*2),ctp=stSum('w',per,per*2)+stSum('p',per,per*2);
+ var cr=cv?Math.round(ct/cv*1000)/10:0,crp=cvp?Math.round(ctp/cvp*1000)/10:0,dd=Math.round((cr-crp)*10)/10;
+ h+='<div class="sgrid">'+T('Ziyarətçilər','u')+T('Baxışlar','v')+T('Elan baxışları','c')+T('WhatsApp + zəng','w+p')
+ +'<div class="stile wide"><small>Əlaqə faizi (elana baxanlardan neçə faizi yazıb və ya zəng edib)</small><b>'+cr+'%</b>'+(cvp?'<span class="pct '+(dd>0?'up':dd<0?'down':'')+'">'+(dd>0?'↑ ':dd<0?'↓ ':'')+Math.abs(dd)+' bənd</span>':'<span class="pct">—</span>')+'</div></div>';
+ h+='<p class="count" style="margin:-4px 2px 0;font-size:11.5px">Faizlər '+cmp+'.</p>';
+ var n=per===1?7:per,bars=[],mx=1;for(var i=n-1;i>=0;i--){var o=ST.d[dkey(Date.now()-i*DAY)]||{};bars.push({v:o.u||0,d:new Date(Date.now()-i*DAY)});mx=Math.max(mx,o.u||0)}
+ h+='<div class="acard"><h4>Ziyarətçilər · son '+n+' gün</h4><div class="bars'+(n>7?' many':'')+'">'+bars.map(function(b,i){return '<div class="bar'+(i===bars.length-1?' now':'')+'"><span>'+(n<=7&&b.v?b.v:'')+'</span><i style="height:'+Math.max(3,Math.round(b.v/mx*100))+'%"></i><small>'+(n<=7?['B','B.e','Ç.a','Ç','C.a','C','Ş'][b.d.getDay()]:(i%5===0||i===bars.length-1?b.d.getDate():''))+'</small></div>'}).join('')+'</div></div>';
+ var top=[];for(var id in ST.car){var s=0;for(var j=0;j<per;j++)s+=ST.car[id][dkey(Date.now()-j*DAY)]||0;var c=DB.cars.filter(function(x){return String(x.id)===String(id)})[0];if(s&&c)top.push([c,s])}
+ top.sort(function(x,y){return y[1]-x[1]});
+ h+='<div class="acard"><h4>Ən çox baxılan elanlar</h4>'+(top.length?top.slice(0,5).map(function(x,i){var co=coById(x[0].co);return '<div class="trow"><span class="tn">'+(i+1)+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(x[0]))+', '+x[0].year+'</b><small>'+esc(co?co.name:'—')+'</small></span><b>'+x[1]+'</b></div>'}).join(''):'<p class="count" style="margin:0">Bu müddətdə baxış yoxdur.</p>')+'</div>';
+ h+='<div class="anote small">Statistika hələlik yalnız bu cihazdakı ziyarətləri sayır. Ümumi baza qoşulduqdan sonra bütün istifadəçilərin baxışları burada görünəcək.</div>';
+ return h}
 function payLog(co,car,what,sum){DB.pays=DB.pays||[];DB.pays.push({at:Date.now(),co:co,car:car,what:what,sum:sum})}
 function monthSum(){var n=new Date(),s=0;(DB.pays||[]).forEach(function(p){var d=new Date(p.at);if(d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear())s+=p.sum});return s}
 function admPlanOpen(id){var co=coById(id);if(AD.pp[id]){delete AD.pp[id]}else{var cur=planOf(co);AD.pp[id]={t:cur==='free'?'biznes':cur,m:1}}renderAdmin()}
@@ -86,15 +104,16 @@ function renderAdmin(){
   h+='<div class="cab" style="margin-top:40px"><h1>ADMİN</h1><p class="sub">'+(setup?'İlk giriş: admin şifrəsini yaradın':'Admin şifrəsini daxil edin')+'</p><form onsubmit="return admLogin(this)"><input class="inp" type="password" name="p" placeholder="'+(setup?'Yeni şifrə (ən azı 6 simvol)':'Şifrə')+'" autocomplete="'+(setup?'new-password':'current-password')+'">'+(setup?'<input class="inp" type="password" name="p2" placeholder="Şifrəni təkrarlayın" autocomplete="new-password">':'')+err+'<button class="btn-main" type="submit">'+(setup?'Yadda saxla və daxil ol':'Daxil ol')+'</button></form></div>';
   $('v-admin').innerHTML=h+'</div>';return}
  var pend=DB.cars.filter(function(c){return c.status==='pending'});
- if(!AD.tab||AD.tab===true)AD.tab=pend.length?'rev':'co';
+ if(!AD.tab||AD.tab===true)AD.tab=pend.length?'rev':'st';
  var en=AD.enter;AD.enter=false;h=h.replace('<div class="wrap adm">','<div class="wrap adm'+(en?' enter':'')+'">');
  h+='<div class="stat"><div><b>'+DB.companies.length+'</b><small>Şirkət</small></div><div><b>'+CARS.length+'</b><small>Saytda elan</small></div><div class="'+(pend.length?'hot':'')+'"><b>'+pend.length+'</b><small>Yoxlama gözləyir</small></div></div>';
  h+='<div class="monet'+(DB.monet?' on':'')+'"><span class="tico">'+CROWN.replace(/11/g,'18')+'</span><span style="flex:1;min-width:0"><b>Ödənişli xidmətlər</b><small>'+(DB.monet?'Aktivdir: VIP, Premium və tariflər saytda görünür':'Gizlidir: heç kim görmür, yalnız siz idarə edirsiniz')+'</small></span><button class="abtn'+(DB.monet?'':' blue')+'" onclick="admMonet()">'+(DB.monet?'Söndür':AD.confirm==='monet'?'Əminsiniz?':'Aktivləşdir')+'</button></div>';
  var ms=monthSum();if(ms)h+='<div class="anote small" style="background:var(--tint);color:var(--blue);border-color:transparent">Bu ay aktivləşdirilib: <b>'+ms+' ₼</b></div>';
  if(AD.review){var rc=DB.cars.filter(function(x){return x.id===AD.review})[0];if(rc){h+=reviewHTML(rc);$('v-admin').innerHTML=h+'</div>';return}AD.review=null}
- h+='<div class="seg" style="grid-template-columns:1fr 1fr 1fr">'+[['rev','Yoxlama'+(pend.length?' <span class="pcount">'+pend.length+'</span>':'')],['co','Şirkətlər'],['car','Elanlar']].map(function(x){return '<button class="'+(AD.tab===x[0]?'on':'')+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+ h+='<div class="seg seg4" style="grid-template-columns:1fr 1.05fr 1.05fr .9fr">'+[['st','Statistika'],['rev','Yoxlama'+(pend.length?' <span class="pcount">'+pend.length+'</span>':'')],['co','Şirkətlər'],['car','Elanlar']].map(function(x){return '<button class="'+(AD.tab===x[0]?'on':'')+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
  if(AD.flashMsg){h+='<p class="cabmsg ok" style="display:block;margin:0">'+esc(AD.flashMsg)+'</p>';AD.flashMsg=''}
- if(AD.tab==='rev'){
+ if(AD.tab==='st'){h+=statsHTML()}
+ else if(AD.tab==='rev'){
   h+='<div class="sech">YOXLAMA GÖZLƏYƏN ELANLAR</div>';
   h+=pend.length?pend.sort(function(x,y){return x.id-y.id}).map(function(c){var co=coById(c.co);
    return '<div class="acard new"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':'')+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(c))+', '+c.year+'</b><small>'+esc(co?co.name:'—')+' · '+money(c.price)+' / gün</small></span></div><button class="btn-main" style="height:42px;font-size:14px" onclick="admReview('+c.id+')">Yoxla</button></div>'}).join(''):'<div class="emptybox">Yoxlama gözləyən elan yoxdur ✓</div>';
@@ -123,7 +142,7 @@ function renderAdmin(){
     +'<div class="abtns"><button class="abtn" onclick="admReview('+c.id+')">Ətraflı</button>'+(g[0]==='active'?'<a class="abtn" href="#/avto/'+c.id+'">Saytda bax</a><button class="abtn" onclick="admCar('+c.id+')">'+(hid?'Saytda göstər':'Gizlət')+'</button><button class="abtn'+(AD.pr[c.id]?' dark':' blue')+'" onclick="admPromoOpen('+c.id+')">Reklam</button>':'')+'</div>'+(AD.pr[c.id]?promoPanel(c):'')+'</div>'}).join('')});
   if(!DB.cars.filter(function(c){return c.status!=='pending'}).length)h+='<div class="emptybox">Hələ təsdiqlənmiş elan yoxdur.</div>';
  }
- h+='<div class="anote small">Məlumatlar hələlik yalnız bu cihazda saxlanılır.</div>';
+ if(AD.tab!=='st')h+='<div class="anote small">Məlumatlar hələlik yalnız bu cihazda saxlanılır.</div>';
  $('v-admin').innerHTML=h+'</div>'}
 
 if(/^#\/admin/.test(location.hash))route(true);
