@@ -155,7 +155,7 @@ function renderCar(id){var c=CARS.filter(function(x){return x.id===id})[0];if(!c
  var co=coOf(c.co),on=FAV.indexOf(c.id)>=0;
  var sim=CARS.filter(function(x){return x.id!==c.id&&(x.cls===c.cls||Math.abs(x.price-c.price)<=30)}).slice(0,4);
  var h='<div class="wrap" style="display:flex;flex-direction:column;gap:22px;padding-bottom:20px">'
- +'<div class="gtop2"><button class="rb" aria-label="'+t('back')+'" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="gal2">'
+ +'<div class="gtop2"><button class="rb" aria-label="'+t('back')+'" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rb" aria-label="'+t('share')+'" onclick="shareCar('+c.id+')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div><div class="gal2">'
  +'<div class="gview"><button class="rb fstar'+(on?' on':'')+'" id="dStar" data-id="'+c.id+'" aria-label="'+t('addFav')+'" aria-pressed="'+on+'" onclick="favToggle('+c.id+')">'+STAR+'</button><div class="track" id="gtrack" onscroll="galSync()">'+GP.map(function(p,i){return '<button class="ph2" onclick="openViewer('+i+')" aria-label="'+t('zoom')+'">'+(typeof p==='string'?'<img alt="" src="'+p+'">':t('photo')+' '+p)+'</button>'}).join('')+'</div><div class="gdots" id="gdots">'+GP.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>'
  +'<div class="thumbs">'+GP.map(function(p,i){return '<button class="th'+(i?'':' on')+'" onclick="galGo('+i+')" aria-label="'+t('photo')+' '+(i+1)+'">'+(typeof p==='string'?'<img alt="" src="'+p+'">':(i+1))+'</button>'}).join('')+'</div></div>'
  +''+(c.busy?'<div class="busynote">'+t('busyNote')+'</div>':'')+'<div class="dh" style="padding-top:2px"><h1>'+carName(c)+', '+c.year+'</h1><div class="prow"><div class="pr">'+money(c.price)+' <small>/ '+t('perDay')+'</small></div><span class="tag ctag">'+vv(c.cls)+'</span></div></div>'
@@ -284,3 +284,9 @@ FAV=FAV.filter(function(id){return CARS.some(function(c){return c.id===id})});tr
 renderAds();applyI18n();render();route();
 (function(){var r=document.documentElement,sp=$('splash');if(!r.classList.contains('splash')||!sp)return;try{sessionStorage.setItem('al_sp','1')}catch(e){}
  setTimeout(function(){sp.classList.add('hide');setTimeout(function(){r.classList.remove('splash');applyTheme()},420)},1150)})();
+
+function toast(m){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1800)}
+function shareCar(id){var c=CARS.filter(function(x){return String(x.id)===String(id)})[0];if(!c)return;var url=location.href.split('#')[0]+'#/avto/'+c.id;var ttl=carName(c)+', '+c.year+' — AVTOLAND.AZ';var txt=carName(c)+', '+c.year+' · '+c.price+' AZN / '+t('perDay');
+ if(navigator.share){navigator.share({title:ttl,text:txt,url:url}).catch(function(){});return}
+ var done=function(){toast(t('copied'))};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('',url)})}else{prompt('',url)}}

@@ -275,7 +275,7 @@ a.mrow:active,button.mrow:active{background:var(--soft)}
 body.full nav.tabs,body.full .fab{display:none}
 body.full .app{padding-bottom:env(safe-area-inset-bottom)}
 .fstar{position:absolute;top:12px;right:12px;z-index:2}
-.gtop2{justify-content:flex-start}
+.gtop2{justify-content:space-between}
 .cabmsg{display:none;margin:-4px 0 0;font-size:13px;line-height:1.45;color:#DC2626}.cabmsg.ok{color:#15803D}
 .adminlink{display:block;width:max-content;margin:6px auto 0;padding:6px 10px;font-size:11px;color:var(--mute);opacity:.4;letter-spacing:.5px}
 .adm{display:flex;flex-direction:column;gap:14px;padding-top:6px;padding-bottom:32px}
@@ -474,6 +474,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .acard{transition:border-color .3s var(--ease),background-color .3s var(--ease)}
 #cabDash{gap:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.logo,.brand{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.25s var(--ease);z-index:99;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -482,7 +485,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 
 <!-- ANA SƏHİFƏ -->
 <section class="view on" id="v-home">
-<header class="topbar"><span></span><a class="brand" href="#/" data-ia="a.home"><span class="btxt"><span class="logo"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></span><small class="bsubt2" data-i="foot.about"></small></span></a><a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
+<header class="topbar"><span></span><div class="brand"><span class="btxt"><span class="logo"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></span><small class="bsubt2" data-i="foot.about"></small></span></div><a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
 <div class="wrap stack">
 <div class="adslider"><div class="adtrack" id="adtrack" onscroll="adSync()"></div><div class="addots" id="addots"></div></div>
 
@@ -501,7 +504,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="grid" id="grid"></div>
 </div>
 <footer class="foot">
-<a class="logo" href="#/" data-ia="a.home"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></a>
+<div class="logo"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></div>
 <p class="fabout" data-i="foot.about"></p>
 <div class="flinks"><a href="#/menyu/haqqimizda" data-i="p.about"></a><a href="#/menyu/elaqe" data-i="p.contact"></a><a href="#/menyu/mexfilik" data-i="p.privacy"></a></div>
 </footer>
@@ -514,7 +517,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <h1 class="page-title rac" style="font-size:20px;margin-top:8px" data-i="fav.h"></h1>
 <div class="grid" id="favGrid"></div>
 <footer class="foot">
-<a class="logo" href="#/" data-ia="a.home"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></a>
+<div class="logo"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></div>
 <p class="fabout" data-i="foot.about"></p>
 <div class="flinks"><a href="#/menyu/haqqimizda" data-i="p.about"></a><a href="#/menyu/elaqe" data-i="p.contact"></a><a href="#/menyu/mexfilik" data-i="p.privacy"></a></div>
 </footer>
@@ -526,7 +529,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 
 <!-- KABİNET -->
 <section class="view" id="v-cab">
-<header class="topbar"><span></span><a class="brand" href="#/" data-ia="a.home"><span class="btxt"><span class="logo"><b><i>A</i>VTO</b><span>LAND<small onclick="event.preventDefault();event.stopPropagation();location.hash='#/admin'">.AZ</small></span></span><small class="bsubt2" data-i="foot.about"></small></span></a><a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
+<header class="topbar"><span></span><div class="brand"><span class="btxt"><span class="logo"><b><i>A</i>VTO</b><span>LAND<small onclick="location.hash='#/admin'">.AZ</small></span></span><small class="bsubt2" data-i="foot.about"></small></span></div><a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
 <div class="wrap cabwrap">
 <div class="cab">
 <h1 data-i="cab.h"></h1>
@@ -605,9 +608,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=46"></script>
-<script src="app.js?v=46"></script>
-<script src="admin.js?v=46"></script>
-<script src="company.js?v=46"></script>
+<script src="i18n.js?v=47"></script>
+<script src="app.js?v=47"></script>
+<script src="admin.js?v=47"></script>
+<script src="company.js?v=47"></script>
 </body>
 </html>
