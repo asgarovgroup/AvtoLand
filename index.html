@@ -547,6 +547,8 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .paynote{margin:-2px 0 0;text-align:center;font-size:11.5px;color:var(--mute)}
 .walink{display:block;text-align:center;font-size:12.5px;font-weight:600;color:var(--blue)}
 #premsec .ulink{color:#D4AF37;text-decoration:none;border-bottom:1.5px solid #D4AF37;padding-bottom:2px}
+.car.prem .ph{background-color:var(--ph);background-image:repeating-linear-gradient(120deg,transparent 0 22px,rgba(212,175,55,.16) 22px 23px);border-bottom:1px solid rgba(212,175,55,.45)}
+.car.prem .bd{background:linear-gradient(180deg,rgba(212,175,55,.08),transparent 70%)}
 </style>
 </head>
 <body>
@@ -586,7 +588,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <section class="view" id="v-prem">
 <div class="wrap" style="padding-top:12px;display:flex;flex-direction:column;gap:16px;padding-bottom:24px">
 <div class="gtop2"><button class="rb" data-ia="back" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-<h1 class="page-title rac" style="font-size:20px;margin-top:8px" data-i="premH"></h1>
+<div class="row-head" style="margin-top:26px"><h3 style="display:flex;align-items:center;gap:10px"><span class="hico gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2B1D00"><path d="M3.2 9.2l4.6 3.6L12 6.4l4.2 6.4 4.6-3.6-1.7 8.8H4.9z"/><circle cx="3" cy="8.4" r="1.7"/><circle cx="12" cy="5" r="1.8"/><circle cx="21" cy="8.4" r="1.7"/><rect x="4.9" y="18.9" width="14.2" height="2.2" rx="1.1"/><circle cx="12" cy="13.6" r="1.3" fill="#E6C65C"/></svg></span><span class="rac" data-i="premH"></span></h3></div>
 <div class="grid" id="premGrid"></div>
 </div>
 </section>
@@ -687,9 +689,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=67"></script>
-<script src="app.js?v=67"></script>
-<script src="admin.js?v=67"></script>
-<script src="company.js?v=67"></script>
+<script src="i18n.js?v=68"></script>
+<script src="app.js?v=68"></script>
+<script src="admin.js?v=68"></script>
+<script src="company.js?v=68"></script>
 </body>
 </html>
