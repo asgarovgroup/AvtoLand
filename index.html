@@ -90,6 +90,7 @@ nav.tabs a:active svg{transform:scale(.9)}
 .sh-head{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 8px}
 .sh-head h3{margin:0;font-size:18px;font-weight:600}
 .x{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.sh-body>*{flex-shrink:0}
 .sh-body{overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
 .sh-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #F0F1F4}
 .btn-line{height:50px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:600}
@@ -109,7 +110,7 @@ nav.tabs a:active svg{transform:scale(.9)}
 .brow{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #F0F1F4;text-align:left;width:100%}
 .brow .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid #C9CDD5;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .brow.on .bx{background:var(--ink);border-color:var(--ink)}
-.brow span{flex:1;font-size:15px;font-weight:400}.brow small{color:var(--mute);font-size:12px}
+.brow .bn{flex:1;font-size:15px;font-weight:400}.brow small{color:var(--mute);font-size:12px}
 .side{position:fixed;z-index:31;top:0;bottom:0;right:0;width:min(330px,88vw);background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:calc(10px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
 .side.on{transform:none}
 .mitem{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid #F0F1F4;font-size:15px;font-weight:400}
@@ -123,6 +124,13 @@ nav.tabs a:active svg{transform:scale(.9)}
 .card h3{margin:0;font-size:18px;font-weight:600}.card p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
 .note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;color:#374151}
 .page-title{margin:4px 0 0;font-size:22px;font-weight:600}
+.bl{flex:none;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mute)}
+.bl img{width:100%;height:100%;object-fit:contain}
+.btiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.btile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:76px;border-radius:12px;border:1.5px solid var(--line);font-size:11px;transition:all .2s}
+.btile.on{border-color:var(--blue);background:#EEF2FF;color:var(--blue);font-weight:600}
+.brow .bx{margin-left:4px}
+.brow small{min-width:16px;text-align:right}
 </style>
 </head>
 <body>
@@ -203,8 +211,8 @@ nav.tabs a:active svg{transform:scale(.9)}
 <span class="grab"></span>
 <div class="sh-head"><h3>Avtomobil markası</h3><button class="x" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
-<input class="inp" type="search" placeholder="Marka və ya model axtarın" oninput="renderBrands(this.value)" id="bq">
-<div class="blist" id="blist"></div>
+<input class="inp" type="search" placeholder="Markanı axtarın" oninput="renderBrands(this.value)" id="bq">
+<div id="blist" style="display:flex;flex-direction:column;gap:12px"></div>
 </div>
 <div class="sh-foot"><button class="btn-line" onclick="S.brands=[];renderBrands();">Sıfırla</button><button class="btn-main" onclick="applyAll()" id="bApply">Göstər</button></div>
 </div>
@@ -257,6 +265,9 @@ var CARS=[
 {id:7,brand:'Hyundai',model:'Tucson',cls:'SUV',tr:'Avtomat',fuel:'Benzin',price:85,co:'d'},
 {id:8,brand:'Chevrolet',model:'Cobalt',cls:'Ekonom',tr:'Mexanika',fuel:'Benzin',price:35,co:'d'}
 ];
+var BRANDS=[{n:'Audi',s:'audi'},{n:'BMW',s:'bmw'},{n:'BYD',s:'byd'},{n:'Changan',s:'changan'},{n:'Chery',s:'chery'},{n:'Chevrolet',s:'chevrolet'},{n:'Citroën',s:'citroen'},{n:'Fiat',s:'fiat'},{n:'Ford',s:'ford'},{n:'Geely',s:'geely'},{n:'Haval',s:'haval'},{n:'Honda',s:'honda'},{n:'Hyundai',s:'hyundai'},{n:'Infiniti',s:'infiniti'},{n:'Jaguar',s:'jaguar'},{n:'Jeep',s:'jeep'},{n:'Kia',s:'kia'},{n:'Lada',s:'lada'},{n:'Land Rover',s:'landrover'},{n:'Lexus',s:'lexus'},{n:'Mazda',s:'mazda'},{n:'Mercedes-Benz',s:'mercedes'},{n:'Mini',s:'mini'},{n:'Mitsubishi',s:'mitsubishi'},{n:'Nissan',s:'nissan'},{n:'Opel',s:'opel'},{n:'Peugeot',s:'peugeot'},{n:'Porsche',s:'porsche'},{n:'Renault',s:'renault'},{n:'Skoda',s:'skoda'},{n:'Subaru',s:'subaru'},{n:'Suzuki',s:'suzuki'},{n:'Tesla',s:'tesla'},{n:'Toyota',s:'toyota'},{n:'Volkswagen',s:'volkswagen'},{n:'Volvo',s:'volvo'}];
+var TOP=['Toyota','Hyundai','Kia','Mercedes-Benz','BMW','Chevrolet','Nissan','Lexus'];
+function logo(b,sz){var o=BRANDS.filter(function(x){return x.n===b})[0];var l=b.charAt(0);if(!o)return '<span class="bl" style="width:'+sz+'px;height:'+sz+'px">'+l+'</span>';return '<span class="bl" style="width:'+sz+'px;height:'+sz+'px"><img alt="" loading="lazy" src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/'+o.s+'.svg" onerror="this.parentNode.textContent=\''+l+'\'"></span>'}
 var CLASSES=['Ekonom','Sedan','SUV','Premium','Minivan'],TRANS=['Avtomat','Mexanika'];
 var SORTS=[['new','Yenilər'],['cheap','Ucuz'],['exp','Baha']];
 var QUICK=[['','50','50 ₼-dək'],['50','100','50–100 ₼'],['100','','100 ₼-dən çox']];
@@ -297,8 +308,11 @@ function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0})
 function favToggle(id,el){toggle(FAV,id);try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}var on=FAV.indexOf(id)>=0;document.querySelectorAll('.heart').forEach(function(h){if(h.getAttribute('onclick').indexOf('('+id+',')>0){h.classList.toggle('on',on);h.setAttribute('aria-pressed',on)}});if(location.hash.indexOf('secilmis')>=0)renderFav()}
 function pickCompany(id){toggle(S.companies,id);render();if(S.companies.indexOf(id)>=0)setTimeout(function(){$('cars').scrollIntoView({behavior:'smooth',block:'start'})},120)}
 function clearCompanies(){S.companies=[];render()}
-function renderBrands(q){q=(q||$('bq').value||'').toLowerCase();var map={};CARS.forEach(function(c){(map[c.brand]=map[c.brand]||[]).push(c.model)});
- $('blist').innerHTML=Object.keys(map).sort().filter(function(b){return !q||b.toLowerCase().indexOf(q)>=0||map[b].join(' ').toLowerCase().indexOf(q)>=0}).map(function(b){var on=S.brands.indexOf(b)>=0;return '<button class="brow'+(on?' on':'')+'" onclick="toggle(S.brands,\''+b+'\');renderBrands()"><span class="bx">'+(on?CK:'')+'</span><span>'+b+'</span><small>'+map[b].length+'</small></button>'}).join('')||'<p class="count">Heç nə tapılmadı</p>';updCount()}
+function renderBrands(q){q=(q!==undefined?q:$('bq').value||'').toLowerCase();var cnt={};CARS.forEach(function(c){cnt[c.brand]=(cnt[c.brand]||0)+1});
+ var h='';if(!q){h+='<div class="lbl" style="margin:0">Populyar markalar</div><div class="btiles">'+TOP.map(function(b){var on=S.brands.indexOf(b)>=0;return '<button class="btile'+(on?' on':'')+'" onclick="toggle(S.brands,\''+b+'\');renderBrands()">'+logo(b,30)+'<span>'+b.replace('Mercedes-Benz','Mercedes')+'</span></button>'}).join('')+'</div><div class="lbl" style="margin:8px 0 0">Bütün markalar</div>'}
+ var list=BRANDS.map(function(x){return x.n}).filter(function(b){return !q||b.toLowerCase().indexOf(q)>=0});
+ h+='<div class="blist">'+(list.map(function(b){var on=S.brands.indexOf(b)>=0;var n=cnt[b]||0;return '<button class="brow'+(on?' on':'')+'" onclick="toggle(S.brands,\''+b+'\');renderBrands()">'+logo(b,26)+'<span class="bn">'+b+'</span><small>'+(n?n:'')+'</small><span class="bx">'+(on?CK:'')+'</span></button>'}).join('')||'<p class="count">Heç nə tapılmadı</p>')+'</div>';
+ $('blist').innerHTML=h;updCount()}
 function renderFilter(){
  $('sortSeg').innerHTML=SORTS.map(function(s){return '<button class="'+(S.sort===s[0]?'on':'')+'" onclick="S.sort=\''+s[0]+'\';renderFilter()">'+s[1]+'</button>'}).join('');
  $('pquick').innerHTML=QUICK.map(function(q){var on=S.pmin===q[0]&&S.pmax===q[1];return '<button class="'+(on?'on':'')+'" onclick="S.pmin=\''+q[0]+'\';S.pmax=\''+q[1]+'\';renderFilter()">'+q[2]+'</button>'}).join('');
