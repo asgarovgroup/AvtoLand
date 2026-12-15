@@ -357,6 +357,7 @@ html.splash body{overflow:hidden}
 .foot .logo small{color:inherit;font-size:.62em;opacity:1}
 .rac{font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;letter-spacing:.12em;line-height:1;text-transform:uppercase}
 .cablogo{align-self:center;font-size:24px;margin-bottom:6px}
+.phead h1.rac{font-size:15px;line-height:1.3}.mhead h1.rac{font-size:20px}h2.rac{font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -458,7 +459,7 @@ html.splash body{overflow:hidden}
 <!-- MARKA -->
 <div class="sheet" id="sh-brand" role="dialog" data-ia="brand">
 <span class="grab"></span>
-<div class="sh-head"><h3 data-i="brand"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="rac" data-i="brand"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
 <input class="inp" type="search" data-ip="searchBrand" oninput="renderBrands(this.value)" id="bq">
 <div id="blist" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -477,7 +478,7 @@ html.splash body{overflow:hidden}
 <!-- FİLTR -->
 <div class="sheet" id="sh-filter" role="dialog" data-ia="filters">
 <span class="grab"></span>
-<div class="sh-head"><h3 data-i="filters"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="rac" data-i="filters"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
 <div><div class="lbl" data-i="sort"></div><div class="slist" id="sortSeg"></div></div>
 <div><div class="lbl" data-i="priceDayCur"></div>
@@ -489,8 +490,8 @@ html.splash body{overflow:hidden}
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=22"></script>
-<script src="app.js?v=22"></script>
-<script src="admin.js?v=22"></script>
+<script src="i18n.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="admin.js?v=23"></script>
 </body>
 </html>

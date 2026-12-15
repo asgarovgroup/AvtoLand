@@ -34,9 +34,10 @@ function foundTxt(n){if(LANG==='ru')return 'Найдено автомобиле�
 function showTxt(n){if(LANG==='ru')return 'Показать '+nCars(n);if(LANG==='en')return 'Show '+nCars(n);return n+' avtomobili göstər'}
 function ageTxt(n){if(LANG==='ru')return n+' '+ruF(n,'год','года','лет');if(LANG==='en')return n+(n===1?' year':' years');return n+' yaş'}
 function expTxt(n){if(LANG==='ru')return n+' '+ruF(n,'год','года','лет');if(LANG==='en')return n+(n===1?' year':' years');return n+' il'}
+function U(x){try{return String(x).toLocaleUpperCase(LANG==='az'?'az-AZ':LANG)}catch(e){return String(x).toUpperCase()}}
 function applyI18n(){
  document.documentElement.lang=LANG;document.title=t('title');
- document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.getAttribute('data-i'))});
+ document.querySelectorAll('[data-i]').forEach(function(e){var v=t(e.getAttribute('data-i'));e.textContent=e.classList.contains('rac')?U(v):v});
  document.querySelectorAll('[data-ih]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-ih'))});
  document.querySelectorAll('[data-ip]').forEach(function(e){e.placeholder=t(e.getAttribute('data-ip'))});
  document.querySelectorAll('[data-ia]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('data-ia')))})}
@@ -119,9 +120,9 @@ function renderCar(id){var c=CARS.filter(function(x){return x.id===id})[0];if(!c
  +'<div class="thumbs">'+PH.map(function(n,i){return '<button class="th'+(i?'':' on')+'" onclick="galGo('+i+')" aria-label="'+t('photo')+' '+n+'">'+n+'</button>'}).join('')+'</div></div>'
  +'<div class="dh" style="padding-top:2px"><span class="tag" style="align-self:flex-start;background:var(--tint)">'+vv(c.cls)+'</span><h1>'+carName(c)+', '+c.year+'</h1><div class="pr">'+money(c.price)+' <small>/ '+t('perDay')+'</small></div></div>'
  +'<div class="specs">'+spec('tr',t('trans'),vv(c.tr))+spec('fuel',t('fuel'),vv(c.fuel))+spec('year',t('year'),c.year)+spec('seats',t('seats'),c.seats)+spec('eng',t('eng'),c.eng)+spec('cls',t('class'),vv(c.cls))+'</div>'
- +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>'+t('terms')+'</h2><div class="cond"><div><span>'+t('dep')+'</span><b>'+money(c.dep)+'</b></div><div><span>'+t('minAge')+'</span><b>'+ageTxt(c.age)+'</b></div><div><span>'+t('exp')+'</span><b>'+expTxt(c.exp)+'</b></div><div><span>'+t('km')+'</span><b>'+c.km+' '+t('u.km')+'</b></div><div><span>'+t('del')+'</span><b>'+(c.del?t('yes'):t('no'))+'</b></div></div></div>'
- +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+CARF+'</svg></span>'+t('company')+'</h2><button class="cobox" onclick="S.companies=[\''+co.id+'\'];location.hash=\'#/\';setTimeout(function(){render();$(\'cars\').scrollIntoView({behavior:\'smooth\'})},150)" style="text-align:left;width:100%"><span class="lg">'+STORE+'</span><span style="flex:1"><b>'+co.name+'</b><small>'+vv(co.addr)+' · '+nCars(CARS.filter(function(x){return x.co===co.id}).length)+'</small></span>'+CHEV+'</button></div>'
- +(sim.length?'<div class="simsec"><h2 class="h2">'+t('similar')+'</h2><div class="grid">'+sim.map(carHTML).join('')+'</div></div>':'')
+ +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="rac">'+U(t('terms'))+'</span></h2><div class="cond"><div><span>'+t('dep')+'</span><b>'+money(c.dep)+'</b></div><div><span>'+t('minAge')+'</span><b>'+ageTxt(c.age)+'</b></div><div><span>'+t('exp')+'</span><b>'+expTxt(c.exp)+'</b></div><div><span>'+t('km')+'</span><b>'+c.km+' '+t('u.km')+'</b></div><div><span>'+t('del')+'</span><b>'+(c.del?t('yes'):t('no'))+'</b></div></div></div>'
+ +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+CARF+'</svg></span><span class="rac">'+U(t('company'))+'</span></h2><button class="cobox" onclick="S.companies=[\''+co.id+'\'];location.hash=\'#/\';setTimeout(function(){render();$(\'cars\').scrollIntoView({behavior:\'smooth\'})},150)" style="text-align:left;width:100%"><span class="lg">'+STORE+'</span><span style="flex:1"><b>'+co.name+'</b><small>'+vv(co.addr)+' · '+nCars(CARS.filter(function(x){return x.co===co.id}).length)+'</small></span>'+CHEV+'</button></div>'
+ +(sim.length?'<div class="simsec"><h2 class="h2 rac">'+U(t('similar'))+'</h2><div class="grid">'+sim.map(carHTML).join('')+'</div></div>':'')
  +'</div>';
  $('v-car').innerHTML=h;
  $('abPrice').innerHTML=money(c.price);
@@ -163,7 +164,7 @@ var SLUG={about:'haqqimizda',reg:'qeydiyyat',ads:'reklam',contact:'elaqe',terms:
 function mi(k){return '<span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke:var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+MI[k]+'</svg></span>'}
 function mrow(k){return '<a class="mrow" href="#/menyu/'+SLUG[k]+'">'+mi(k)+'<span class="tx">'+t('p.'+k)+'</span>'+CHEV+'</a>'}
 function renderMenu(){
- $('v-menu').innerHTML='<div class="mhead"><h1>'+t('menu')+'</h1><button class="x" aria-label="'+t('close')+'" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+ $('v-menu').innerHTML='<div class="mhead"><h1 class="rac">'+U(t('menu'))+'</h1><button class="x" aria-label="'+t('close')+'" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
  +'<div class="wrap" style="display:flex;flex-direction:column;gap:22px;padding-bottom:28px">'
  +'<div class="mgroup">'+accLang()+accTheme()+'</div>'
  +'<div class="mgroup">'+['about','reg','ads','contact'].map(mrow).join('')+'</div>'
@@ -190,7 +191,7 @@ function renderPage(k){var P=(PAGES[LANG]||PAGES.az)[k];if(!P){location.hash='#/
   case 'wa':return '<a class="btn-wa" href="'+waLink(x[1])+'" target="_blank" rel="noopener">'+WA_SVG+t('waBtn')+'</a>';
   case 'contact':return contactRows();
   case 'upd':return '<p class="upd">'+t('upd')+'</p>'}}).join('');
- $('v-page').innerHTML='<div class="phead"><button class="rb" aria-label="'+t('back')+'" onclick="pageBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h1>'+t('p.'+k)+'</h1><span></span></div><div class="wrap doc">'+b+'</div>'}
+ $('v-page').innerHTML='<div class="phead"><button class="rb" aria-label="'+t('back')+'" onclick="pageBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h1 class="rac">'+U(t('p.'+k))+'</h1><span></span></div><div class="wrap doc">'+b+'</div>'}
 function closeMenu(){if(prevH&&prevH.indexOf('#/menyu')<0)history.back();else location.hash=lastList}
 function pageBack(){if(prevH)history.back();else location.hash='#/menyu'}
 
