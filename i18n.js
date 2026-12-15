@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"verified":"Yoxlanılmış şirkət","theme":"Tema","th.light":"Açıq","th.dark":"Tünd","th.auto":"Avtomatik",
 "cab.err":"Şirkət kodu və ya şifrə yanlışdır.","cab.blocked":"Şirkətin hesabı bloklanıb. Bizimlə əlaqə saxlayın.","cab.ok":"Xoş gəldiniz, {name}! Şirkət kabineti tezliklə istifadəyə veriləcək.",
 "title":"AvtoLand.az — avtomobil icarəsi platforması",
 "a.home":"AvtoLand.az ana səhifə","menu":"Menyu",
@@ -29,6 +30,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"verified":"Проверенная компания","theme":"Тема","th.light":"Светлая","th.dark":"Тёмная","th.auto":"Авто",
 "cab.err":"Неверный код компании или пароль.","cab.blocked":"Аккаунт компании заблокирован. Свяжитесь с нами.","cab.ok":"Добро пожаловать, {name}! Кабинет компании скоро будет доступен.",
 "title":"AvtoLand.az — платформа аренды автомобилей",
 "a.home":"Главная страница AvtoLand.az","menu":"Меню",
@@ -58,6 +60,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"verified":"Verified company","theme":"Theme","th.light":"Light","th.dark":"Dark","th.auto":"Auto",
 "cab.err":"Incorrect company code or password.","cab.blocked":"This company account has been blocked. Please contact us.","cab.ok":"Welcome, {name}! The company account will be available soon.",
 "title":"AvtoLand.az — car rental platform",
 "a.home":"AvtoLand.az home page","menu":"Menu",
