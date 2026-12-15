@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"fav.h":"SEÇİLMİŞLƏR",
 "co.h":"ŞİRKƏTLƏR",
 "or":"və ya","a.showPass":"Şifrəni göstər",
 "co.add":"Şirkətinizi əlavə edin",
@@ -35,6 +36,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"fav.h":"ИЗБРАННОЕ",
 "co.h":"КОМПАНИИ",
 "or":"или","a.showPass":"Показать пароль",
 "co.add":"Добавьте свою компанию",
@@ -70,6 +72,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"fav.h":"FAVORITES",
 "co.h":"COMPANIES",
 "or":"or","a.showPass":"Show password",
 "co.add":"Add your company",
