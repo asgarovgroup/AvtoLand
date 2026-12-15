@@ -275,8 +275,8 @@ body.full .app{padding-bottom:env(safe-area-inset-bottom)}
 .afield{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
 .anote{font-size:12px;line-height:1.5;color:#92400E;background:#FEF3C7;border-radius:12px;padding:10px 12px}
 .banner>*{position:relative;z-index:2}
-.banner>.ln{position:absolute;z-index:1;left:0;right:0;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 34px,rgba(255,255,255,0) 34px 60px);background-size:60px 2px;animation:lane 1.8s linear infinite;pointer-events:none}
-@keyframes lane{from{background-position:0 0}to{background-position:60px 0}}
+.banner::after{content:"";position:absolute;z-index:1;top:0;bottom:0;left:-60px;right:-60px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 38px,rgba(255,255,255,.09) 38px 39px);animation:vlines 6s linear infinite;pointer-events:none}
+@keyframes vlines{from{transform:translateX(0)}to{transform:translateX(39px)}}
 @keyframes bgmove{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @keyframes blob{0%{transform:translate(0,0)}100%{transform:translate(230px,170px)}}
 @keyframes lines{from{transform:translateX(0)}to{transform:translateX(43.03px)}}
@@ -345,7 +345,7 @@ html.splash body{overflow:hidden}
 </header>
 <div class="wrap stack">
 <a class="banner" href="#/menyu/reklam">
-<i class="ln" style="top:9%"></i><i class="ln" style="top:20%"></i><i class="ln" style="top:31%"></i><i class="ln" style="top:69%"></i><i class="ln" style="top:80%"></i><i class="ln" style="top:91%"></i>
+
 <span class="tag" data-i="ad.tag"></span>
 <h2 data-ih="ad.h"></h2>
 <span class="btn-dark" data-i="ad.btn"></span>
@@ -367,7 +367,6 @@ html.splash body{overflow:hidden}
 </div>
 <footer class="foot">
 <a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND.AZ</span></a>
-<a class="fmail" href="mailto:info@avtoland.az"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>info@avtoland.az</a>
 <div class="flinks"><a href="#/menyu/haqqimizda" data-i="p.about"></a><a href="#/menyu/elaqe" data-i="p.contact"></a><a href="#/menyu/mexfilik" data-i="p.privacy"></a></div>
 <small>© 2026 AvtoLand.az · Asgarov Group</small>
 </footer>
@@ -381,7 +380,6 @@ html.splash body{overflow:hidden}
 <div class="grid" id="favGrid"></div>
 <footer class="foot">
 <a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND.AZ</span></a>
-<a class="fmail" href="mailto:info@avtoland.az"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>info@avtoland.az</a>
 <div class="flinks"><a href="#/menyu/haqqimizda" data-i="p.about"></a><a href="#/menyu/elaqe" data-i="p.contact"></a><a href="#/menyu/mexfilik" data-i="p.privacy"></a></div>
 <small>© 2026 AvtoLand.az · Asgarov Group</small>
 </footer>
