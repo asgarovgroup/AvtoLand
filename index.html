@@ -359,6 +359,7 @@ html.splash body{overflow:hidden}
 .cablogo{align-self:center;font-size:24px;margin-bottom:6px}
 .phead h1.rac{font-size:15px;line-height:1.3}.mhead h1.rac{font-size:20px}h2.rac{font-size:16px}
 .bl{background:#fff;border-radius:8px;padding:3px 4px}.btile .bl{padding:4px 6px}
+.shh{display:flex;align-items:center;gap:10px;margin:0}.shh .rac{font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -460,7 +461,7 @@ html.splash body{overflow:hidden}
 <!-- MARKA -->
 <div class="sheet" id="sh-brand" role="dialog" data-ia="brand">
 <span class="grab"></span>
-<div class="sh-head"><h3 class="rac" data-i="brand"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="brand"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
 <input class="inp" type="search" data-ip="searchBrand" oninput="renderBrands(this.value)" id="bq">
 <div id="blist" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -471,7 +472,7 @@ html.splash body{overflow:hidden}
 <!-- ŞİRKƏTLƏR -->
 <div class="sheet" id="sh-company" role="dialog" data-ia="companies">
 <span class="grab"></span>
-<div class="sh-head"><h3 class="rac" data-i="co.h"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13.5V21h14v-7.5"/><path d="M10 21v-5h4v5"/></svg></span><span class="rac" data-i="co.h"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body"><div class="blist" id="clist"></div></div>
 <div class="sh-foot"><button class="btn-line" onclick="S.companies=[];renderCompanySheet()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="cApply"></button></div>
 </div>
@@ -479,7 +480,7 @@ html.splash body{overflow:hidden}
 <!-- FİLTR -->
 <div class="sheet" id="sh-filter" role="dialog" data-ia="filters">
 <span class="grab"></span>
-<div class="sh-head"><h3 class="rac" data-i="filters"></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span class="rac" data-i="filters"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
 <div><div class="lbl" data-i="sort"></div><div class="slist" id="sortSeg"></div></div>
 <div><div class="lbl" data-i="priceDayCur"></div>
