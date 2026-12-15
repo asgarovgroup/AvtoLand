@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"model.h":"MODEL","ads":"elan",
 "allModels":"Bütün modellər","models":"Modellər","noModels":"Bu marka üzrə hələ elan yoxdur",
 "fav.h":"SEÇİLMİŞLƏR",
 "co.h":"ŞİRKƏTLƏR",
@@ -37,6 +38,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"model.h":"МОДЕЛЬ","ads":"объявл.",
 "allModels":"Все модели","models":"Модели","noModels":"По этой марке пока нет объявлений",
 "fav.h":"ИЗБРАННОЕ",
 "co.h":"КОМПАНИИ",
@@ -74,6 +76,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"model.h":"MODEL","ads":"listings",
 "allModels":"All models","models":"Models","noModels":"No listings for this brand yet",
 "fav.h":"FAVORITES",
 "co.h":"COMPANIES",
