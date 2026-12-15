@@ -13,7 +13,7 @@
 :root{--blue:#1D4ED8;--ink:#0B0B0F;--mute:#6B7280;--line:#E5E7EB;--soft:#F3F4F6;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:300;word-spacing:1.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input,select{font:inherit}
@@ -140,16 +140,16 @@ nav.tabs a:active svg{transform:scale(.9)}
 .rd{width:22px;height:22px;border-radius:50%;border:1.5px solid #C9CDD5;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
 .srow.on .rd{border-color:var(--blue)}
 .rd i{width:12px;height:12px;border-radius:50%;background:var(--blue)}
-.cab{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:32px 22px 26px;border:1px solid var(--line);border-radius:22px;background:#fff}
-.cab .ci{width:60px;height:60px;border-radius:18px;background:#EEF2FF;display:flex;align-items:center;justify-content:center}
-.cab h1{margin:0;font-family:Montserrat,sans-serif;font-weight:600;font-size:30px;letter-spacing:6px;margin-right:-6px}
-.cab .sub{margin:-8px 0 4px;font-size:14px;color:var(--mute)}
+.cab{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:24px 20px 20px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.cab .ci{width:48px;height:48px;border-radius:14px;background:#EEF2FF;display:flex;align-items:center;justify-content:center}
+.cab h1{margin:0;font-family:Montserrat,sans-serif;font-weight:600;font-size:24px;letter-spacing:5px;margin-right:-5px;color:var(--blue)}
+.cab .sub{margin:-6px 0 2px;font-size:13px;color:var(--mute)}
 .cab form{width:100%;display:flex;flex-direction:column;gap:12px}
-.cab .inp{height:54px;background:var(--soft);border-color:var(--soft)}
+.cab .inp{height:48px;background:var(--soft);border-color:var(--soft)}
 .cab .inp:focus{background:#fff;border-color:var(--blue)}
-.cab .btn-main{height:54px;font-size:15px}
-.cab a{font-size:14px;font-weight:600;color:var(--blue)}
-.reg{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--soft);text-align:left}
+.cab .btn-main{height:48px;font-size:15px}
+.cab a{font-size:13px;font-weight:600;color:var(--blue)}
+.reg{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1.5px solid var(--blue);background:#fff;text-align:left}
 .reg b{display:block;font-size:15px;font-weight:600}.reg small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 </style>
 </head>
@@ -200,17 +200,17 @@ nav.tabs a:active svg{transform:scale(.9)}
 <header><span></span><a class="logo" href="#/" aria-label="AvtoLand.az ana səhifə"><b>AVTO</b><span>LAND.AZ</span></a><span></span></header>
 <div class="wrap" style="padding-top:20px;display:flex;flex-direction:column;gap:14px">
 <div class="cab">
-<span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 21h8V9l-8-2"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg></span>
+<span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 21h8V9l-8-2"/><path d="M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01"/></svg></span>
 <h1>KABİNET</h1>
 <p class="sub">Yalnız icarə şirkətləri üçün</p>
 <form onsubmit="return false">
-<input class="inp" type="tel" inputmode="tel" placeholder="Mobil nömrə" aria-label="Mobil nömrə" autocomplete="tel">
+<input class="inp" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="Şirkət kodu (8 rəqəm)" aria-label="Şirkət kodu, 8 rəqəm" autocomplete="username" oninput="this.value=this.value.replace(/\D/g,'').slice(0,8)" style="letter-spacing:2px">
 <input class="inp" type="password" placeholder="Şifrə" aria-label="Şifrə" autocomplete="current-password">
 <button class="btn-main" type="submit">Daxil olun</button>
 </form>
 <a href="#/kabinet">Şifrəni unutmusunuz?</a>
 </div>
-<a class="reg" href="#/kabinet"><span class="hico" style="width:44px;height:44px;border-radius:12px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="flex:1"><b>Şirkətinizi qeydiyyatdan keçirin</b><small>Avtomobillərinizi AvtoLand.az-da yerləşdirin</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="reg" href="#/kabinet"><span class="hico" style="width:40px;height:40px;border-radius:12px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="flex:1"><b>Şirkətinizi qeydiyyatdan keçirin</b><small>Avtomobillərinizi AvtoLand.az saytında yerləşdirin</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
 </div>
 </section>
 </div>
