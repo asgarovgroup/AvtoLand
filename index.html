@@ -2,7 +2,7 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>AvtoLand.az — avtomobil icarəsi platforması</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -218,7 +218,11 @@ body.detail .abar{display:block}
 .vx{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
 .vtrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .vtrack::-webkit-scrollbar{display:none}
-.vph{flex:none;width:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:14px}
+.vph{flex:none;width:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:14px;overflow:hidden}
+.vimg{width:100%;aspect-ratio:4/3;background:#1E222B;display:flex;align-items:center;justify-content:center;transform-origin:center;will-change:transform}
+.vimg.anim{transition:transform .35s var(--ease)}
+html{touch-action:manipulation}
+.viewer{touch-action:pan-x}
 .hh{display:flex;align-items:center;gap:10px}
 .simsec{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--ink);margin:6px -20px 0;padding:22px 20px 0}
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
@@ -421,7 +425,7 @@ html.splash body{overflow:hidden}
 <a href="#/kabinet" data-tab="cab"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i="tab.cab"></span></a>
 </div></nav>
 
-<div class="viewer" id="viewer" role="dialog" data-ia="photos" ontouchstart="vts(event)" ontouchend="vte(event)"><div class="vtop"><span id="vcnt">1 / 3</span><button class="vx" data-ia="close" onclick="closeViewer()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vtrack" id="vtrack" onscroll="vSync()"></div></div>
+<div class="viewer" id="viewer" role="dialog" data-ia="photos" ontouchstart="vts(event)" ontouchmove="vtm(event)" ontouchend="vte(event)" ontouchcancel="vte(event)"><div class="vtop"><span id="vcnt">1 / 3</span><button class="vx" data-ia="close" onclick="closeViewer()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vtrack" id="vtrack" onscroll="vSync()"></div></div>
 <div class="scrim" id="scrim" onclick="closeAll()"></div>
 
 <!-- MARKA -->
@@ -458,8 +462,8 @@ html.splash body{overflow:hidden}
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=12"></script>
-<script src="app.js?v=12"></script>
-<script src="admin.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="admin.js?v=13"></script>
 </body>
 </html>
