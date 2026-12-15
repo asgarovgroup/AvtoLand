@@ -360,6 +360,14 @@ html.splash body{overflow:hidden}
 .phead h1.rac{font-size:15px;line-height:1.3}.mhead h1.rac{font-size:20px}h2.rac{font-size:16px}
 .bl{background:#fff;border-radius:8px;padding:3px 4px}.btile .bl{padding:4px 6px}
 .shh{display:flex;align-items:center;gap:10px;margin:0}.shh .rac{font-size:15px}
+.bcnt{color:var(--mute);opacity:.75;font-size:12px;font-weight:400}
+.btile .bcnt{font-size:10px;margin-top:-4px}
+.btile{height:auto;padding:10px 4px 8px}
+.brow.on .bn{color:var(--blue);font-weight:600}
+.bsub{display:block;font-size:11.5px;font-weight:400;color:var(--blue);opacity:.85;margin-top:1px}
+.brow .bn{display:flex;flex-direction:column;align-items:flex-start}
+.bback{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:14px;font-weight:600;color:var(--blue);padding:4px 0}
+.bhead{display:flex;align-items:center;gap:12px;padding:4px 0 2px}.bhead b{display:block;font-size:18px;font-weight:600}.bhead small{display:block;font-size:12px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -466,7 +474,7 @@ html.splash body{overflow:hidden}
 <input class="inp" type="search" data-ip="searchBrand" oninput="renderBrands(this.value)" id="bq">
 <div id="blist" style="display:flex;flex-direction:column;gap:12px"></div>
 </div>
-<div class="sh-foot"><button class="btn-line" onclick="S.brands=[];renderBrands();" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="bApply"></button></div>
+<div class="sh-foot"><button class="btn-line" onclick="S.brands=[];S.models=[];renderBrands();" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="bApply"></button></div>
 </div>
 
 <!-- ŞİRKƏTLƏR -->
@@ -492,8 +500,8 @@ html.splash body{overflow:hidden}
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=25"></script>
-<script src="app.js?v=25"></script>
-<script src="admin.js?v=25"></script>
+<script src="i18n.js?v=26"></script>
+<script src="app.js?v=26"></script>
+<script src="admin.js?v=26"></script>
 </body>
 </html>

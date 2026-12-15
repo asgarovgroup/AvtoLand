@@ -16,11 +16,11 @@ function saveDB(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){
 var COMPANIES=[],CARS=[];
 function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co})})}
 syncData();try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}
-var TOP=['Toyota','Hyundai','Kia','Mercedes-Benz','BMW','Chevrolet','Nissan','Lexus'];
+var TOP=['Hyundai','Kia','Toyota','Chevrolet','Mercedes-Benz','Changan','Nissan','BMW'];
 var CLASSES=['Ekonom','Sedan','SUV','Biznes','Minivan'],TRANS=['Avtomat','Mexanika'];
 var SORTS=['new','cheap','exp'];
 var QUICK=[['','50','q.50'],['50','100','']];
-var S={companies:[],brands:[],classes:[],trans:[],pmin:'',pmax:'',sort:'new'};
+var S={companies:[],brands:[],models:[],classes:[],trans:[],pmin:'',pmax:'',sort:'new'};var BV=null;
 var FAV=[];try{FAV=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
 if(!Array.isArray(FAV))FAV=[];
 
@@ -66,6 +66,7 @@ function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i
 function filtered(st){st=st||S;var r=CARS.filter(function(c){
  if(st.companies.length&&st.companies.indexOf(c.co)<0)return false;
  if(st.brands.length&&st.brands.indexOf(c.brand)<0)return false;
+ if(st.models&&st.models.length){var mb=st.models.filter(function(m){return m.split('|')[0]===c.brand});if(mb.length&&mb.indexOf(c.brand+'|'+c.model)<0)return false}
  if(st.classes.length&&st.classes.indexOf(c.cls)<0)return false;
  if(st.trans.length&&st.trans.indexOf(c.tr)<0)return false;
  if(st.pmin!==''&&c.price<+st.pmin)return false;
@@ -75,29 +76,43 @@ function carHTML(c,i){var on=FAV.indexOf(c.id)>=0;return '<article class="car" s
 function renderCompanies(){if(!COMPANIES.length){$('companies').innerHTML=[0,1,2,3].map(function(){return '<div class="co co-empty" aria-hidden="true"><small>'+t('soon')+'</small></div>'}).join('');return}$('companies').innerHTML=COMPANIES.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var sel=S.companies.indexOf(co.id)>=0;return '<button class="co'+(sel?' sel':'')+'" aria-label="'+co.name+'" aria-pressed="'+sel+'" onclick="pickCompany(\''+co.id+'\')"><span class="ck">'+CK+'</span><span class="lg">'+STORE+'</span><small>'+nCars(n)+'</small></button>'}).join('')}
 function renderActive(){var h=[];
  S.companies.forEach(function(v){h.push(chip(coName(v),"rm('companies','"+v+"')"))});
- S.brands.forEach(function(v){h.push(chip(v,"rm('brands','"+v+"')"))});
+ S.brands.forEach(function(v){var ms=modelsOf(v);if(ms.length)ms.forEach(function(m){h.push(chip(v+' '+m,"rmModel('"+esq(v+'|'+m)+"')"))});else h.push(chip(v,"rm('brands','"+esq(v)+"')"))});
  S.classes.forEach(function(v){h.push(chip(vv(v),"rm('classes','"+v+"')"))});
  S.trans.forEach(function(v){h.push(chip(vv(v),"rm('trans','"+v+"')"))});
  if(S.pmin!==''||S.pmax!=='')h.push(chip((S.pmin||0)+'–'+(S.pmax||'∞')+' ₼',"S.pmin='';S.pmax='';render()"));
- if(h.length>1)h.push('<button class="clear" onclick="resetFilters(1);clearCompanies()">'+t('clearAll')+'</button>');
+ if(h.length>1)h.push('<button class="clear" onclick="S.brands=[];S.models=[];resetFilters(1);clearCompanies()">'+t('clearAll')+'</button>');
  $('active').innerHTML=h.join('');$('active').style.display=h.length?'flex':'none';
  $('fdot').style.display=(S.classes.length||S.trans.length||S.pmin!==''||S.pmax!=='')?'block':'none'}
 function chip(x,fn){return '<span class="chip">'+x+'<button aria-label="'+t('rm')+': '+x+'" onclick="'+fn+'">'+X+'</button></span>'}
-function rm(k,v){toggle(S[k],v);render()}
+function rm(k,v){toggle(S[k],v);if(k==='brands')S.models=S.models.filter(function(m){return m.split('|')[0]!==v});render()}
+function esq(x){return String(x).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+function modelsOf(b){return S.models.filter(function(m){return m.split('|')[0]===b}).map(function(m){return m.split('|')[1]})}
+function rmModel(key){toggle(S.models,key);var b=key.split('|')[0];if(!modelsOf(b).length){var i=S.brands.indexOf(b);if(i>=0)S.brands.splice(i,1)}render()}
+function brandLabelTxt(){return S.brands.map(function(b){var ms=modelsOf(b);return ms.length?b+' '+ms.join(', '):b}).join(' · ')}
 function emptyHTML(icon,h,p,extra){return '<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg></div><h4>'+h+'</h4><p>'+p+'</p>'+(extra||'')+'</div>'}
 function render(){renderCompanies();renderActive();var r=filtered();
  var any=S.companies.length||S.brands.length||S.classes.length||S.trans.length||S.pmin!==''||S.pmax!=='';$('count').textContent=foundTxt(r.length);$('count').style.display=any?'block':'none';
  $('grid').innerHTML=r.length?r.map(carHTML).join(''):!CARS.length?emptyHTML('<path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/>',t('noCars'),t('noCarsP')):emptyHTML('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',t('notFound'),t('notFoundP'));
- $('brandLabel').textContent=S.brands.length?S.brands.join(', '):t('allBrands');renderFav()}
+ $('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav()}
 function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0});
  $('favGrid').innerHTML=r.length?r.map(carHTML).join(''):emptyHTML('<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',t('favEmpty'),t('favEmptyP'),'<a class="btn-dark" href="#/">'+t('browse')+'</a>')}
 function favToggle(id){toggle(FAV,id);try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}var on=FAV.indexOf(id)>=0;function gl(el){el.classList.remove('glow');if(on){void el.offsetWidth;el.classList.add('glow');setTimeout(function(){el.classList.remove('glow')},850)}}document.querySelectorAll('.heart').forEach(function(h){if(h.getAttribute('onclick').indexOf('('+id+',')>0){h.classList.toggle('on',on);h.setAttribute('aria-pressed',on);gl(h)}});var d=$('dStar');if(d&&+d.dataset.id===id){d.classList.toggle('on',on);d.setAttribute('aria-pressed',on);gl(d)}if(location.hash.indexOf('secilmis')>=0)renderFav()}
 function pickCompany(id){toggle(S.companies,id);render();if(S.companies.indexOf(id)>=0)setTimeout(function(){$('cars').scrollIntoView({behavior:'smooth',block:'start'})},120)}
 function clearCompanies(){S.companies=[];render()}
-function renderBrands(q){q=(q!==undefined?q:$('bq').value||'').toLowerCase();var cnt={};CARS.forEach(function(c){cnt[c.brand]=(cnt[c.brand]||0)+1});
- var h='';if(!q){h+='<div class="lbl" style="margin:0">'+t('popular')+'</div><div class="btiles">'+TOP.map(function(b){var on=S.brands.indexOf(b)>=0;return '<button class="btile'+(on?' on':'')+'" onclick="toggle(S.brands,\''+b+'\');renderBrands()">'+logo(b,36)+'<span>'+b.replace('Mercedes-Benz','Mercedes')+'</span></button>'}).join('')+'</div><div class="lbl" style="margin:8px 0 0">'+t('allBrands')+'</div>'}
+function openModels(b){BV=b;$('bq').value='';renderBrands();var sb=document.querySelector('#sh-brand .sh-body');if(sb)sb.scrollTop=0}
+function backBrands(){BV=null;$('bq').value='';renderBrands()}
+function allModels(b){var on=S.brands.indexOf(b)>=0&&!modelsOf(b).length;S.models=S.models.filter(function(m){return m.split('|')[0]!==b});var i=S.brands.indexOf(b);if(on){if(i>=0)S.brands.splice(i,1)}else if(i<0)S.brands.push(b);renderBrands()}
+function pickModel(b,m){toggle(S.models,b+'|'+m);var has=modelsOf(b).length,i=S.brands.indexOf(b);if(has&&i<0)S.brands.push(b);if(!has&&i>=0)S.brands.splice(i,1);renderBrands()}
+function renderBrands(q){q=(q!==undefined?q:$('bq').value||'').toLowerCase();var cnt={};CARS.forEach(function(c){cnt[c.brand]=(cnt[c.brand]||0)+1});var h='';
+ if(BV){var b=BV,mc={};CARS.forEach(function(c){if(c.brand===b)mc[c.model]=(mc[c.model]||0)+1});var ms=Object.keys(mc).sort().filter(function(m){return !q||m.toLowerCase().indexOf(q)>=0});var sel=modelsOf(b),allOn=S.brands.indexOf(b)>=0&&!sel.length;
+  h+='<button class="bback" onclick="backBrands()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>'+t('allBrands')+'</button>';
+  h+='<div class="bhead">'+logo(b,34)+'<span><b>'+b+'</b><small>'+t('models')+'</small></span></div>';
+  if(!(cnt[b]||0)){h+='<p class="count" style="text-align:center;padding:28px 0">'+t('noModels')+'</p>'}
+  else{h+='<div class="blist"><button class="brow'+(allOn?' on':'')+'" onclick="allModels(\''+esq(b)+'\')"><span class="bn">'+t('allModels')+'</span><small>'+cnt[b]+'</small><span class="bx">'+(allOn?CK:'')+'</span></button>'+ms.map(function(m){var on=sel.indexOf(m)>=0;return '<button class="brow'+(on?' on':'')+'" onclick="pickModel(\''+esq(b)+'\',\''+esq(m)+'\')"><span class="bn">'+m+'</span><small>'+mc[m]+'</small><span class="bx">'+(on?CK:'')+'</span></button>'}).join('')+'</div>'}
+  $('blist').innerHTML=h;updCount();return}
+ if(!q){h+='<div class="lbl" style="margin:0">'+t('popular')+'</div><div class="btiles">'+TOP.map(function(b){var on=S.brands.indexOf(b)>=0;return '<button class="btile'+(on?' on':'')+'" onclick="openModels(\''+esq(b)+'\')">'+logo(b,36)+'<span>'+b.replace('Mercedes-Benz','Mercedes')+'</span><small class="bcnt">'+(cnt[b]||0)+'</small></button>'}).join('')+'</div><div class="lbl" style="margin:8px 0 0">'+t('allBrands')+'</div>'}
  var list=BRANDS.map(function(x){return x.n}).filter(function(b){return !q||b.toLowerCase().indexOf(q)>=0});
- h+='<div class="blist">'+(list.map(function(b){var on=S.brands.indexOf(b)>=0;var n=cnt[b]||0;return '<button class="brow'+(on?' on':'')+'" onclick="toggle(S.brands,\''+b+'\');renderBrands()">'+logo(b,26)+'<span class="bn">'+b+'</span><small>'+(n?n:'')+'</small><span class="bx">'+(on?CK:'')+'</span></button>'}).join('')||'<p class="count">'+t('nothing')+'</p>')+'</div>';
+ h+='<div class="blist">'+(list.map(function(b){var on=S.brands.indexOf(b)>=0;var n=cnt[b]||0;var ms=modelsOf(b);return '<button class="brow'+(on?' on':'')+'" onclick="openModels(\''+esq(b)+'\')">'+logo(b,26)+'<span class="bn">'+b+(on?'<small class="bsub">'+(ms.length?ms.join(', '):t('allModels'))+'</small>':'')+'</span><small class="bcnt">'+n+'</small>'+CHEV+'</button>'}).join('')||'<p class="count">'+t('nothing')+'</p>')+'</div>';
  $('blist').innerHTML=h;updCount()}
 function renderCompanySheet(){if(!COMPANIES.length){$('clist').innerHTML='<p class="count" style="text-align:center;padding:40px 0;opacity:.7">'+t('soon')+'</p>';updCount();return}$('clist').innerHTML=COMPANIES.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var on=S.companies.indexOf(co.id)>=0;return '<button class="brow'+(on?' on':'')+'" onclick="toggle(S.companies,\''+co.id+'\');renderCompanySheet()"><span class="bl" style="width:40px;height:40px;background:var(--soft);border-radius:10px">'+STORE.replace(/22/g,'20')+'</span><span class="bn" style="display:flex;align-items:center;gap:6px">'+co.name+'</span><small>'+nCars(n)+'</small><span class="bx">'+(on?CK:'')+'</span></button>'}).join('');updCount()}
 function renderFilter(){
@@ -218,7 +233,7 @@ function themeSeg(){return '<div class="seg tseg">'+['light','dark','auto'].map(
 var lastList='#/',prevH='',curH='';
 function goBack(){if(history.length>1)history.back();else location.hash=lastList}
 var openId=null;
-function openSheet(n){closeAll(true);openId='sh-'+n;if(n==='filter')renderFilter();if(n==='brand'){$('bq').value='';renderBrands()}if(n==='company')renderCompanySheet();$('scrim').classList.add('on');$(openId).classList.add('on');document.body.style.overflow='hidden'}
+function openSheet(n){closeAll(true);openId='sh-'+n;BV=null;if(n==='filter')renderFilter();if(n==='brand'){$('bq').value='';renderBrands()}if(n==='company')renderCompanySheet();$('scrim').classList.add('on');$(openId).classList.add('on');document.body.style.overflow='hidden'}
 function closeAll(keep){['sh-brand','sh-filter','sh-company'].forEach(function(i){$(i).classList.remove('on')});if(!keep){$('scrim').classList.remove('on');document.body.style.overflow=''}openId=null}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();closeViewer()}});
 var FLAGS={az:'<svg width="36" height="24" viewBox="0 0 36 24" style="border-radius:4px;display:block"><rect width="36" height="8" fill="#00B5E2"/><rect y="8" width="36" height="8" fill="#EF3340"/><rect y="16" width="36" height="8" fill="#509E2F"/><circle cx="16.6" cy="12" r="3.6" fill="#fff"/><circle cx="17.6" cy="12" r="2.9" fill="#EF3340"/><polygon points="21.20,9.70 21.58,11.08 22.83,10.37 22.12,11.62 23.50,12.00 22.12,12.38 22.83,13.63 21.58,12.92 21.20,14.30 20.82,12.92 19.57,13.63 20.28,12.38 18.90,12.00 20.28,11.62 19.57,10.37 20.82,11.08" fill="#fff"/></svg>',ru:'<svg width="36" height="24" viewBox="0 0 36 24" style="border-radius:4px;display:block;box-shadow:inset 0 0 0 1px #E5E7EB"><rect width="36" height="8" fill="#fff"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/></svg>',en:'<svg width="36" height="24" viewBox="0 0 36 24" style="border-radius:4px;display:block"><rect width="36" height="24" fill="#012169"/><path d="M0 0L36 24M36 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0L36 24M36 0L0 24" stroke="#C8102E" stroke-width="1.8"/><path d="M18 0V24M0 12H36" stroke="#fff" stroke-width="7"/><path d="M18 0V24M0 12H36" stroke="#C8102E" stroke-width="4"/></svg>'},LNAME={az:'Azərbaycan dili',ru:'Русский язык',en:'English'};
