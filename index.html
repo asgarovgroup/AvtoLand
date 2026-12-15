@@ -526,7 +526,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 
 <!-- KABİNET -->
 <section class="view" id="v-cab">
-<header class="topbar"><span></span><a class="brand" href="#/" data-ia="a.home"><span class="btxt"><span class="logo"><b><i>A</i>VTO</b><span>LAND<small>.AZ</small></span></span><small class="bsubt2" data-i="foot.about"></small></span></a><a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
+<header class="topbar"><span></span><a class="brand" href="#/" data-ia="a.home"><span class="btxt"><span class="logo"><b><i>A</i>VTO</b><span>LAND<small onclick="event.preventDefault();event.stopPropagation();location.hash='#/admin'">.AZ</small></span></span><small class="bsubt2" data-i="foot.about"></small></span></a><a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
 <div class="wrap cabwrap">
 <div class="cab">
 <h1 data-i="cab.h"></h1>
@@ -541,7 +541,6 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 </div>
 <div class="or"><span data-i="or"></span></div>
 <a class="reg" href="#/menyu/qeydiyyat"><span class="hico" style="width:40px;height:40px;border-radius:12px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="flex:1"><b data-i="reg.b"></b><small data-i="reg.s"></small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-<a class="adminlink" href="#/admin">Admin</a>
 </div>
 <div class="wrap" id="cabDash" style="display:none;padding-top:16px;padding-bottom:24px;flex-direction:column;gap:14px"></div>
 </section>
@@ -606,9 +605,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=45"></script>
-<script src="app.js?v=45"></script>
-<script src="admin.js?v=45"></script>
-<script src="company.js?v=45"></script>
+<script src="i18n.js?v=46"></script>
+<script src="app.js?v=46"></script>
+<script src="admin.js?v=46"></script>
+<script src="company.js?v=46"></script>
 </body>
 </html>
