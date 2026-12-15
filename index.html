@@ -24,7 +24,7 @@ main>*{flex-shrink:0}
 <button aria-label="Menyu" onclick="openMenu()" style="justify-self: end; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; padding: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
-<main class="ns" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; padding: 6px 0 28px">
+<main class="ns" onscroll="onMainScroll(this)" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; padding: 6px 0 28px">
 
 <div style="padding: 0 20px">
 <a href="#top" aria-label="Reklam yeri: şirkətinizin reklamını yerləşdirin" style="height: 230px; border-radius: 20px; background: #1D4ED8; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 0 24px; box-sizing: border-box">
@@ -47,8 +47,7 @@ main>*{flex-shrink:0}
 </section>
 
 <section id="cars" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px">
-<div style="position: sticky; top: 0; z-index: 5; background: #ffffff; margin: 0 -20px; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #F0F1F4">
-<h2 style="margin: 0; font-weight: 600; font-size: 18px">Avtomobillər</h2>
+<div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px">
 <div style="display: flex; align-items: center; gap: 8px">
 <label style="height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 10px; border-radius: 10px; background: #F3F4F6"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sırala</span><select style="max-width: 96px; border: 0; background: transparent; font: 500 12px Montserrat, sans-serif; color: #0B0B0F"><option>Yenilər</option><option>Ucuz</option><option>Baha</option></select></label>
 <button onclick="openFilter()" style="height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 10px; border: 0; background: #0B0B0F; color: #ffffff; font: 500 13px Montserrat, sans-serif; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtr</button>
@@ -114,10 +113,14 @@ main>*{flex-shrink:0}
 
 </main>
 
-<nav aria-label="Alt menyu" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #ECEEF2; background: #ffffff; padding: 6px 0 max(4px, env(safe-area-inset-bottom))">
-<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; color: #1D4ED8; font-size: 12px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Avtomobillər</a>
-<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; color: #6B7280; font-size: 12px; font-weight: 300"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Seçilmişlər</a>
-<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; color: #6B7280; font-size: 12px; font-weight: 300"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Kabinet</a>
+<div id="fabOn" hidden style="position: absolute; right: 16px; bottom: 68px; z-index: 6">
+<button onclick="openFilter()" style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 999px; border: 0; background: #0B0B0F; color: #ffffff; font: 500 15px Montserrat, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(11,11,15,0.25)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtr</button>
+</div>
+
+<nav aria-label="Alt menyu" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #ECEEF2; background: #ffffff; padding: 4px 0 max(2px, env(safe-area-inset-bottom))">
+<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; color: #1D4ED8; font-size: 10px; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Avtomobillər</a>
+<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; color: #6B7280; font-size: 10px; font-weight: 300"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Seçilmişlər</a>
+<a href="#top" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; color: #6B7280; font-size: 10px; font-weight: 300"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Kabinet</a>
 </nav>
 
 <div id="filterOpen" hidden style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end">
@@ -149,6 +152,7 @@ main>*{flex-shrink:0}
 <script>
 function show(id,v){document.getElementById(id).hidden=!v}
 function openMenu(){show('menuOpen',1)}function closeMenu(){show('menuOpen',0)}
+function onMainScroll(el){var t=document.getElementById('cars');show('fabOn',t.getBoundingClientRect().top-el.getBoundingClientRect().top<60)}
 function openFilter(){show('filterOpen',1)}function closeFilter(){show('filterOpen',0)}
 function pickLang(c){document.querySelectorAll('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===c;b.style.background=on?'#ffffff':'transparent';b.setAttribute('aria-pressed',on?'true':'false');});try{localStorage.setItem('lang',c)}catch(e){}}
 try{var l=localStorage.getItem('lang');if(l)pickLang(l)}catch(e){}
