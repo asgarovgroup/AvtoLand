@@ -8,12 +8,12 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
 <style>
 :root{--blue:#1D4ED8;--ink:#0B0B0F;--mute:#6B7280;--line:#E5E7EB;--soft:#F3F4F6;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input,select{font:inherit}
@@ -31,26 +31,26 @@ header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;paddi
 .banner{height:230px;border-radius:20px;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 24px;transition:transform .2s}
 .banner:active{transform:scale(.99)}
 .tag{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--blue);background:#fff;padding:4px 8px;border-radius:6px}
-.banner h2{margin:0;font-size:22px;font-weight:700;line-height:1.25}
+.banner h2{margin:0;font-size:22px;font-weight:600;line-height:1.25}
 .btn-dark{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;transition:opacity .2s,transform .2s}
 .btn-dark:active{transform:scale(.98);opacity:.9}
 .row-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.row-head h3{margin:0;font-size:17px;font-weight:700}
+.row-head h3{margin:0;font-size:17px;font-weight:600}
 .row-head a{font-size:13px;font-weight:600;color:var(--blue)}
-.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
-.co{flex:none;width:112px;border-radius:14px;background:var(--soft);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1.5px solid transparent;position:relative;transition:border-color .2s,background .2s;scroll-snap-align:start}
-.co .lg{width:44px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue)}
+.co{flex:none;width:104px;border-radius:14px;background:var(--soft);padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1.5px solid transparent;position:relative;transition:border-color .2s,background .2s;scroll-snap-align:start}
+.co .lg{width:52px;height:52px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--blue)}
 .co b{font-size:12px;font-weight:600}.co small{font-size:10px;color:var(--mute)}
 .co.sel{border-color:var(--blue);background:#EEF2FF}
 .co .ck{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--blue);display:none;align-items:center;justify-content:center}
 .co.sel .ck{display:flex}
 .search{display:flex;gap:8px}
-.sfield{flex:1;min-width:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line);border-radius:12px;text-align:left;transition:border-color .2s}
-.sfield:active{border-color:var(--ink)}
+.sfield{flex:1;min-width:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1.5px solid var(--blue);border-radius:12px;text-align:left;transition:border-color .2s}
+.sfield:active{background:#F5F7FF}
 .sfield small{display:block;font-size:10px;color:var(--mute)}
-.sfield span{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fbtn{flex:none;width:48px;height:48px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative}
+.sfield span{display:block;font-size:15px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbtn{flex:none;width:56px;height:56px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative}
 .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#3B82F6;border:1.5px solid var(--ink);display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:#EEF2FF;color:var(--blue);font-size:12px;font-weight:600}
@@ -63,20 +63,20 @@ header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;paddi
 .car .ph{height:112px;background:#E5E7EB;color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:11px;position:relative}
 .heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .heart:active{transform:scale(.88)}
-.heart.on svg{fill:#E11D48;stroke:#E11D48}
+.heart.on svg{fill:#1D4ED8;stroke:#1D4ED8}
 .car .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
 .car .cl{font-size:10px;font-weight:600;color:var(--blue)}
-.car .nm{font-size:14px;font-weight:700}
+.car .nm{font-size:14px;font-weight:600}
 .car .mt{font-size:11px;color:var(--mute)}
 .car .co2{font-size:11px;color:var(--mute)}
-.car .pr{margin-top:4px;font-size:15px;font-weight:700}.car .pr small{font-size:11px;font-weight:400;color:var(--mute)}
+.car .pr{margin-top:4px;font-size:15px;font-weight:600}.car .pr small{font-size:11px;font-weight:400;color:var(--mute)}
 .empty{text-align:center;padding:40px 20px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:12px}
 .empty .ic{width:64px;height:64px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center}
-.empty h4{margin:0;color:var(--ink);font-size:16px;font-weight:700}
+.empty h4{margin:0;color:var(--ink);font-size:16px;font-weight:600}
 .empty p{margin:0;font-size:13px;line-height:1.5}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ECEEF2;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:var(--mute);transition:color .2s}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:400;color:var(--mute);transition:color .2s}
 nav.tabs a svg{stroke:currentColor;transition:transform .2s}
 nav.tabs a.on{color:var(--blue);font-weight:600}
 nav.tabs a:active svg{transform:scale(.9)}
@@ -88,16 +88,16 @@ nav.tabs a:active svg{transform:scale(.9)}
 .sheet.on{transform:none}
 .sheet .grab{align-self:center;width:40px;height:4px;border-radius:2px;background:#D1D5DB;margin:10px 0 4px}
 .sh-head{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 8px}
-.sh-head h3{margin:0;font-size:18px;font-weight:700}
+.sh-head h3{margin:0;font-size:18px;font-weight:600}
 .x{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
 .sh-body{overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
 .sh-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #F0F1F4}
 .btn-line{height:50px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:600}
 .btn-main{height:50px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
-.lbl{font-size:13px;font-weight:700;margin-bottom:10px}
+.lbl{font-size:13px;font-weight:600;margin-bottom:10px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
-.seg button{height:38px;border-radius:9px;font-size:13px;font-weight:500;transition:background .2s}
-.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button{height:38px;border-radius:9px;font-size:13px;font-weight:400;transition:background .2s}
+.seg button.on{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;transition:all .2s}
 .pick button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
@@ -109,10 +109,10 @@ nav.tabs a:active svg{transform:scale(.9)}
 .brow{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #F0F1F4;text-align:left;width:100%}
 .brow .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid #C9CDD5;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .brow.on .bx{background:var(--ink);border-color:var(--ink)}
-.brow span{flex:1;font-size:15px;font-weight:500}.brow small{color:var(--mute);font-size:12px}
+.brow span{flex:1;font-size:15px;font-weight:400}.brow small{color:var(--mute);font-size:12px}
 .side{position:fixed;z-index:31;top:0;bottom:0;right:0;width:min(330px,88vw);background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:calc(10px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
 .side.on{transform:none}
-.mitem{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid #F0F1F4;font-size:15px;font-weight:500}
+.mitem{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid #F0F1F4;font-size:15px;font-weight:400}
 .mitem .mi{width:36px;height:36px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center}
 .mitem .ar{margin-left:auto}
 .mitem:active{opacity:.6}
@@ -120,9 +120,9 @@ nav.tabs a:active svg{transform:scale(.9)}
 .lang button{height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600}
 .lang button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .card{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.card h3{margin:0;font-size:18px;font-weight:700}.card p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
+.card h3{margin:0;font-size:18px;font-weight:600}.card p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
 .note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;color:#374151}
-.page-title{margin:4px 0 0;font-size:22px;font-weight:700}
+.page-title{margin:4px 0 0;font-size:22px;font-weight:600}
 </style>
 </head>
 <body>
@@ -192,7 +192,7 @@ nav.tabs a:active svg{transform:scale(.9)}
 
 <nav class="tabs" aria-label="Əsas menyu"><div class="in">
 <a href="#/" data-tab="home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Avtomobillər</a>
-<a href="#/secilmisler" data-tab="fav"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Seçilmişlər</a>
+<a href="#/secilmisler" data-tab="fav"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Seçilmişlər</a>
 <a href="#/kabinet" data-tab="cab"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Kabinet</a>
 </div></nav>
 
@@ -229,7 +229,7 @@ nav.tabs a:active svg{transform:scale(.9)}
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="logo" style="font-size:20px"><b>AVTO</b><span>LAND.AZ</span></span><button class="x" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav style="display:flex;flex-direction:column">
 <a class="mitem" href="#/" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>Avtomobillər<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-<a class="mitem" href="#/secilmisler" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Seçilmişlər<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="mitem" href="#/secilmisler" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span>Seçilmişlər<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
 <a class="mitem" href="#/kabinet" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>Şəxsi kabinet<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
 <a class="mitem" href="#/kabinet" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 21h8V9l-8-2"/></svg></span>Şirkət qeydiyyatı<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
 <a class="mitem" href="#/" onclick="closeAll()"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6"/></svg></span>Reklam və əməkdaşlıq<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -246,7 +246,7 @@ nav.tabs a:active svg{transform:scale(.9)}
 </aside>
 
 <script>
-var COMPANIES=[{id:'a',name:'Şirkət A'},{id:'b',name:'Şirkət B'},{id:'c',name:'Şirkət C'},{id:'d',name:'Şirkət D'}];
+var COMPANIES=[{id:'a',name:'Şirkət 1'},{id:'b',name:'Şirkət 2'},{id:'c',name:'Şirkət 3'},{id:'d',name:'Şirkət 4'}];
 var CARS=[
 {id:1,brand:'Hyundai',model:'Elantra',cls:'Sedan',tr:'Avtomat',fuel:'Benzin',price:55,co:'a'},
 {id:2,brand:'Kia',model:'Sportage',cls:'SUV',tr:'Avtomat',fuel:'Benzin',price:80,co:'b'},
@@ -275,8 +275,8 @@ function filtered(st){st=st||S;var r=CARS.filter(function(c){
  if(st.pmin!==''&&c.price<+st.pmin)return false;
  if(st.pmax!==''&&c.price>+st.pmax)return false;return true});
  r.sort(function(a,b){return st.sort==='cheap'?a.price-b.price:st.sort==='exp'?b.price-a.price:b.id-a.id});return r}
-function carHTML(c){var on=FAV.indexOf(c.id)>=0;return '<article class="car"><div class="ph">Şəkil<button class="heart'+(on?' on':'')+'" aria-label="Seçilmişlərə əlavə et" aria-pressed="'+on+'" onclick="favToggle('+c.id+',this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div><div class="bd"><span class="cl">'+c.cls+'</span><span class="nm">'+c.brand.replace('Mercedes-Benz','Mercedes')+' '+c.model+'</span><span class="mt">'+c.tr+' | '+c.fuel+'</span><span class="co2">'+coName(c.co)+'</span><span class="pr">'+c.price+' ₼ <small>/ gün</small></span></div></article>'}
-function renderCompanies(){$('companies').innerHTML=COMPANIES.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var sel=S.companies.indexOf(co.id)>=0;return '<button class="co'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="pickCompany(\''+co.id+'\')"><span class="ck">'+CK+'</span><span class="lg">'+co.name.slice(-1)+'</span><b>'+co.name+'</b><small>'+n+' avtomobil</small></button>'}).join('')}
+function carHTML(c){var on=FAV.indexOf(c.id)>=0;return '<article class="car"><div class="ph">Şəkil<button class="heart'+(on?' on':'')+'" aria-label="Seçilmişlərə əlavə et" aria-pressed="'+on+'" onclick="favToggle('+c.id+',this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></button></div><div class="bd"><span class="cl">'+c.cls+'</span><span class="nm">'+c.brand.replace('Mercedes-Benz','Mercedes')+' '+c.model+'</span><span class="mt">'+c.tr+' | '+c.fuel+'</span><span class="pr">'+c.price+' ₼ <small>/ gün</small></span></div></article>'}
+function renderCompanies(){$('companies').innerHTML=COMPANIES.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var sel=S.companies.indexOf(co.id)>=0;return '<button class="co'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="pickCompany(\''+co.id+'\')"><span class="ck">'+CK+'</span><span class="lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 21h8V9l-8-2"/></svg></span><small>'+n+' avtomobil</small></button>'}).join('')}
 function renderActive(){var h=[];
  S.companies.forEach(function(v){h.push(chip(coName(v),"rm('companies','"+v+"')"))});
  S.brands.forEach(function(v){h.push(chip(v,"rm('brands','"+v+"')"))});
@@ -293,7 +293,7 @@ function render(){renderCompanies();renderActive();var r=filtered();
  $('grid').innerHTML=r.length?r.map(carHTML).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h4>Avtomobil tapılmadı</h4><p>Filtrləri dəyişin və ya sıfırlayın.</p></div>';
  $('brandLabel').textContent=S.brands.length?S.brands.join(', '):'Bütün markalar';renderFav()}
 function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0});
- $('favGrid').innerHTML=r.length?r.map(carHTML).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h4>Seçilmiş avtomobil yoxdur</h4><p>Bəyəndiyiniz avtomobilin üzərindəki ürək işarəsinə toxunun.</p><a class="btn-dark" href="#/">Avtomobillərə baxın</a></div>'}
+ $('favGrid').innerHTML=r.length?r.map(carHTML).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></div><h4>Seçilmiş avtomobil yoxdur</h4><p>Bəyəndiyiniz avtomobilin üzərindəki ulduz işarəsinə toxunun.</p><a class="btn-dark" href="#/">Avtomobillərə baxın</a></div>'}
 function favToggle(id,el){toggle(FAV,id);try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}var on=FAV.indexOf(id)>=0;document.querySelectorAll('.heart').forEach(function(h){if(h.getAttribute('onclick').indexOf('('+id+',')>0){h.classList.toggle('on',on);h.setAttribute('aria-pressed',on)}});if(location.hash.indexOf('secilmis')>=0)renderFav()}
 function pickCompany(id){toggle(S.companies,id);render();if(S.companies.indexOf(id)>=0)setTimeout(function(){$('cars').scrollIntoView({behavior:'smooth',block:'start'})},120)}
 function clearCompanies(){S.companies=[];render()}
