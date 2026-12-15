@@ -16,7 +16,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:300;word-spacing:1.5px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0;color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:300;word-spacing:1.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input,select{font:inherit}
@@ -381,7 +381,7 @@ html.splash body{overflow:hidden}
 .adtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;overscroll-behavior-x:contain}
 .adtrack::-webkit-scrollbar{display:none}
 .adtrack>.banner{flex:none;width:100%;height:auto;aspect-ratio:2/1;scroll-snap-align:center;gap:10px}
-.adtrack>.banner h2{font-size:20px}
+.adtrack>.banner h2{font-size:20px;color:#fff;font-weight:600}
 .adtrack>.banner .btn-dark{padding:10px 16px;font-size:13px}
 .banner>.adlbl{position:absolute;z-index:3;top:10px;right:12px;font-size:9px;font-weight:600;letter-spacing:1.2px;color:#fff;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3px 7px;border-radius:5px}
 .adimg{padding:0}.adimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -522,8 +522,8 @@ html.splash body{overflow:hidden}
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=33"></script>
-<script src="app.js?v=33"></script>
-<script src="admin.js?v=33"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
+<script src="admin.js?v=34"></script>
 </body>
 </html>

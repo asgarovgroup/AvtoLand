@@ -106,7 +106,7 @@ function brandLabelTxt(){return S.brands.map(function(b){var ms=modelsOf(b);retu
 function emptyHTML(icon,h,p,extra){return '<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg></div><h4>'+h+'</h4><p>'+p+'</p>'+(extra||'')+'</div>'}
 function render(){renderCompanies();renderActive();var r=filtered();
  var any=S.companies.length||S.brands.length||S.classes.length||S.trans.length||S.pmin!==''||S.pmax!=='';$('count').textContent=foundTxt(r.length);$('count').style.display=any?'block':'none';
- $('grid').innerHTML=r.length?r.map(carHTML).join(''):!CARS.length?emptyHTML('<path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/>',t('noCars'),t('noCarsP')):emptyHTML('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',t('notFound'),t('notFoundP'));
+ $('grid').innerHTML=r.length?r.map(carHTML).join(''):!CARS.length?emptyHTML(CARF,t('noCars'),t('noCarsP')):emptyHTML('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',t('notFound'),t('notFoundP'));
  $('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav()}
 function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0});
  $('favGrid').innerHTML=r.length?r.map(carHTML).join(''):emptyHTML('<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',t('favEmpty'),t('favEmptyP'),'<a class="btn-dark" href="#/">'+t('browse')+'</a>')}
