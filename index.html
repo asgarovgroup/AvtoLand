@@ -111,7 +111,7 @@ nav.tabs a:active svg{transform:scale(.9)}
 .brow .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid #C9CDD5;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .brow.on .bx{background:var(--ink);border-color:var(--ink)}
 .brow .bn{flex:1;font-size:15px;font-weight:400}.brow small{color:var(--mute);font-size:12px}
-.side{position:fixed;z-index:31;top:0;bottom:0;right:0;width:max(50vw,200px);max-width:330px;background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:calc(10px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.side{position:fixed;z-index:31;top:0;bottom:0;right:0;width:80vw;max-width:400px;background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:calc(10px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
 .side.on{transform:none}
 .mitem{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid #F0F1F4;font-size:15px;font-weight:400}
 .mitem .mi{width:36px;height:36px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center}
@@ -152,10 +152,11 @@ nav.tabs a:active svg{transform:scale(.9)}
 .cab a{font-size:13px;font-weight:600;color:var(--blue)}
 .reg{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1.5px solid var(--blue);background:#fff;text-align:left}
 .reg b{display:block;font-size:15px;font-weight:600}.reg small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-.lang2{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lang2{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .lflag{height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--soft);animation:fade .2s ease}
 .lflag.cur{background:#fff;border:1px solid var(--line)}
-.lopts{display:flex;flex-direction:column;gap:8px}
+.lopts{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lopts .lflag{padding-right:34px}
 </style>
 </head>
 <body>
@@ -264,10 +265,10 @@ nav.tabs a:active svg{transform:scale(.9)}
 </div>
 
 <!-- MENYU -->
-<aside class="side" id="side" role="dialog" aria-label="Menyu">
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="logo" style="font-size:15px"><b>AVTO</b><span>LAND.AZ</span></span><button class="x" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
-<div class="lang2" id="lang"></div>
+<aside class="side" id="side" role="dialog" aria-label="Dil seçimi">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div style="display:flex;align-items:flex-start;gap:14px"><span style="font-size:17px;font-weight:600;line-height:48px">Dil</span><div class="lang2" id="lang" style="align-items:flex-start"></div></div>
+<button class="x" style="margin-top:4px" aria-label="Bağla" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </aside>
 
