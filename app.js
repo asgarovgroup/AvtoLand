@@ -1,6 +1,6 @@
 /* AvtoLand.az */
 /* Əlaqə məlumatları — boş olanlar «Tezliklə» kimi göstərilir */
-var CONTACT={wa:'',phone:'',instagram:'',email:'info@avtoland.az'};
+var CONTACT={wa:'+994 55 391 20 20',phone:'+994 55 391 20 20',instagram:'',email:'info@avtoland.az'};
 
 var DEFAULT_CO=[{id:'a',name:'Şirkət 1',addr:'Bakı',phone:''},{id:'b',name:'Şirkət 2',addr:'Bakı',phone:''},{id:'c',name:'Şirkət 3',addr:'Bakı',phone:''},{id:'d',name:'Şirkət 4',addr:'Bakı',phone:''}];
 var ALL_CARS=[
