@@ -36,7 +36,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
  lw.style.display='none';d.style.display='';var en=CB.enter;CB.enter=false;d.classList.toggle('enter',!!en);
  var cars=myCars(co),act=cars.filter(function(c){return c.status==='active'}).length,pen=cars.filter(function(c){return c.status==='pending'}).length,busy=cars.filter(function(c){return c.busy}).length;
  var h='<div class="dhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLowerCase()+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
- +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'+(function(){var n=trialLeft(co);return '<div class="trial'+(n>0?'':' end')+'"><span class="tico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg></span><span><b>'+t('d.trial')+'</b><small>'+(n>0?t('d.left').replace('{n}',n).replace('{d}',dmy(trialEnd(co))):t('d.ended'))+'</small></span></div>'})()
+ +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'
  
  if(CB.form){h+=carForm(co)}
  else{
