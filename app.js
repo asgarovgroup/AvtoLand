@@ -238,7 +238,7 @@ function pageBack(){if(prevH)history.back();else location.hash='#/menyu'}
 
 /* ---------- KABİNET GİRİŞİ ---------- */
 function cabLogin(f){var code=f.elements[0].value.trim(),pass=f.elements[1].value,c=DB.companies.filter(function(x){return x.code===code&&x.pass===pass})[0],m=$('cabMsg');
- if(c&&c.active){try{sessionStorage.setItem('al_co',c.id)}catch(e){}m.style.display='none';f.reset();renderCab();window.scrollTo(0,0);return false}
+ if(c&&c.active){try{sessionStorage.setItem('al_co',c.id)}catch(e){}if(window.CB)CB.enter=true;m.style.display='none';f.reset();renderCab();window.scrollTo(0,0);return false}
  m.className='cabmsg';m.textContent=!c?t('cab.err'):t('cab.blocked');m.style.display='block';return false}
 
 /* ---------- TEMA ---------- */
@@ -276,7 +276,7 @@ function route(keep){
  document.body.classList.toggle('detail',v==='car');
  document.body.classList.toggle('full',v==='menu'||v==='page'||v==='admin');
  document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===v)});
- if(v==='car')renderCar(+m[1]);if(v==='co'&&window.renderCoPage)renderCoPage(mc[1]);if(v==='cab'&&window.renderCab)renderCab();if(v==='fav')renderFav();if(v==='home')render();if(v==='menu')renderMenu();if(v==='page')renderPage(pk);if(v==='admin')renderAdmin();
+ if(!keep){if(v==='admin'&&window.AD)AD.enter=true;if(v==='cab'&&window.CB)CB.enter=true}if(v==='car')renderCar(+m[1]);if(v==='co'&&window.renderCoPage)renderCoPage(mc[1]);if(v==='cab'&&window.renderCab)renderCab();if(v==='fav')renderFav();if(v==='home')render();if(v==='menu')renderMenu();if(v==='page')renderPage(pk);if(v==='admin')renderAdmin();
  if(!keep)window.scrollTo(0,v==='home'?homeY:0);onScroll()}
 function onScroll(){var f=document.querySelector('#v-home .foot');var on=$('v-home').classList.contains('on')&&$('cars').getBoundingClientRect().top<40&&!(f&&f.getBoundingClientRect().top<window.innerHeight);$('fab').classList.toggle('show',on)}
 window.addEventListener('hashchange',function(){route()});window.addEventListener('scroll',onScroll,{passive:true});

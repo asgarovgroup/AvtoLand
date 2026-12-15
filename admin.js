@@ -1,5 +1,5 @@
 /* AvtoLand.az — Admin panel */
-var AD={logged:false,tab:'co',form:null,shown:{},confirm:null,created:null,err:'',flash:null};
+var AD={logged:false,tab:null,form:null,shown:{},confirm:null,created:null,err:'',flash:null};
 try{AD.logged=sessionStorage.getItem('al_admin')==='1'}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function clean(s){return String(s||'').replace(/[<>"'`]/g,'').trim()}
@@ -13,7 +13,7 @@ function admLogin(f){var p=f.elements.p.value,p2=f.elements.p2?f.elements.p2.val
 function admIn(){AD.logged=true;AD.err='';try{sessionStorage.setItem('al_admin','1')}catch(e){}renderAdmin()}
 function admOut(){AD.logged=false;try{sessionStorage.removeItem('al_admin')}catch(e){}location.hash='#/kabinet'}
 function coById(id){return DB.companies.filter(function(c){return c.id===id})[0]}
-function carsOf(id){return ALL_CARS.filter(function(c){return c.co===id}).length}
+function carsOf(id){return DB.cars.filter(function(c){return c.co===id}).length}
 function credText(c){return 'Salam, '+c.name+'! AvtoLand.az kabinetinə giriş məlumatlarınız:\nŞirkət kodu: '+c.code+'\nŞifrə: '+c.pass+'\nGiriş: '+location.origin+location.pathname+'#/kabinet'}
 function credWa(c){return 'https://wa.me/'+String(c.wa||c.phone||'').replace(/\D/g,'')+'?text='+encodeURIComponent(credText(c))}
 function admCopy(id){var c=coById(id);var done=function(){AD.flash=id;renderAdmin();setTimeout(function(){AD.flash=null;renderAdmin()},1500)};
@@ -23,6 +23,20 @@ function admDel(id){if(AD.confirm!==id){AD.confirm=id;renderAdmin();return}
  DB.companies=DB.companies.filter(function(c){return c.id!==id});var i=S.companies.indexOf(id);if(i>=0)S.companies.splice(i,1);AD.confirm=null;if(AD.created===id)AD.created=null;saveDB();renderAdmin()}
 function admVer(id){var c=coById(id);c.verified=!c.verified;saveDB();renderAdmin()}
 function admMod(id,st){var c=DB.cars.filter(function(x){return x.id===id})[0];if(c){c.status=st;saveDB();renderAdmin()}}
+function admTab(t){AD.tab=t;AD.form=null;AD.review=null;AD.enter=true;renderAdmin();window.scrollTo(0,0)}
+function admReview(id){AD.review=id;AD.reason='';AD.enter=true;renderAdmin();window.scrollTo(0,0)}
+function admDecide(id,st){var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;var r=document.getElementById('rvReason');c.status=st;c.reason=st==='rejected'?(r?r.value.replace(/[<>]/g,'').trim():''):'';saveDB();AD.review=null;AD.enter=true;AD.flashMsg=st==='active'?'Elan təsdiqləndi və saytda dərc olundu.':'Elan rədd edildi. Şirkət səbəbi kabinetdə görəcək.';renderAdmin();window.scrollTo(0,0)}
+function reviewHTML(c){var co=coById(c.co)||{},ph=pics(c)||[],wa=String(co.wa||co.phone||'').replace(/\D/g,'');
+ var rows=[['Marka',c.brand],['Model',c.model],['Buraxılış ili',c.year],['Gündəlik qiymət',money(c.price)],['Sinif',c.cls],['Sürətlər qutusu',c.tr],['Yanacaq',c.fuel],['Yer sayı',c.seats],['Mühərrik',c.eng||'—'],['Depozit',money(c.dep)],['Minimum yaş',c.age],['Sürücülük stajı',c.exp+' il'],['Gündəlik yürüş limiti',c.km+' km'],['Ünvana çatdırılma',c.del?'Var':'Yoxdur']];
+ var st=c.status==='pending'?'<span class="badge pend">Yoxlamada</span>':c.status==='rejected'?'<span class="badge off">Rədd edilib</span>':'<span class="badge">Saytda</span>';
+ return '<button class="bback" onclick="AD.review=null;AD.enter=true;renderAdmin()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Geri</button>'
+ +'<div class="acard"><h4>'+esc(carName(c))+', '+c.year+st+'</h4>'
+ +(ph.length?'<div class="rvph">'+ph.map(function(p){return '<img alt="" src="'+p+'">'}).join('')+'</div>':'<div class="emptybox" style="padding:18px">Şəkil yoxdur</div>')
+ +'<div class="rvt">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+(typeof r[1]==='string'&&r[1].indexOf('<')===0?r[1]:esc(r[1]))+'</b></div>'}).join('')+'</div></div>'
+ +'<div class="acard"><h4>Şirkət</h4><div class="igrid"><div><span>Ad</span><b>'+esc(co.name||'—')+'</b></div><div><span>Telefon</span><b>'+esc(co.phone||'—')+'</b></div><div><span>Ünvan</span><b>'+esc(co.addr||'—')+'</b></div><div><span>Şirkət kodu</span><b>'+esc(co.code||'—')+'</b></div></div>'
+ +(wa?'<div class="abtns"><a class="abtn" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Salam! AvtoLand.az: «'+carName(c)+', '+c.year+'» elanınızla bağlı məlumatı dəqiqləşdirmək istəyirəm.')+'" target="_blank" rel="noopener">Şirkətə yaz</a>'+(co.phone?'<a class="abtn" href="tel:+'+String(co.phone).replace(/\D/g,'')+'">Zəng et</a>':'')+'</div>':'')+'</div>'
+ +'<div class="acard"><h4>Qərar</h4><label class="afield">Rədd etmə səbəbi (şirkət görəcək)<textarea class="inp ta" id="rvReason" rows="3" maxlength="200" placeholder="Məs.: şəkillər avtomobilə aid deyil">'+esc(c.reason||'')+'</textarea></label>'
+ +'<div class="abtns">'+(c.status!=='active'?'<button class="abtn blue" onclick="admDecide('+c.id+',\'active\')">Təsdiqlə</button>':'')+(c.status!=='rejected'?'<button class="abtn red" onclick="admDecide('+c.id+',\'rejected\')">Rədd et</button>':'')+'</div></div>'}
 function admCar(id){var i=DB.hidden.indexOf(id);if(i<0)DB.hidden.push(id);else DB.hidden.splice(i,1);saveDB();renderAdmin()}
 function admForm(id){AD.form=id;AD.err='';AD.created=null;AD.confirm=null;renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
 function admGen(f,which){f.elements[which].value=which==='code'?genCode():genPass()}
@@ -46,12 +60,20 @@ function renderAdmin(){
  if(!AD.logged){var setup=!admHash();
   h+='<div class="cab" style="margin-top:40px"><h1>ADMİN</h1><p class="sub">'+(setup?'İlk giriş: admin şifrəsini yaradın':'Admin şifrəsini daxil edin')+'</p><form onsubmit="return admLogin(this)"><input class="inp" type="password" name="p" placeholder="'+(setup?'Yeni şifrə (ən azı 6 simvol)':'Şifrə')+'" autocomplete="'+(setup?'new-password':'current-password')+'">'+(setup?'<input class="inp" type="password" name="p2" placeholder="Şifrəni təkrarlayın" autocomplete="new-password">':'')+err+'<button class="btn-main" type="submit">'+(setup?'Yadda saxla və daxil ol':'Daxil ol')+'</button></form></div>';
   $('v-admin').innerHTML=h+'</div>';return}
- var act=DB.companies.filter(function(c){return c.active}).length;
- h+='<div class="stat"><div><b>'+DB.companies.length+'</b><small>Şirkət</small></div><div><b>'+act+'</b><small>Aktiv</small></div><div><b>'+CARS.length+'</b><small>Saytda avtomobil</small></div></div>';
- h+='<div class="seg" style="grid-template-columns:1fr 1fr"><button class="'+(AD.tab==='co'?'on':'')+'" onclick="AD.tab=\'co\';AD.form=null;renderAdmin()">Şirkətlər</button><button class="'+(AD.tab==='car'?'on':'')+'" onclick="AD.tab=\'car\';AD.form=null;renderAdmin()">Avtomobillər'+(DB.cars.filter(function(c){return c.status==='pending'}).length?' <span class="pcount">'+DB.cars.filter(function(c){return c.status==='pending'}).length+'</span>':'')+'</button></div>';
- h+='<div class="anote">Məlumatlar hələlik yalnız bu cihazda saxlanılır. Verilənlər bazası qoşulduqdan sonra dəyişikliklər bütün istifadəçilər üçün görünəcək.</div>';
- if(AD.tab==='co'){
-  if(AD.created){var n=coById(AD.created);if(n)h+='<div class="acard new"><h4>Şirkət yaradıldı<span class="badge">Yeni</span></h4><div class="arow"><span>Ad</span><b>'+esc(n.name)+'</b></div><div class="arow"><span>Şirkət kodu</span><b>'+n.code+'</b></div><div class="arow"><span>Şifrə</span><b>'+esc(n.pass)+'</b></div><div class="abtns"><button class="abtn dark" onclick="admCopy(\''+n.id+'\')">'+(AD.flash===n.id?'Kopyalandı ✓':'Kopyala')+'</button><a class="abtn" href="'+credWa(n)+'" target="_blank" rel="noopener">WhatsApp ilə göndər</a><button class="abtn" onclick="AD.created=null;renderAdmin()">Bağla</button></div></div>'}
+ var pend=DB.cars.filter(function(c){return c.status==='pending'});
+ if(!AD.tab||AD.tab===true)AD.tab=pend.length?'rev':'co';
+ var en=AD.enter;AD.enter=false;h=h.replace('<div class="wrap adm">','<div class="wrap adm'+(en?' enter':'')+'">');
+ h+='<div class="stat"><div><b>'+DB.companies.length+'</b><small>Şirkət</small></div><div><b>'+CARS.length+'</b><small>Saytda elan</small></div><div class="'+(pend.length?'hot':'')+'"><b>'+pend.length+'</b><small>Yoxlama gözləyir</small></div></div>';
+ if(AD.review){var rc=DB.cars.filter(function(x){return x.id===AD.review})[0];if(rc){h+=reviewHTML(rc);$('v-admin').innerHTML=h+'</div>';return}AD.review=null}
+ h+='<div class="seg" style="grid-template-columns:1fr 1fr 1fr">'+[['rev','Yoxlama'+(pend.length?' <span class="pcount">'+pend.length+'</span>':'')],['co','Şirkətlər'],['car','Elanlar']].map(function(x){return '<button class="'+(AD.tab===x[0]?'on':'')+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+ if(AD.flashMsg){h+='<p class="cabmsg ok" style="display:block;margin:0">'+esc(AD.flashMsg)+'</p>';AD.flashMsg=''}
+ if(AD.tab==='rev'){
+  h+='<div class="sech">YOXLAMA GÖZLƏYƏN ELANLAR</div>';
+  h+=pend.length?pend.sort(function(x,y){return x.id-y.id}).map(function(c){var co=coById(c.co);
+   return '<div class="acard new"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':'')+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(c))+', '+c.year+'</b><small>'+esc(co?co.name:'—')+' · '+money(c.price)+' / gün</small></span></div><button class="btn-main" style="height:42px;font-size:14px" onclick="admReview('+c.id+')">Yoxla</button></div>'}).join(''):'<div class="emptybox">Yoxlama gözləyən elan yoxdur ✓</div>';
+ }
+ else if(AD.tab==='co'){
+  if(AD.created){var n=coById(AD.created);if(n)h+='<div class="acard new"><h4>Şirkət yaradıldı<span class="badge">Yeni</span></h4><div class="igrid"><div><span>Ad</span><b>'+esc(n.name)+'</b></div><div><span>Şirkət kodu</span><b>'+n.code+'</b></div><div><span>Şifrə</span><b>'+esc(n.pass)+'</b></div></div><div class="abtns"><a class="abtn blue" href="'+credWa(n)+'" target="_blank" rel="noopener">WhatsApp ilə göndər</a><button class="abtn" onclick="admCopy(\''+n.id+'\')">'+(AD.flash===n.id?'Kopyalandı ✓':'Kopyala')+'</button><button class="abtn" onclick="AD.created=null;renderAdmin()">Bağla</button></div></div>'}
   if(AD.form){var c=AD.form==='new'?{name:'',addr:'Bakı',phone:'',wa:''}:coById(AD.form);
    h+='<form class="acard new" onsubmit="return admSave(this)"><h4>'+(AD.form==='new'?'Yeni şirkət':'Düzəliş: '+esc(c.name))+'</h4>'
    +fld('Şirkətin adı *','name',c.name,'maxlength="40"')+fld('Ünvan','addr',c.addr,'maxlength="60"')+fld('Telefon','phone',c.phone,'type="tel" placeholder="+994 50 000 00 00"')+fld('WhatsApp','wa',c.wa,'type="tel" placeholder="+994 50 000 00 00"');
@@ -59,19 +81,20 @@ function renderAdmin(){
    else h+='<p class="count" style="margin:0">Şirkət kodu və şifrə avtomatik yaradılacaq.</p>';
    h+=err+'<div class="abtns"><button class="abtn blue" type="submit">'+(AD.form==='new'?'Şirkəti yarat':'Yadda saxla')+'</button><button class="abtn" type="button" onclick="AD.form=null;AD.err=\'\';renderAdmin()">Ləğv et</button></div></form>'}
   else h+='<button class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="admForm(\'new\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni şirkət</button>';
-  h+=DB.companies.map(function(c){var sh=AD.shown[c.id];
-   return '<div class="acard'+(c.active?'':' off')+'"><h4><span style="display:flex;align-items:center;gap:6px">'+esc(c.name)+'</span><span class="badge'+(c.active?'':' off')+'">'+(c.active?'Aktiv':'Bloklanıb')+'</span></h4>'
-   +'<div class="arow"><span>Şirkət kodu</span><b>'+c.code+'</b></div>'
-   +'<div class="arow"><span>Şifrə</span><span style="display:flex;align-items:center;gap:8px"><b style="color:var(--ink)">'+(sh?esc(c.pass):'••••••••')+'</b><button aria-label="Şifrəni göstər" onclick="AD.shown[\''+c.id+'\']=!AD.shown[\''+c.id+'\'];renderAdmin()">'+EYE+'</button></span></div>'
-   +'<div class="arow"><span>Ünvan</span><b>'+esc(c.addr||'—')+'</b></div>'
-   +'<div class="arow"><span>Telefon</span><b>'+esc(c.phone||'—')+'</b></div>'
-   +'<div class="arow"><span>WhatsApp</span><b>'+esc(c.wa||'—')+'</b></div>'
-   +'<div class="arow"><span>Avtomobil</span><b>'+carsOf(c.id)+'</b></div>'
-   +'<div class="abtns"><button class="abtn" onclick="admForm(\''+c.id+'\')">Düzəliş et</button><button class="abtn" onclick="admCopy(\''+c.id+'\')">'+(AD.flash===c.id?'Kopyalandı ✓':'Girişi kopyala')+'</button><a class="abtn" href="'+credWa(c)+'" target="_blank" rel="noopener">WhatsApp</a><button class="abtn" onclick="admToggle(\''+c.id+'\')">'+(c.active?'Blokla':'Aktivləşdir')+'</button><button class="abtn red" onclick="admDel(\''+c.id+'\')">'+(AD.confirm===c.id?'Silinsin? Təsdiqlə':'Sil')+'</button></div></div>'}).join('')||'<p class="count">Hələ şirkət yoxdur.</p>'}
+  h+='<div class="sech">ŞİRKƏTLƏR · '+DB.companies.length+'</div>';
+  h+=DB.companies.map(function(c){var sh=AD.shown[c.id],mo=AD.more&&AD.more[c.id];
+   return '<div class="acard'+(c.active?'':' off')+'"><h4><span class="cn"><span class="coav xs">'+esc(c.name.charAt(0))+'</span>'+esc(c.name)+'</span><span class="badge'+(c.active?'':' off')+'">'+(c.active?'Aktiv':'Bloklanıb')+'</span></h4>'
+   +'<div class="igrid"><div><span>Şirkət kodu</span><b>'+c.code+'</b></div><div><span>Şifrə</span><b class="pw">'+(sh?esc(c.pass):'••••••••')+'<button aria-label="Şifrəni göstər" onclick="AD.shown[\''+c.id+'\']=!AD.shown[\''+c.id+'\'];renderAdmin()">'+EYE+'</button></b></div><div><span>Telefon</span><b>'+esc(c.phone||'—')+'</b></div><div><span>Elanlar</span><b>'+carsOf(c.id)+'</b></div></div>'
+   +'<div class="abtns"><button class="abtn" onclick="admForm(\''+c.id+'\')">Düzəliş et</button><a class="abtn" href="'+credWa(c)+'" target="_blank" rel="noopener">Girişi göndər</a><button class="abtn" onclick="AD.more=AD.more||{};AD.more[\''+c.id+'\']=!AD.more[\''+c.id+'\'];renderAdmin()">'+(mo?'Daha az':'Daha çox')+'</button></div>'
+   +(mo?'<div class="abtns more"><button class="abtn" onclick="admCopy(\''+c.id+'\')">'+(AD.flash===c.id?'Kopyalandı ✓':'Girişi kopyala')+'</button><a class="abtn" href="#/sirket/'+c.id+'">Səhifəsi</a><button class="abtn" onclick="admToggle(\''+c.id+'\')">'+(c.active?'Blokla':'Aktivləşdir')+'</button><button class="abtn red" onclick="admDel(\''+c.id+'\')">'+(AD.confirm===c.id?'Silinsin? Təsdiqlə':'Sil')+'</button></div>':'')+'</div>'}).join('')||'<div class="emptybox">Hələ şirkət yoxdur.</div>'}
  else{
-  var all=DB.cars.slice().sort(function(x,y){var o={pending:0,active:1,rejected:2};return (o[x.status]-o[y.status])||(y.id-x.id)});
-  if(!all.length)h+='<p class="count">Hələ avtomobil yoxdur.</p>';
-  h+=all.map(function(c){var co=coById(c.co),hid=DB.hidden.indexOf(c.id)>=0,st=c.status==='pending'?'Yoxlamada':c.status==='rejected'?'Rədd edilib':!co?'Şirkət silinib':!co.active?'Şirkət bloklanıb':hid?'Gizlədilib':c.busy?'Məşğul':'Saytda',cl=st==='Saytda'||st==='Məşğul'?'':c.status==='pending'?' pend':' off';
-   return '<div class="acard'+(c.status==='pending'?' new':'')+'"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':'')+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(c))+', '+c.year+'</b><small>'+esc(co?co.name:'—')+' · '+money(c.price)+' / gün</small></span><span class="badge'+cl+'">'+st+'</span></div>'
-   +'<div class="abtns">'+(c.status!=='active'?'<button class="abtn blue" onclick="admMod('+c.id+',\'active\')">Təsdiqlə</button>':'')+(c.status!=='rejected'?'<button class="abtn red" onclick="admMod('+c.id+',\'rejected\')">Rədd et</button>':'')+(c.status==='active'?'<a class="abtn" href="#/avto/'+c.id+'">Bax</a><button class="abtn" onclick="admCar('+c.id+')">'+(hid?'Saytda göstər':'Gizlət')+'</button>':'')+'</div></div>'}).join('')}
+  var groups=[['active','SAYTDA'],['rejected','RƏDD EDİLMİŞ']];
+  groups.forEach(function(g){var list=DB.cars.filter(function(c){return c.status===g[0]}).sort(function(x,y){return y.id-x.id});if(!list.length)return;
+   h+='<div class="sech">'+g[1]+' · '+list.length+'</div>';
+   h+=list.map(function(c){var co=coById(c.co),hid=DB.hidden.indexOf(c.id)>=0,st=g[0]==='rejected'?'Rədd edilib':!co||!co.active?'Şirkət bloklanıb':hid?'Gizlədilib':c.busy?'Məşğul':'Saytda',cl=st==='Saytda'||st==='Məşğul'?'':' off';
+    return '<div class="acard"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':'')+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(c))+', '+c.year+'</b><small>'+esc(co?co.name:'—')+' · '+money(c.price)+' / gün</small></span><span class="badge'+cl+'">'+st+'</span></div>'
+    +'<div class="abtns"><button class="abtn" onclick="admReview('+c.id+')">Ətraflı</button>'+(g[0]==='active'?'<a class="abtn" href="#/avto/'+c.id+'">Saytda bax</a><button class="abtn" onclick="admCar('+c.id+')">'+(hid?'Saytda göstər':'Gizlət')+'</button>':'')+'</div></div>'}).join('')});
+  if(!DB.cars.filter(function(c){return c.status!=='pending'}).length)h+='<div class="emptybox">Hələ təsdiqlənmiş elan yoxdur.</div>';
+ }
+ h+='<div class="anote small">Məlumatlar hələlik yalnız bu cihazda saxlanılır.</div>';
  $('v-admin').innerHTML=h+'</div>'}
