@@ -275,8 +275,8 @@ body.full .app{padding-bottom:env(safe-area-inset-bottom)}
 .afield{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
 .anote{font-size:12px;line-height:1.5;color:#92400E;background:#FEF3C7;border-radius:12px;padding:10px 12px}
 .banner>*{position:relative;z-index:2}
-.banner>.sl{position:absolute;z-index:1;left:0;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:translateX(-160px);animation:streak var(--d) linear infinite;pointer-events:none}
-@keyframes streak{from{transform:translateX(-160px)}to{transform:translateX(540px)}}
+.banner>.ln{position:absolute;z-index:1;left:0;right:0;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 34px,rgba(255,255,255,0) 34px 60px);background-size:60px 2px;animation:lane 1.8s linear infinite;pointer-events:none}
+@keyframes lane{from{background-position:0 0}to{background-position:60px 0}}
 @keyframes bgmove{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @keyframes blob{0%{transform:translate(0,0)}100%{transform:translate(230px,170px)}}
 @keyframes lines{from{transform:translateX(0)}to{transform:translateX(43.03px)}}
@@ -345,7 +345,7 @@ html.splash body{overflow:hidden}
 </header>
 <div class="wrap stack">
 <a class="banner" href="#/menyu/reklam">
-<i class="sl" style="top:8%;width:91px;--d:5.1s;animation-delay:-2.0s;opacity:0.27"></i><i class="sl" style="top:17%;width:118px;--d:2.8s;animation-delay:-2.9s;opacity:0.57"></i><i class="sl" style="top:27%;width:77px;--d:2.7s;animation-delay:-2.2s;opacity:0.27"></i><i class="sl" style="top:38%;width:61px;--d:4.0s;animation-delay:-0.3s;opacity:0.45"></i><i class="sl" style="top:62%;width:78px;--d:4.2s;animation-delay:-2.9s;opacity:0.27"></i><i class="sl" style="top:73%;width:124px;--d:3.6s;animation-delay:-4.9s;opacity:0.27"></i><i class="sl" style="top:84%;width:67px;--d:3.4s;animation-delay:-0.7s;opacity:0.29"></i><i class="sl" style="top:93%;width:89px;--d:4.1s;animation-delay:-3.4s;opacity:0.29"></i>
+<i class="ln" style="top:9%"></i><i class="ln" style="top:20%"></i><i class="ln" style="top:31%"></i><i class="ln" style="top:69%"></i><i class="ln" style="top:80%"></i><i class="ln" style="top:91%"></i>
 <span class="tag" data-i="ad.tag"></span>
 <h2 data-ih="ad.h"></h2>
 <span class="btn-dark" data-i="ad.btn"></span>
