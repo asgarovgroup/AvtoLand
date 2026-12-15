@@ -27,7 +27,7 @@ if(!Array.isArray(DB.hidden))DB.hidden=[];if(!Array.isArray(DB.cars))DB.cars=[];
 if((DB.v||0)<3){DB.companies=DB.companies.filter(function(c){return ['a','b','c','d'].indexOf(c.id)<0});DB.hidden=[];DB.v=3}
 function saveDB(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}syncData()}
 var COMPANIES=[],CARS=[];
-(function(){var d=DB.companies.filter(function(c){return c.demo||c.id==='demo'}).map(function(c){return c.id});if(d.length){DB.companies=DB.companies.filter(function(c){return d.indexOf(c.id)<0});DB.cars=DB.cars.filter(function(c){return d.indexOf(c.co)<0})}})();
+(function(){var d=DB.companies.filter(function(c){return c.id==='demo'}).map(function(c){return c.id});if(d.length){DB.companies=DB.companies.filter(function(c){return d.indexOf(c.id)<0});DB.cars=DB.cars.filter(function(c){return d.indexOf(c.co)<0})}})();
 function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co})})}
 syncData();try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}
 var TOP=['Hyundai','Kia','Toyota','Chevrolet','Mercedes-Benz','Changan','Nissan','BMW'];
@@ -307,8 +307,8 @@ function trialLeft(co){return Math.ceil((trialEnd(co)-Date.now())/864e5)}
 /* ---- Tariflər və reklam ---- */
 function daysLeft(ts){return Math.max(0,Math.ceil((ts-Date.now())/DAY))}
 function promoOf(c){return c&&c.promo&&c.promo.until>Date.now()?c.promo.t:null}
-function pubPromo(c){return DB.monet?promoOf(c):null}
-function pubPlan(co){return DB.monet&&SUBS?planOf(co):'free'}
+function pubPromo(c){return promoOf(c)}
+function pubPlan(co){return SUBS?planOf(co):'free'}
 function planOf(co){return co&&co.plan&&co.plan.until>Date.now()?co.plan.t:'free'}
 function coRank(id){var co=DB.companies.filter(function(x){return x.id===id})[0];return PLANS[pubPlan(co)].r}
 function giftSync(co){if(planOf(co)==='free'||!co.plan.gAt)return;var ch=false;while(Date.now()-co.plan.gAt>=30*DAY){co.plan.gAt+=30*DAY;co.vip=PLANS[co.plan.t].gift;ch=true}if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}
@@ -325,3 +325,12 @@ function stHit(k,id){try{if(sessionStorage.getItem('al_admin')==='1')return}catc
  if(id){var o=ST.car[id]||(ST.car[id]={});o[dk]=(o[dk]||0)+1}stSave()}
 (function(){try{if(sessionStorage.getItem('al_admin')==='1')return;if(!sessionStorage.getItem('al_vis')){sessionStorage.setItem('al_vis','1');var dk=dkey();if(localStorage.getItem('al_u')!==dk){localStorage.setItem('al_u',dk);stHit('u')}stHit('v')}}catch(e){}})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#abWa,#abCall');if(!a)return;var m=location.hash.match(/^#\/avto\/(\d+)/);stHit(a.id==='abWa'?'w':'p',m?m[1]:null)},true);
+
+/* ---- Nümunə elanlar (yalnız admin cihazında) ---- */
+function sampleImg(c1,c2,body){var s='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="800" height="520" fill="url(#g)"/><ellipse cx="400" cy="420" rx="330" ry="26" fill="rgba(0,0,0,.18)"/><g transform="translate(100,190)"><path fill="'+body+'" d="M50 170 L80 100 Q100 58 160 52 L400 45 Q470 45 520 100 L585 128 Q625 135 625 175 L625 195 L35 195 Q20 195 28 175 Z"/><path fill="#dbe4f0" opacity=".9" d="M178 72 L280 66 L280 120 L148 124 Z M300 65 L395 64 Q440 67 474 116 L300 120 Z"/><circle cx="160" cy="195" r="46" fill="#111"/><circle cx="160" cy="195" r="20" fill="#a3aab5"/><circle cx="505" cy="195" r="46" fill="#111"/><circle cx="505" cy="195" r="20" fill="#a3aab5"/></g></svg>';return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+function addSamples(){var t=Date.now();
+ [['s1','Baku Rent','Bakı, Nərimanov'],['s2','City Cars','Bakı, Yasamal'],['s3','Caspian Rent','Bakı, Xətai']].forEach(function(x){if(!DB.companies.some(function(c){return c.id===x[0]}))DB.companies.push({id:x[0],sample:true,name:x[1],addr:x[2],phone:'+994 50 000 00 00',wa:'+994 50 000 00 00',code:String(10000000+Math.floor(Math.random()*9e7)),pass:'demo'+Math.floor(Math.random()*9000+1000),active:true,created:t})});
+ var L=[['Mercedes-Benz','E-Class','Biznes',150,'s1','prem','#dbeafe','#93c5fd','#1f2937'],['Toyota','Land Cruiser','SUV',180,'s3','prem','#e5e7eb','#9ca3af','#111827'],['Kia','Sportage','SUV',90,'s2','vip','#dcfce7','#86efac','#334155'],['Hyundai','Elantra','Sedan',60,'s1','vip','#fef3c7','#fcd34d','#7f1d1d'],['Toyota','Camry','Biznes',95,'s3','','#ede9fe','#c4b5fd','#1e293b'],['Hyundai','Accent','Ekonom',40,'s2','','#e0f2fe','#7dd3fc','#f8fafc'],['Chevrolet','Malibu','Sedan',65,'s1','','#fce7f3','#f9a8d4','#374151'],['Kia','Rio','Ekonom',45,'s3','','#f1f5f9','#cbd5e1','#991b1b']];
+ L.forEach(function(x,i){var c={id:t+i,co:x[4],sample:true,brand:x[0],model:x[1],cls:x[2],price:x[3],year:2024,tr:'Avtomat',fuel:'Benzin',seats:x[2]==='SUV'?7:5,eng:'2.0 L',dep:x[3]*2,age:21,exp:2,km:250,del:i%2===0,photos:[sampleImg(x[6],x[7],x[8])],status:'active',busy:false,created:t};if(x[5])c.promo={t:x[5],until:t+(x[5]==='prem'?25:6)*DAY,since:t};DB.cars.push(c)});saveDB()}
+function delSamples(){DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});saveDB()}
+function hasSamples(){return DB.cars.some(function(c){return c.sample})}
