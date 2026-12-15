@@ -26,7 +26,8 @@ input,select{font:inherit}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:8px 16px 4px}
 .logo{justify-self:center;font-family:Montserrat,sans-serif;font-size:25px;line-height:1;letter-spacing:.3px}
-.logo b{font-weight:600;letter-spacing:1.5px;margin-right:-1.5px}.logo span{font-weight:300;color:var(--blue)}
+.logo b{font-weight:600;letter-spacing:.04em;margin-right:.08em}.logo span{font-weight:300;color:var(--blue);letter-spacing:.04em}
+.logo small,.spw small{font-size:.62em;font-weight:300;letter-spacing:.03em;margin-left:.06em}
 .icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .2s}
 .icon-btn:active{background:var(--soft)}
 .wrap{padding:0 20px}
@@ -322,7 +323,7 @@ html.splash body{overflow:hidden}
 .spl{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
 #splash.hide .spl{transform:scale(1.06);opacity:0}
 .spw{font-family:Montserrat,sans-serif;font-size:36px;line-height:1.1;color:#fff;letter-spacing:.3px}
-.spw b{font-weight:600;letter-spacing:1.5px;margin-right:-1.5px}.spw span{font-weight:300;opacity:.85}
+.spw b{font-weight:600;letter-spacing:.04em;margin-right:.08em}.spw span{letter-spacing:.04em}.spw span{font-weight:300;opacity:.85}
 .spline{display:block;height:2.5px;width:0;border-radius:2px;background:rgba(255,255,255,.8);animation:spl .6s .15s var(--ease) forwards}
 @keyframes splin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes spl{to{width:96px}}
@@ -334,14 +335,14 @@ html.splash body{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="spl"><div class="spw"><b>AVTO</b><span>LAND.AZ</span></div><i class="spline"></i></div></div>
+<div id="splash" aria-hidden="true"><div class="spl"><div class="spw"><b>AVTO</b><span>LAND<small>.AZ</small></span></div><i class="spline"></i></div></div>
 <div class="app">
 
 <!-- ANA SƏHİFƏ -->
 <section class="view on" id="v-home">
 <header>
 <span></span>
-<a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND.AZ</span></a>
+<a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND<small>.AZ</small></span></a>
 <a class="icon-btn" href="#/menyu" data-ia="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
 </header>
 <div class="wrap stack">
@@ -367,7 +368,7 @@ html.splash body{overflow:hidden}
 <div class="grid" id="grid"></div>
 </div>
 <footer class="foot">
-<a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND.AZ</span></a>
+<a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND<small>.AZ</small></span></a>
 <div class="flinks"><a href="#/menyu/haqqimizda" data-i="p.about"></a><a href="#/menyu/elaqe" data-i="p.contact"></a><a href="#/menyu/mexfilik" data-i="p.privacy"></a></div>
 <small>© 2026 AvtoLand.az · Asgarov Group</small>
 </footer>
@@ -380,7 +381,7 @@ html.splash body{overflow:hidden}
 <h1 class="page-title" data-i="fav"></h1>
 <div class="grid" id="favGrid"></div>
 <footer class="foot">
-<a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND.AZ</span></a>
+<a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND<small>.AZ</small></span></a>
 <div class="flinks"><a href="#/menyu/haqqimizda" data-i="p.about"></a><a href="#/menyu/elaqe" data-i="p.contact"></a><a href="#/menyu/mexfilik" data-i="p.privacy"></a></div>
 <small>© 2026 AvtoLand.az · Asgarov Group</small>
 </footer>
@@ -392,7 +393,7 @@ html.splash body{overflow:hidden}
 
 <!-- KABİNET -->
 <section class="view" id="v-cab">
-<header style="padding-top:28px"><span></span><a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND.AZ</span></a><span></span></header>
+<header style="padding-top:28px"><span></span><a class="logo" href="#/" data-ia="a.home"><b>AVTO</b><span>LAND<small>.AZ</small></span></a><span></span></header>
 <div class="wrap" style="min-height:calc(100dvh - 56px - var(--nav) - env(safe-area-inset-bottom) - 16px);padding-bottom:24px;display:flex;flex-direction:column;justify-content:center;gap:14px">
 <div class="cab">
 <h1 data-i="cab.h"></h1>
