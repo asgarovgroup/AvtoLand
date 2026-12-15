@@ -5,7 +5,8 @@ var CONTACT={wa:'+994 55 391 20 20',phone:'',instagram:'',email:'info@avtoland.a
 var DEFAULT_CO=[];
 var ALL_CARS=[];
 var PLANS={free:{n:'Pulsuz',p:0,max:3,gift:0,r:0},basic:{n:'Basic',p:29,max:30,gift:1,r:1},biznes:{n:'Biznes',p:59,max:70,gift:3,r:2},platinum:{n:'Platinum',p:99,max:1e9,gift:10,r:3}};
-var PROMO={vip:{n:'VIP',d:{1:3,5:6,15:15,30:25}},prem:{n:'Premium',d:{1:5,5:15,15:30,30:50}}};
+var PROMO={vip:{n:'VIP',d:{7:5,15:9,30:15}},prem:{n:'Premium',d:{7:12,15:22,30:35}}};
+var SUBS=false; /* abunə tarifləri hələlik söndürülüb */
 var DAY=864e5;
 var CROWN='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg>';
 var ICP='<span class="pic"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg></span>';
@@ -301,7 +302,7 @@ function trialLeft(co){return Math.ceil((trialEnd(co)-Date.now())/864e5)}
 function daysLeft(ts){return Math.max(0,Math.ceil((ts-Date.now())/DAY))}
 function promoOf(c){return c&&c.promo&&c.promo.until>Date.now()?c.promo.t:null}
 function pubPromo(c){return DB.monet?promoOf(c):null}
-function pubPlan(co){return DB.monet?planOf(co):'free'}
+function pubPlan(co){return DB.monet&&SUBS?planOf(co):'free'}
 function planOf(co){return co&&co.plan&&co.plan.until>Date.now()?co.plan.t:'free'}
 function coRank(id){var co=DB.companies.filter(function(x){return x.id===id})[0];return PLANS[pubPlan(co)].r}
 function giftSync(co){if(planOf(co)==='free'||!co.plan.gAt)return;var ch=false;while(Date.now()-co.plan.gAt>=30*DAY){co.plan.gAt+=30*DAY;co.vip=PLANS[co.plan.t].gift;ch=true}if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}

@@ -66,7 +66,7 @@ function saveProfile(f){var co=cabCo();if(!co)return false;var e=f.elements;co.p
  CB.ok=saveDB2();CB.msg=CB.ok?t('f.saved'):t('f.full');renderCab();return false}
 function toggleBusy(id){var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;c.busy=!c.busy;saveDB2();renderCab()}
 function delCar(id){if(CB.confirm!==id){CB.confirm=id;renderCab();return}DB.cars=DB.cars.filter(function(x){return x.id!==id});CB.confirm=null;saveDB2();renderCab()}
-function carLimit(co){if(!DB.monet)return 1e9;var pl=planOf(co);if(pl!=='free')return PLANS[pl].max;return trialLeft(co)>0?1e9:PLANS.free.max}
+function carLimit(co){if(!DB.monet||!SUBS)return 1e9;var pl=planOf(co);if(pl!=='free')return PLANS[pl].max;return trialLeft(co)>0?1e9:PLANS.free.max}
 function cabGift(id){var co=cabCo(),c=DB.cars.filter(function(x){return x.id===id})[0];if(!co||!c||!(co.vip>0))return;co.vip--;c.promo={t:'vip',until:Date.now()+5*DAY};DB.pays=DB.pays||[];DB.pays.push({at:Date.now(),co:co.id,car:id,what:'VIP · 5 gün (hədiyyə)',sum:0});saveDB2();renderCab()}
 function openCarForm(id){if(id==='new'){var co=cabCo();if(co&&myCars(co).length>=carLimit(co)){CB.msg=t('d.limit');CB.ok=false;renderCab();window.scrollTo({top:0,behavior:'smooth'});return}}CB.enter=true;CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
 function carForm(co){var c=CB.form==='new'?{brand:'Toyota',model:'',year:new Date().getFullYear(),cls:'Sedan',tr:'Avtomat',fuel:'Benzin',seats:5,eng:'',price:'',dep:100,age:21,exp:2,km:250,del:false}:DB.cars.filter(function(x){return x.id===CB.form})[0];
