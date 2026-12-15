@@ -14,7 +14,7 @@ function promoLine(c,p){var nm=function(x){return x==='prem'?ICP+'Premium':ICV+'
  var e=promoEnded(c);if(e)return '<div class="promoln end"><b>'+nm(e)+'</b><span>'+t('d.endedP').replace('{d}',dmy(c.promo.until))+'</span></div>';return ''}
 var SUBS=false; /* abunə tarifləri hələlik söndürülüb */
 var DAY=864e5;
-var CROWN2='<svg width="22" height="22" viewBox="0 0 24 24" fill="#2B1D00"><path d="M3.2 9.2l4.6 3.6L12 6.4l4.2 6.4 4.6-3.6-1.7 8.8H4.9z"/><circle cx="3" cy="8.4" r="1.7"/><circle cx="12" cy="5" r="1.8"/><circle cx="21" cy="8.4" r="1.7"/><rect x="4.9" y="18.9" width="14.2" height="2.2" rx="1.1"/><circle cx="12" cy="13.6" r="1.3" fill="#E6C65C"/></svg>';
+var CROWN2='<svg width="18" height="18" viewBox="0 0 24 24" fill="#2B1D00"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg>';
 var CROWN='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg>';
 var ICP='<span class="pic"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg></span>';
 var ICV='<span class="pic v"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>';
