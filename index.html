@@ -480,10 +480,10 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .trial{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--tint);border:1px solid rgba(37,99,235,.18)}.trial .tico{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.trial.end .tico{background:#DC2626}.trial b{display:block;font-size:14px}.trial small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}.trial.end{background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.2)}
 
 .vtag{position:absolute;z-index:3;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 7px 0 2px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:linear-gradient(160deg,#5B8CFF 0%,#2563EB 55%,#1D4ED8 100%);box-shadow:0 2px 6px rgba(29,78,216,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-.vtag.pr{color:#3D2A00;background:linear-gradient(160deg,#FFE48A 0%,#F5C33B 50%,#E0A100 100%);box-shadow:0 2px 6px rgba(200,140,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.vtag{padding:0 8px!important}.vtag.gd{color:#3D2A00;background:linear-gradient(160deg,#FFE48A 0%,#F5C33B 50%,#E0A100 100%);box-shadow:0 2px 6px rgba(200,140,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
 .pic{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#3D2A00;background:linear-gradient(160deg,#FFE48A,#E0A100);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(150,100,0,.3)}
 .pic.v{color:#fff;background:linear-gradient(160deg,#5B8CFF,#1D4ED8);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(29,78,216,.3)}
-.vtag .pic{width:13px;height:13px;background:rgba(255,255,255,.28);box-shadow:none;color:#fff}.vtag.pr .pic{background:rgba(255,255,255,.55);color:#3D2A00}
+.vtag .pic{width:13px;height:13px;background:rgba(255,255,255,.28);box-shadow:none;color:#fff}.vtag.gd .pic{background:rgba(255,255,255,.55);color:#3D2A00}
 .promoln .pic,.pchip .pic{margin-right:3px;vertical-align:-3px}
 .monet{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
 .monet .tico{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--ph);color:var(--mute)}
@@ -581,6 +581,14 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 </section>
 
 <!-- SEÇİLMİŞLƏR -->
+<section class="view" id="v-prem">
+<div class="wrap" style="padding-top:12px;display:flex;flex-direction:column;gap:16px;padding-bottom:24px">
+<div class="gtop2"><button class="rb" data-ia="back" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+<h1 class="page-title rac" style="font-size:20px;margin-top:8px" data-i="premH"></h1>
+<div class="grid" id="premGrid"></div>
+</div>
+</section>
+
 <section class="view" id="v-fav">
 <div class="wrap" style="padding-top:16px;display:flex;flex-direction:column;gap:16px">
 <h1 class="page-title rac" style="font-size:20px;margin-top:8px" data-i="fav.h"></h1>
@@ -677,9 +685,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=60"></script>
-<script src="app.js?v=60"></script>
-<script src="admin.js?v=60"></script>
-<script src="company.js?v=60"></script>
+<script src="i18n.js?v=62"></script>
+<script src="app.js?v=62"></script>
+<script src="admin.js?v=62"></script>
+<script src="company.js?v=62"></script>
 </body>
 </html>
