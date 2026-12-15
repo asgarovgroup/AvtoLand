@@ -479,10 +479,12 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .trial{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--tint);border:1px solid rgba(37,99,235,.18)}.trial .tico{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.trial.end .tico{background:#DC2626}.trial b{display:block;font-size:14px}.trial small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}.trial.end{background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.2)}
 
-.vtag{position:absolute;z-index:3;left:7px;top:7px;display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 2px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.14)}
-.pic{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(145deg,#FBD45A,#E0A100);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(150,100,0,.35)}
-.pic.v{background:linear-gradient(145deg,#5B8CFF,#1D4ED8);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(29,78,216,.35)}
-.promoln .pic,.pchip .pic{margin-right:2px;vertical-align:-3px}
+.vtag{position:absolute;z-index:3;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px 0 3px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.04em;color:#fff;background:linear-gradient(160deg,#5B8CFF 0%,#2563EB 55%,#1D4ED8 100%);box-shadow:0 2px 6px rgba(29,78,216,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.vtag.pr{color:#3D2A00;background:linear-gradient(160deg,#FFE48A 0%,#F5C33B 50%,#E0A100 100%);box-shadow:0 2px 6px rgba(200,140,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.pic{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#3D2A00;background:linear-gradient(160deg,#FFE48A,#E0A100);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(150,100,0,.3)}
+.pic.v{color:#fff;background:linear-gradient(160deg,#5B8CFF,#1D4ED8);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(29,78,216,.3)}
+.vtag .pic{width:14px;height:14px;background:rgba(255,255,255,.28);box-shadow:none;color:#fff}.vtag.pr .pic{background:rgba(255,255,255,.55);color:#3D2A00}
+.promoln .pic,.pchip .pic{margin-right:3px;vertical-align:-3px}
 .monet{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
 .monet .tico{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--ph);color:var(--mute)}
 .monet.on{background:#FEF9E7;border-color:#F3D98B}.monet.on .tico{background:linear-gradient(145deg,#FBD45A,#E0A100);color:#1a1200}
@@ -505,8 +507,11 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .pchip small{display:block;font-weight:500;color:var(--mute);font-size:11px;margin-top:1px}
 .pchip.on{border-color:var(--blue);background:var(--tint);color:var(--blue)}
 .pchip.gold.on{border-color:#E0A100;background:#FEF3C7;color:#92400E}
-.promoln{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:8px 10px;border-radius:10px;background:#DBEAFE;color:#1D4ED8}
-.promoln.prem{background:#FEF3C7;color:#92400E}
+.promoln{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:9px 11px;border-radius:12px;background:#EEF3FF;color:#1D4ED8;border:1px solid #D6E2FF}
+.promoln b{display:flex;align-items:center;font-weight:700}.promoln span{font-weight:500;opacity:.9;text-align:right;font-size:12px;white-space:nowrap}
+.promoln.prem{background:#FFF8E1;color:#8A5A00;border-color:#F6DE95}
+.promoln.soon{background:#FFF1E6;color:#C2410C;border-color:#FDCBA4}
+.promoln.end{background:var(--soft);color:var(--mute);border-color:var(--line)}
 .copro{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;background:linear-gradient(135deg,#F7C948,#E0A100);color:#1a1200}
 .seg4 button{font-size:12px;padding:0 2px}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -528,6 +533,15 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .sv{font-style:normal;margin-left:5px;padding:1px 5px;border-radius:6px;background:#DCFCE7;color:#15803D;font-size:10.5px;font-weight:800;vertical-align:1px}
 .svnote{margin:0;font-size:12px;font-weight:600;color:#15803D}
 .abtn.gold{background:linear-gradient(145deg,#FBD45A,#E0A100);border-color:#E0A100;color:#1a1200}
+.shero{padding:16px;border-radius:18px;background:linear-gradient(150deg,#2563EB,#1D4ED8);color:#fff;display:flex;flex-direction:column;gap:4px}
+.shero small{font-size:12.5px;opacity:.85}.shero b{font-size:34px;font-weight:700;letter-spacing:-.02em}.shero b span{font-size:15px;font-weight:500;opacity:.85}
+.shero p{margin:0;font-size:13px;opacity:.95}.shero .pct{color:#fff;background:rgba(255,255,255,.2);padding:1px 6px;border-radius:6px}
+.stile .sic{width:32px;height:32px;border-radius:10px;background:var(--bg);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.stile em{font-style:normal;font-size:11.5px;color:var(--mute);line-height:1.35}
+.pbar{height:6px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.tbar{display:block;height:4px;border-radius:4px;background:var(--soft);margin-top:5px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.tv{text-align:right;font-size:16px}.tv small{display:block;font-size:10.5px;font-weight:500;color:var(--mute)}
+.bar small{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -660,9 +674,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=55"></script>
-<script src="app.js?v=55"></script>
-<script src="admin.js?v=55"></script>
-<script src="company.js?v=55"></script>
+<script src="i18n.js?v=56"></script>
+<script src="app.js?v=56"></script>
+<script src="admin.js?v=56"></script>
+<script src="company.js?v=56"></script>
 </body>
 </html>
