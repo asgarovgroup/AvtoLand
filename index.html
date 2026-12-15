@@ -321,9 +321,9 @@ html.splash body{overflow:hidden}
 #splash.hide{opacity:0}
 .spl{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
 #splash.hide .spl{transform:scale(1.06);opacity:0}
-.spw{font-family:Montserrat,sans-serif;font-size:40px;line-height:1.1;color:#fff;letter-spacing:.3px;animation:sprev .6s cubic-bezier(.65,0,.35,1) both}
+.spw{font-family:Montserrat,sans-serif;font-size:36px;line-height:1.1;color:#fff;letter-spacing:.3px}
 .spw b{font-weight:600;letter-spacing:1.5px;margin-right:-1.5px}.spw span{font-weight:300;opacity:.85}
-.spline{display:block;height:2.5px;width:0;border-radius:2px;background:rgba(255,255,255,.8);animation:spl .5s .3s var(--ease) forwards}
+.spline{display:block;height:2.5px;width:0;border-radius:2px;background:rgba(255,255,255,.8);animation:spl .6s .15s var(--ease) forwards}
 @keyframes splin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes spl{to{width:96px}}
 @keyframes sprev{from{clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{clip-path:inset(0 0 0 0);transform:none}}
