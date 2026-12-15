@@ -317,19 +317,19 @@ html.tt,html.tt *{transition:background-color .45s var(--ease),border-color .45s
 .opt.on .okc{opacity:1;transform:none}
 .opt.on{font-weight:600}
 #splash{display:none}
-html.splash #splash{display:flex;position:fixed;inset:0;z-index:200;background:radial-gradient(120% 75% at 50% 42%,#2A5DEB 0%,#1D4ED8 52%,#1942BE 100%);align-items:center;justify-content:center;transition:opacity .55s var(--ease)}
+html.splash #splash{display:flex;position:fixed;inset:0;z-index:200;background:radial-gradient(120% 75% at 50% 42%,#2A5DEB 0%,#1D4ED8 52%,#1942BE 100%);align-items:center;justify-content:center;transition:opacity .4s var(--ease)}
 html.splash body{overflow:hidden}
 #splash.hide{opacity:0}
 .spl{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
 #splash.hide .spl{transform:scale(1.06);opacity:0}
-.spw{font-family:Montserrat,sans-serif;font-size:36px;line-height:1.1;color:#fff;letter-spacing:.3px;animation:spin2 .8s var(--ease) both}
+.spw{font-family:Montserrat,sans-serif;font-size:36px;line-height:1.1;color:#fff;letter-spacing:.3px;animation:spin2 .55s var(--ease) both}
 .logo b i,.spw b i{font-style:normal;margin-right:-.085em}
 .spby{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-family:Montserrat,sans-serif;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:0;animation:spby .6s .35s var(--ease) forwards}
 #splash.hide .spby{opacity:0;transition:opacity .3s}
 @keyframes spin2{from{opacity:0;filter:blur(8px);transform:scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes spby{to{opacity:.6}}
 .spw b{font-weight:600;letter-spacing:.04em;margin-right:.08em;font-kerning:none;font-feature-settings:"kern" 0}.spw span{letter-spacing:.04em}.spw span{font-weight:300;opacity:.85}
-.spline{display:block;align-self:center;height:1px;width:0;border-radius:1px;background:rgba(255,255,255,.75);transform:scaleY(.75);animation:spl .6s .4s var(--ease) forwards}
+.spline{display:block;align-self:center;height:1px;width:0;border-radius:1px;background:rgba(255,255,255,.75);transform:scaleY(.75);animation:spl .45s .2s var(--ease) forwards}
 @keyframes splin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes spl{to{width:100%}}
 @keyframes sprev{from{clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{clip-path:inset(0 0 0 0);transform:none}}
