@@ -180,8 +180,8 @@ nav.tabs a:active svg{transform:scale(.9)}
 .rb{position:relative;width:42px;height:42px;border-radius:50%;background:var(--glass);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .rb.on svg{fill:var(--blue);stroke:var(--blue)}
 .dh{padding-top:18px;display:flex;flex-direction:column;gap:6px}
-.dh h1{margin:0;font-size:22px;font-weight:600;line-height:1.25}
-.dh .pr{font-size:24px;font-weight:600}.dh .pr small{font-size:14px;font-weight:300;color:var(--mute)}
+.dh h1{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.dh .pr{font-size:22px;font-weight:600}.dh .pr small{font-size:14px;font-weight:300;color:var(--mute)}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .spec{background:var(--soft);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
 .spec small{font-size:11px;color:var(--mute)}.spec b{font-size:14px;font-weight:600}
@@ -204,14 +204,14 @@ body.detail .abar{display:block}
 .gview{position:relative;border-radius:18px;overflow:hidden}
 .gview .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gview .track::-webkit-scrollbar{display:none}
-.gview .ph2{flex:none;width:100%;height:330px;scroll-snap-align:center;background:var(--ph);color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:13px}
+.gview .ph2{flex:none;width:100%;height:270px;scroll-snap-align:center;background:var(--ph);color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:13px}
 .gtop2{display:flex;justify-content:space-between;align-items:center}
 .gtop2 .rb{box-shadow:none;background:var(--soft)}
 .gdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.65);transition:all .2s}
 .gdots i.on{width:20px;border-radius:4px;background:#fff}
 .thumbs{display:flex;gap:8px}
-.th{width:84px;height:60px;border-radius:10px;background:var(--ph);color:var(--mute);font-size:11px;border:2px solid transparent;transition:border-color .2s}
+.th{width:68px;height:50px;border-radius:10px;background:var(--ph);color:var(--mute);font-size:11px;border:2px solid transparent;transition:border-color .2s}
 .th.on{border-color:var(--blue)}
 .viewer{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .viewer.on{opacity:1;pointer-events:auto}
@@ -370,7 +370,8 @@ html.splash body{overflow:hidden}
 .bhead{display:flex;align-items:center;gap:12px;padding:4px 0 2px}.bhead b{display:block;font-size:18px;font-weight:600}.bhead small{display:block;font-size:12px;color:var(--mute)}
 .sheet-r{z-index:32;transform:translateX(100%)}.sheet-r.on{transform:none}
 .mback{width:38px;height:38px;box-shadow:none;background:var(--soft);margin-right:-2px}
-.ctag{align-self:flex-start;background:var(--tint);font-size:13px;letter-spacing:1.5px;padding:6px 12px;border-radius:8px}
+.ctag{flex:none;background:var(--tint);font-size:14px;letter-spacing:1.5px;padding:7px 14px;border-radius:9px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .co .coname{font-size:14px;font-weight:600;line-height:1.3;color:var(--ink);text-align:center;word-break:break-word}
 #companies .co:not(.co-empty){height:104px;justify-content:center;padding:10px}
 .brow .cobn{flex:1;text-align:left;align-items:flex-start;font-weight:500}
@@ -513,8 +514,8 @@ html.splash body{overflow:hidden}
 <div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=29"></script>
-<script src="app.js?v=29"></script>
-<script src="admin.js?v=29"></script>
+<script src="i18n.js?v=30"></script>
+<script src="app.js?v=30"></script>
+<script src="admin.js?v=30"></script>
 </body>
 </html>
