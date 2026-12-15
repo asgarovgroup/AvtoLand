@@ -272,7 +272,7 @@ function route(keep){
  document.body.classList.toggle('detail',v==='car');
  document.body.classList.toggle('full',v==='menu'||v==='page'||v==='admin');
  document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===v)});
- if(!keep){if(v==='admin'&&window.AD)AD.enter=true;if(v==='cab'&&window.CB)CB.enter=true}if(v==='car')renderCar(+m[1]);if(v==='co'&&window.renderCoPage)renderCoPage(mc[1]);if(v==='cab'&&window.renderCab)renderCab();if(v==='fav')renderFav();if(v==='home')render();if(v==='menu')renderMenu();if(v==='page')renderPage(pk);if(v==='admin')renderAdmin();
+ if(!keep){if(v==='admin'&&window.AD)AD.enter=true;if(v==='cab'&&window.CB)CB.enter=true}if(v==='car')renderCar(+m[1]);if(v==='co'&&window.renderCoPage)renderCoPage(mc[1]);if(v==='cab'&&window.renderCab)renderCab();if(v==='fav')renderFav();if(v==='home')render();if(v==='menu')renderMenu();if(v==='page')renderPage(pk);if(v==='admin'&&window.renderAdmin)renderAdmin();
  if(!keep)window.scrollTo(0,v==='home'?homeY:0);onScroll()}
 function onScroll(){var f=document.querySelector('#v-home .foot');var on=$('v-home').classList.contains('on')&&$('cars').getBoundingClientRect().top<40&&!(f&&f.getBoundingClientRect().top<window.innerHeight);$('fab').classList.toggle('show',on)}
 window.addEventListener('hashchange',function(){route()});window.addEventListener('scroll',onScroll,{passive:true});
@@ -286,3 +286,7 @@ function shareCar(id){var c=CARS.filter(function(x){return String(x.id)===String
  if(navigator.share){navigator.share({title:ttl,text:txt,url:url}).catch(function(){});return}
  var done=function(){toast(t('copied'))};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('',url)})}else{prompt('',url)}}
+
+function trialEnd(co){if(co.freeUntil)return co.freeUntil;var d=new Date(co.created||Date.now());d.setMonth(d.getMonth()+3);return d.getTime()}
+function dmy(ts){var d=new Date(ts);return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+function trialLeft(co){return Math.ceil((trialEnd(co)-Date.now())/864e5)}

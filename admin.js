@@ -84,7 +84,7 @@ function renderAdmin(){
   h+='<div class="sech">ŞİRKƏTLƏR · '+DB.companies.length+'</div>';
   h+=DB.companies.map(function(c){var sh=AD.shown[c.id],mo=AD.more&&AD.more[c.id];
    return '<div class="acard'+(c.active?'':' off')+'"><h4><span class="cn"><span class="coav xs">'+esc(c.name.charAt(0))+'</span>'+esc(c.name)+'</span><span class="badge'+(c.active?'':' off')+'">'+(c.active?'Aktiv':'Bloklanıb')+'</span></h4>'
-   +'<div class="igrid"><div><span>Şirkət kodu</span><b>'+c.code+'</b></div><div><span>Şifrə</span><b class="pw">'+(sh?esc(c.pass):'••••••••')+'<button aria-label="Şifrəni göstər" onclick="AD.shown[\''+c.id+'\']=!AD.shown[\''+c.id+'\'];renderAdmin()">'+EYE+'</button></b></div><div><span>Telefon</span><b>'+esc(c.phone||'—')+'</b></div><div><span>Elanlar</span><b>'+carsOf(c.id)+'</b></div></div>'
+   +'<div class="igrid"><div><span>Şirkət kodu</span><b>'+c.code+'</b></div><div><span>Şifrə</span><b class="pw">'+(sh?esc(c.pass):'••••••••')+'<button aria-label="Şifrəni göstər" onclick="AD.shown[\''+c.id+'\']=!AD.shown[\''+c.id+'\'];renderAdmin()">'+EYE+'</button></b></div><div><span>Telefon</span><b>'+esc(c.phone||'—')+'</b></div><div><span>Elanlar</span><b>'+carsOf(c.id)+'</b></div><div><span>Pulsuz dövr</span><b>'+(trialLeft(c)>0?dmy(trialEnd(c))+'-dək':'<span style="color:#DC2626">Bitib</span>')+'</b></div><div><span>Qalıb</span><b>'+Math.max(0,trialLeft(c))+' gün</b></div></div>'
    +'<div class="abtns"><button class="abtn" onclick="admForm(\''+c.id+'\')">Düzəliş et</button><a class="abtn" href="'+credWa(c)+'" target="_blank" rel="noopener">Girişi göndər</a><button class="abtn" onclick="AD.more=AD.more||{};AD.more[\''+c.id+'\']=!AD.more[\''+c.id+'\'];renderAdmin()">'+(mo?'Daha az':'Daha çox')+'</button></div>'
    +(mo?'<div class="abtns more"><button class="abtn" onclick="admCopy(\''+c.id+'\')">'+(AD.flash===c.id?'Kopyalandı ✓':'Girişi kopyala')+'</button><a class="abtn" href="#/sirket/'+c.id+'">Səhifəsi</a><button class="abtn" onclick="admToggle(\''+c.id+'\')">'+(c.active?'Blokla':'Aktivləşdir')+'</button><button class="abtn red" onclick="admDel(\''+c.id+'\')">'+(AD.confirm===c.id?'Silinsin? Təsdiqlə':'Sil')+'</button></div>':'')+'</div>'}).join('')||'<div class="emptybox">Hələ şirkət yoxdur.</div>'}
  else{
@@ -98,3 +98,5 @@ function renderAdmin(){
  }
  h+='<div class="anote small">Məlumatlar hələlik yalnız bu cihazda saxlanılır.</div>';
  $('v-admin').innerHTML=h+'</div>'}
+
+if(/^#\/admin/.test(location.hash))route(true);
