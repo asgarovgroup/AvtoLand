@@ -12,7 +12,7 @@ function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.
  var cars=CARS.filter(function(c){return c.co===id}),tel=digits(co.phone),wa=digits(co.wa)||tel;
  var h='<div class="wrap" style="display:flex;flex-direction:column;gap:18px;padding-bottom:24px">'
  +'<div class="gtop2"><button class="rb" aria-label="'+t('back')+'" onclick="goBack()">'+IC.back+'</button></div>'
- +'<div class="cohero"><span class="coav">'+esc2(co.name.charAt(0))+'</span><h1>'+esc2(co.name)+'</h1><p>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(cars.length)+'</p>'
+ +'<div class="cohero"><span class="coav">'+esc2(co.name.charAt(0))+'</span>'+(PLANS[planOf(co)].r>=2?'<span class="copro">'+CROWN+(planOf(co)==='platinum'?'PLATINUM':'BİZNES')+'</span>':'')+'<h1>'+esc2(co.name)+'</h1><p>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(cars.length)+'</p>'
  +(co.about?'<p class="coabout">'+esc2(co.about)+'</p>':'')
  +'<div class="coact">'
  +(tel?'<a class="ab-call" href="tel:+'+tel+'">'+IC.phone+t('call')+'</a>':'')
@@ -36,7 +36,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
  lw.style.display='none';d.style.display='';var en=CB.enter;CB.enter=false;d.classList.toggle('enter',!!en);
  var cars=myCars(co),act=cars.filter(function(c){return c.status==='active'}).length,pen=cars.filter(function(c){return c.status==='pending'}).length,busy=cars.filter(function(c){return c.busy}).length;
  var h='<div class="dhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLowerCase()+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
- +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'
+ +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'+(function(){giftSync(co);var pl=planOf(co);if(pl==='free')return '';var P=PLANS[pl];return '<div class="trial"><span class="tico" style="background:linear-gradient(135deg,#F7C948,#E0A100);color:#1a1200"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg></span><span style="flex:1"><b>'+P.n+' '+t('d.plan')+'</b><small>'+t('d.daysLeft').replace('{n}',daysLeft(co.plan.until))+' · '+cars.length+(P.max<1e6?'/'+P.max:'')+' '+t('d.carsOf')+' · '+t('d.gift')+': '+(co.vip||0)+'</small></span></div>'})()
  
  if(CB.form){h+=carForm(co)}
  else{
@@ -47,7 +47,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
    if(cars.length)h+='<div class="sech">'+U(t('d.myCars'))+' · '+cars.length+'</div>';
    h+=cars.length?cars.slice().reverse().map(function(c){var st=c.status==='active'?'<span class="badge">'+t('d.active')+'</span>':c.status==='rejected'?'<span class="badge off">'+t('d.rejected')+'</span>':'<span class="badge pend">'+t('d.pending')+'</span>';
     return '<div class="acard dcar"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':IC.cam)+'</span><span style="flex:1;min-width:0"><b>'+esc2(carName(c))+', '+c.year+'</b><small>'+money(c.price)+' / '+t('perDay')+'</small></span>'+st+'</div>'
-    +(c.status==='rejected'&&c.reason?'<p class="rjr">'+t('d.reason')+': '+esc2(c.reason)+'</p>':'')+'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button><button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div></div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
+    +(promoOf(c)?'<div class="promoln'+(promoOf(c)==='prem'?' prem':'')+'">'+t('d.promoLeft').replace('{p}',promoOf(c)==='prem'?'👑 Premium':'🔹 VIP').replace('{n}',daysLeft(c.promo.until))+'</div>':'')+(c.status==='rejected'&&c.reason?'<p class="rjr">'+t('d.reason')+': '+esc2(c.reason)+'</p>':'')+'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button>'+(c.status==='active'&&!promoOf(c)&&planOf(co)!=='free'&&co.vip>0?'<button class="abtn blue" onclick="cabGift('+c.id+')">'+t('d.useGift')+' ('+co.vip+')</button>':'')+'<button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div></div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
   }else{
    h+='<form class="acard" onsubmit="return saveProfile(this)">'
    +fld2(t('phone'),'phone',co.phone,'type="tel" placeholder="+994 50 000 00 00"')
@@ -66,7 +66,9 @@ function saveProfile(f){var co=cabCo();if(!co)return false;var e=f.elements;co.p
  CB.ok=saveDB2();CB.msg=CB.ok?t('f.saved'):t('f.full');renderCab();return false}
 function toggleBusy(id){var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;c.busy=!c.busy;saveDB2();renderCab()}
 function delCar(id){if(CB.confirm!==id){CB.confirm=id;renderCab();return}DB.cars=DB.cars.filter(function(x){return x.id!==id});CB.confirm=null;saveDB2();renderCab()}
-function openCarForm(id){CB.enter=true;CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
+function carLimit(co){var pl=planOf(co);if(pl!=='free')return PLANS[pl].max;return trialLeft(co)>0?1e9:PLANS.free.max}
+function cabGift(id){var co=cabCo(),c=DB.cars.filter(function(x){return x.id===id})[0];if(!co||!c||!(co.vip>0))return;co.vip--;c.promo={t:'vip',until:Date.now()+5*DAY};DB.pays=DB.pays||[];DB.pays.push({at:Date.now(),co:co.id,car:id,what:'VIP · 5 gün (hədiyyə)',sum:0});saveDB2();renderCab()}
+function openCarForm(id){if(id==='new'){var co=cabCo();if(co&&myCars(co).length>=carLimit(co)){CB.msg=t('d.limit');CB.ok=false;renderCab();window.scrollTo({top:0,behavior:'smooth'});return}}CB.enter=true;CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
 function carForm(co){var c=CB.form==='new'?{brand:'Toyota',model:'',year:new Date().getFullYear(),cls:'Sedan',tr:'Avtomat',fuel:'Benzin',seats:5,eng:'',price:'',dep:100,age:21,exp:2,km:250,del:false}:DB.cars.filter(function(x){return x.id===CB.form})[0];
  var yrs=[];for(var y=new Date().getFullYear()+1;y>=2005;y--)yrs.push(y);
  return '<form class="acard new" onsubmit="return saveCar(this)"><h4>'+(CB.form==='new'?t('d.newCar'):t('d.editCar'))+'</h4>'
