@@ -1,6 +1,6 @@
 /* AvtoLand.az */
 /* Əlaqə məlumatları — boş olanlar «Tezliklə» kimi göstərilir */
-var CONTACT={wa:'+994 55 391 20 20',phone:'+994 55 391 20 20',instagram:'',email:'info@avtoland.az'};
+var CONTACT={wa:'+994 55 391 20 20',phone:'',instagram:'',email:'info@avtoland.az'};
 
 var DEFAULT_CO=[{id:'a',name:'Şirkət 1',addr:'Bakı',phone:''},{id:'b',name:'Şirkət 2',addr:'Bakı',phone:''},{id:'c',name:'Şirkət 3',addr:'Bakı',phone:''},{id:'d',name:'Şirkət 4',addr:'Bakı',phone:''}];
 var ALL_CARS=[
@@ -187,9 +187,9 @@ function accT(k){['lang','theme'].forEach(function(x){var e=$('acc-'+x);if(!e)re
 var CI={wa:WA_SVG.replace(/22/g,'20'),phone:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke:var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',instagram:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke:var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" style="fill:var(--blue)" stroke="none"/></svg>',email:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke:var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>'};
 function waLink(key){return 'https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(t(key))}
 function contactRows(){var L={wa:'WhatsApp',phone:t('phone'),instagram:'Instagram',email:t('email')};
- return '<div class="mgroup" style="margin-top:6px">'+['wa','phone','instagram','email'].map(function(k){var v=CONTACT[k],href='';
+ return '<div class="mgroup" style="margin-top:6px">'+['wa','instagram','email'].map(function(k){var v=CONTACT[k],href='';
   if(v){href=k==='wa'?waLink('wa.contact'):k==='phone'?'tel:+'+v.replace(/\D/g,''):k==='instagram'?'https://instagram.com/'+v.replace('@',''):'mailto:'+v}
-  var inner='<span class="mi">'+CI[k]+'</span><span class="tx">'+L[k]+'<small>'+(v||t('soon'))+'</small></span>'+(v?CHEV:'');
+  var inner='<span class="mi">'+CI[k]+'</span><span class="tx">'+L[k]+'<small>'+(v?(k==='wa'?t('waBtn'):v):t('soon'))+'</small></span>'+(v?CHEV:'');
   return v?'<a class="mrow" href="'+href+'"'+(k==='wa'||k==='instagram'?' target="_blank" rel="noopener"':'')+'>'+inner+'</a>':'<div class="mrow">'+inner+'</div>'}).join('')+'</div>'}
 function renderPage(k){var P=(PAGES[LANG]||PAGES.az)[k];if(!P){location.hash='#/menyu';return}
  var b=P.map(function(x){switch(x[0]){
