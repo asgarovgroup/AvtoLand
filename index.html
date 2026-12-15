@@ -275,13 +275,8 @@ body.full .app{padding-bottom:env(safe-area-inset-bottom)}
 .afield{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
 .anote{font-size:12px;line-height:1.5;color:#92400E;background:#FEF3C7;border-radius:12px;padding:10px 12px}
 .banner>*{position:relative;z-index:2}
-.banner>.orb{position:absolute;z-index:1;border-radius:50%;border:1px solid rgba(255,255,255,.16);pointer-events:none}
-.banner>.o1{width:260px;height:260px;right:-90px;top:-90px;animation:spin 22s linear infinite}
-.banner>.o2{width:170px;height:170px;right:-45px;top:-45px;border-color:rgba(255,255,255,.11);animation:spin 15s linear infinite reverse}
-.banner>.o3{width:400px;height:400px;left:-190px;bottom:-250px;border-color:rgba(255,255,255,.12);animation:spin 34s linear infinite}
-.orb i{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.55)}
-.o2 i{width:6px;height:6px;top:-3px;margin-left:-3px;opacity:.8}
-@keyframes spin{to{transform:rotate(360deg)}}
+.banner>.sl{position:absolute;z-index:1;left:0;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:translateX(-160px);animation:streak var(--d) linear infinite;pointer-events:none}
+@keyframes streak{from{transform:translateX(-160px)}to{transform:translateX(540px)}}
 @keyframes bgmove{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @keyframes blob{0%{transform:translate(0,0)}100%{transform:translate(230px,170px)}}
 @keyframes lines{from{transform:translateX(0)}to{transform:translateX(43.03px)}}
@@ -350,7 +345,7 @@ html.splash body{overflow:hidden}
 </header>
 <div class="wrap stack">
 <a class="banner" href="#/menyu/reklam">
-<span class="orb o1"><i></i></span><span class="orb o2"><i></i></span><span class="orb o3"><i></i></span>
+<i class="sl" style="top:8%;width:91px;--d:5.1s;animation-delay:-2.0s;opacity:0.27"></i><i class="sl" style="top:17%;width:118px;--d:2.8s;animation-delay:-2.9s;opacity:0.57"></i><i class="sl" style="top:27%;width:77px;--d:2.7s;animation-delay:-2.2s;opacity:0.27"></i><i class="sl" style="top:38%;width:61px;--d:4.0s;animation-delay:-0.3s;opacity:0.45"></i><i class="sl" style="top:62%;width:78px;--d:4.2s;animation-delay:-2.9s;opacity:0.27"></i><i class="sl" style="top:73%;width:124px;--d:3.6s;animation-delay:-4.9s;opacity:0.27"></i><i class="sl" style="top:84%;width:67px;--d:3.4s;animation-delay:-0.7s;opacity:0.29"></i><i class="sl" style="top:93%;width:89px;--d:4.1s;animation-delay:-3.4s;opacity:0.29"></i>
 <span class="tag" data-i="ad.tag"></span>
 <h2 data-ih="ad.h"></h2>
 <span class="btn-dark" data-i="ad.btn"></span>
