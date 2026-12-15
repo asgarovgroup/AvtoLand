@@ -52,6 +52,7 @@ function admSave(f){var e=f.elements,name=clean(e.name.value);
  AD.form=null;AD.err='';saveDB();renderAdmin();return false}
 
 AD.pp={};AD.pr={};
+function admMonet(){if(!DB.monet&&AD.confirm!=='monet'){AD.confirm='monet';renderAdmin();return}DB.monet=!DB.monet;AD.confirm=null;AD.flashMsg=DB.monet?'Ödənişli xidmətlər aktivləşdirildi: VIP, Premium və tariflər indi hamıya görünür.':'Ödənişli xidmətlər söndürüldü və gizlədildi.';saveDB();renderAdmin()}
 function payLog(co,car,what,sum){DB.pays=DB.pays||[];DB.pays.push({at:Date.now(),co:co,car:car,what:what,sum:sum})}
 function monthSum(){var n=new Date(),s=0;(DB.pays||[]).forEach(function(p){var d=new Date(p.at);if(d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear())s+=p.sum});return s}
 function admPlanOpen(id){var co=coById(id);if(AD.pp[id]){delete AD.pp[id]}else{var cur=planOf(co);AD.pp[id]={t:cur==='free'?'biznes':cur,m:1}}renderAdmin()}
@@ -71,7 +72,7 @@ function planPanel(c){var s=AD.pp[c.id],cur=planOf(c);
  +'<div class="pl">Müddət</div><div class="pchips">'+[1,3,6,12].map(function(m){return '<button class="pchip'+(s.m===m?' on':'')+'" onclick="admPlanSel(\''+c.id+'\',\'m\','+m+')">'+m+' ay<small>'+PLANS[s.t].p*m+' ₼</small></button>'}).join('')+'</div>'
  +'<div class="abtns"><button class="abtn blue" onclick="admPlanAct(\''+c.id+'\')">'+(cur===s.t?'Uzat':'Aktivləşdir')+' · '+PLANS[s.t].p*s.m+' ₼</button>'+(cur!=='free'?'<button class="abtn red" onclick="admPlanOff(\''+c.id+'\')">'+(AD.confirm==='p'+c.id?'Ləğv edilsin?':'Tarifi ləğv et')+'</button>':'')+'</div></div>'}
 function promoPanel(c){var s=AD.pr[c.id],cur=promoOf(c),T=PROMO[s.t];
- return '<div class="ppanel"><div class="pl">Növ</div><div class="pchips"><button class="pchip'+(s.t==='vip'?' on':'')+'" onclick="admPromoSel('+c.id+',\'t\',\'vip\')">🔹 VIP<small>yuxarıda, mavi çərçivə</small></button><button class="pchip gold'+(s.t==='prem'?' on':'')+'" onclick="admPromoSel('+c.id+',\'t\',\'prem\')">👑 Premium<small>ana səhifədə</small></button></div>'
+ return '<div class="ppanel"><div class="pl">Növ</div><div class="pchips"><button class="pchip'+(s.t==='vip'?' on':'')+'" onclick="admPromoSel('+c.id+',\'t\',\'vip\')">'+ICV+'VIP<small>yuxarıda, mavi çərçivə</small></button><button class="pchip gold'+(s.t==='prem'?' on':'')+'" onclick="admPromoSel('+c.id+',\'t\',\'prem\')">'+ICP+'Premium<small>ana səhifədə</small></button></div>'
  +'<div class="pl">Müddət</div><div class="pchips">'+[1,5,15,30].map(function(n){return '<button class="pchip'+(s.t==='prem'?' gold':'')+(s.d===n?' on':'')+'" onclick="admPromoSel('+c.id+',\'d\','+n+')">'+n+' gün<small>'+T.d[n]+' ₼</small></button>'}).join('')+'</div>'
  +'<div class="abtns"><button class="abtn blue" onclick="admPromoAct('+c.id+')">'+(cur===s.t?'Uzat':'Aktivləşdir')+' · '+T.d[s.d]+' ₼</button>'+(cur?'<button class="abtn red" onclick="admPromoOff('+c.id+')">'+(AD.confirm==='r'+c.id?'Ləğv edilsin?':'Reklamı ləğv et')+'</button>':'')+'</div></div>'}
 
@@ -88,6 +89,7 @@ function renderAdmin(){
  if(!AD.tab||AD.tab===true)AD.tab=pend.length?'rev':'co';
  var en=AD.enter;AD.enter=false;h=h.replace('<div class="wrap adm">','<div class="wrap adm'+(en?' enter':'')+'">');
  h+='<div class="stat"><div><b>'+DB.companies.length+'</b><small>Şirkət</small></div><div><b>'+CARS.length+'</b><small>Saytda elan</small></div><div class="'+(pend.length?'hot':'')+'"><b>'+pend.length+'</b><small>Yoxlama gözləyir</small></div></div>';
+ h+='<div class="monet'+(DB.monet?' on':'')+'"><span class="tico">'+CROWN.replace(/11/g,'18')+'</span><span style="flex:1;min-width:0"><b>Ödənişli xidmətlər</b><small>'+(DB.monet?'Aktivdir: VIP, Premium və tariflər saytda görünür':'Gizlidir: heç kim görmür, yalnız siz idarə edirsiniz')+'</small></span><button class="abtn'+(DB.monet?'':' blue')+'" onclick="admMonet()">'+(DB.monet?'Söndür':AD.confirm==='monet'?'Əminsiniz?':'Aktivləşdir')+'</button></div>';
  var ms=monthSum();if(ms)h+='<div class="anote small" style="background:var(--tint);color:var(--blue);border-color:transparent">Bu ay aktivləşdirilib: <b>'+ms+' ₼</b></div>';
  if(AD.review){var rc=DB.cars.filter(function(x){return x.id===AD.review})[0];if(rc){h+=reviewHTML(rc);$('v-admin').innerHTML=h+'</div>';return}AD.review=null}
  h+='<div class="seg" style="grid-template-columns:1fr 1fr 1fr">'+[['rev','Yoxlama'+(pend.length?' <span class="pcount">'+pend.length+'</span>':'')],['co','Şirkətlər'],['car','Elanlar']].map(function(x){return '<button class="'+(AD.tab===x[0]?'on':'')+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
@@ -117,7 +119,7 @@ function renderAdmin(){
   groups.forEach(function(g){var list=DB.cars.filter(function(c){return c.status===g[0]}).sort(function(x,y){return y.id-x.id});if(!list.length)return;
    h+='<div class="sech">'+g[1]+' · '+list.length+'</div>';
    h+=list.map(function(c){var co=coById(c.co),hid=DB.hidden.indexOf(c.id)>=0,st=g[0]==='rejected'?'Rədd edilib':!co||!co.active?'Şirkət bloklanıb':hid?'Gizlədilib':c.busy?'Məşğul':'Saytda',cl=st==='Saytda'||st==='Məşğul'?'':' off';
-    return '<div class="acard"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':'')+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(c))+', '+c.year+'</b><small>'+esc(co?co.name:'—')+' · '+money(c.price)+' / gün</small></span><span class="badge'+cl+'">'+st+'</span></div>'+(promoOf(c)?'<div class="promoln'+(promoOf(c)==='prem'?' prem':'')+'">'+(promoOf(c)==='prem'?'👑 Premium':'🔹 VIP')+' · '+daysLeft(c.promo.until)+' gün qalıb ('+dmy(c.promo.until)+'-dək)</div>':'')
+    return '<div class="acard"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':'')+'</span><span style="flex:1;min-width:0"><b>'+esc(carName(c))+', '+c.year+'</b><small>'+esc(co?co.name:'—')+' · '+money(c.price)+' / gün</small></span><span class="badge'+cl+'">'+st+'</span></div>'+(promoOf(c)?'<div class="promoln'+(promoOf(c)==='prem'?' prem':'')+'">'+(promoOf(c)==='prem'?ICP+'Premium':ICV+'VIP')+' · '+daysLeft(c.promo.until)+' gün qalıb ('+dmy(c.promo.until)+'-dək)</div>':'')
     +'<div class="abtns"><button class="abtn" onclick="admReview('+c.id+')">Ətraflı</button>'+(g[0]==='active'?'<a class="abtn" href="#/avto/'+c.id+'">Saytda bax</a><button class="abtn" onclick="admCar('+c.id+')">'+(hid?'Saytda göstər':'Gizlət')+'</button><button class="abtn'+(AD.pr[c.id]?' dark':' blue')+'" onclick="admPromoOpen('+c.id+')">Reklam</button>':'')+'</div>'+(AD.pr[c.id]?promoPanel(c):'')+'</div>'}).join('')});
   if(!DB.cars.filter(function(c){return c.status!=='pending'}).length)h+='<div class="emptybox">Hələ təsdiqlənmiş elan yoxdur.</div>';
  }
