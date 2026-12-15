@@ -27,6 +27,7 @@ if(!Array.isArray(DB.hidden))DB.hidden=[];if(!Array.isArray(DB.cars))DB.cars=[];
 if((DB.v||0)<3){DB.companies=DB.companies.filter(function(c){return ['a','b','c','d'].indexOf(c.id)<0});DB.hidden=[];DB.v=3}
 function saveDB(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}syncData()}
 var COMPANIES=[],CARS=[];
+(function(){var ch=false;DB.cars.forEach(function(c){if(c.sample&&c.photos&&c.photos.length){c.photos=[];ch=true}});if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}})();
 (function(){var d=DB.companies.filter(function(c){return c.id==='demo'}).map(function(c){return c.id});if(d.length){DB.companies=DB.companies.filter(function(c){return d.indexOf(c.id)<0});DB.cars=DB.cars.filter(function(c){return d.indexOf(c.co)<0})}})();
 function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co})})}
 syncData();try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}
@@ -338,5 +339,4 @@ function addSamples(){var t=Date.now();
 function delSamples(){DB.samplesOff=true;DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});saveDB()}
 function hasSamples(){return DB.cars.some(function(c){return c.sample})}
 
-DB.cars.forEach(function(c){if(c.sample&&c.photos&&c.photos.length)c.photos=[]});
 if(!DB.samplesOff&&!hasSamples()){addSamples();if(typeof render==='function'&&$('v-home').classList.contains('on'))render()}
