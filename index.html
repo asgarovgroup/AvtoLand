@@ -26,8 +26,8 @@ input,select{font:inherit}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:8px 16px 4px}
 .logo{justify-self:center;font-family:Montserrat,sans-serif;font-size:25px;line-height:1;letter-spacing:.3px}
-.logo b{font-weight:600;letter-spacing:.04em;margin-right:.08em;font-kerning:none;font-feature-settings:"kern" 0}.logo span{font-weight:300;color:var(--blue);letter-spacing:.04em}
-.logo small,.spw small{font-size:.62em;font-weight:300;letter-spacing:.03em;margin-left:.06em}
+.logo b{font-weight:600;letter-spacing:.04em;margin-right:0;font-kerning:none;font-feature-settings:"kern" 0}.logo span{font-weight:600;color:var(--blue);letter-spacing:.04em;font-kerning:none;font-feature-settings:"kern" 0}
+.logo small,.spw small{font-size:1em;font-weight:600;letter-spacing:.04em;margin-left:0}
 .icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .2s}
 .icon-btn:active{background:var(--soft)}
 .wrap{padding:0 20px}
@@ -328,7 +328,7 @@ html.splash body{overflow:hidden}
 #splash.hide .spby{opacity:0;transition:opacity .3s}
 @keyframes spin2{from{opacity:0;filter:blur(8px);transform:scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes spby{to{opacity:.6}}
-.spw b{font-weight:600;letter-spacing:.04em;margin-right:.08em;font-kerning:none;font-feature-settings:"kern" 0}.spw span{letter-spacing:.04em}.spw span{font-weight:300;opacity:.85}
+.spw b{font-weight:600;letter-spacing:.04em;margin-right:0;font-kerning:none;font-feature-settings:"kern" 0}.spw span{letter-spacing:.04em}.spw span{font-weight:600;opacity:.85;font-kerning:none;font-feature-settings:"kern" 0}
 .spline{display:block;align-self:center;height:1px;width:0;border-radius:1px;background:rgba(255,255,255,.75);transform:scaleY(.75);animation:spl .45s .2s var(--ease) forwards}
 @keyframes splin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes spl{to{width:100%}}
