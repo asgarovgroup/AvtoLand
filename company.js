@@ -27,7 +27,7 @@ function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.
 
 /* ---------- ŞİRKƏT KABİNETİ ---------- */
 var CB={tab:'cars',form:null,photos:[],msg:'',ok:false,confirm:null};
-function cabCo(){var id=null;try{id=sessionStorage.getItem('al_co')}catch(e){}var c=id&&DB.companies.filter(function(x){return x.id===id})[0];return c&&c.active?c:null}
+function cabCo(){var id=null;try{id=sessionStorage.getItem('al_co')}catch(e){}var c=id&&DB.companies.filter(function(x){return x.id===id})[0];return c&&c.active&&(DEMO||!c.demo)?c:null}
 function cabOut(){try{sessionStorage.removeItem('al_co')}catch(e){}CB={tab:'cars',form:null,photos:[],msg:'',ok:false,confirm:null};renderCab()}
 function myCars(co){return DB.cars.filter(function(c){return c.co===co.id})}
 function saveDB2(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){return false}syncData();return true}
@@ -91,3 +91,6 @@ function saveCar(f){var co=cabCo();if(!co)return false;var e=f.elements,num=func
  var wasNew=CB.form==='new';
  if(!saveDB2()){CB.msg=t('f.full');if(wasNew)DB.cars.pop();renderCab();return false}
  CB.form=null;CB.photos=[];CB.ok=true;CB.msg=wasNew?t('f.sent'):t('f.saved');renderCab();return false}
+
+/* app.js-dən sonra yükləndiyi üçün cari səhifəni yenidən göstər */
+if(/^#\/(kabinet|sirket)/.test(location.hash))route(true);
