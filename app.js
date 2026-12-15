@@ -6,6 +6,7 @@ var DEFAULT_CO=[];
 var ALL_CARS=[];
 var PLANS={free:{n:'Pulsuz',p:0,max:3,gift:0,r:0},basic:{n:'Basic',p:29,max:30,gift:1,r:1},biznes:{n:'Biznes',p:59,max:70,gift:3,r:2},platinum:{n:'Platinum',p:99,max:1e9,gift:10,r:3}};
 var PROMO={vip:{n:'VIP',d:{7:5,15:9,30:15}},prem:{n:'Premium',d:{7:12,15:22,30:35}}};
+function promoSave(t,d){var P=PROMO[t].d;return d===7?0:Math.round((1-P[d]/(P[7]/7*d))*100)}
 var SUBS=false; /* abunə tarifləri hələlik söndürülüb */
 var DAY=864e5;
 var CROWN='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg>';
