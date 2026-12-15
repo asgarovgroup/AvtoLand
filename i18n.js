@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"co.add":"Şirkətinizi əlavə edin",
 "noCars":"Hələ elan yoxdur","noCarsP":"Tezliklə burada icarə şirkətlərinin avtomobilləri yerləşdiriləcək.",
 "foot.about":"Azərbaycanda avtomobil icarəsi şirkətlərini bir platformada birləşdiririk.","foot.group":"Asgarov Group layihəsi",
 "verified":"Yoxlanılmış şirkət","theme":"Tema","th.light":"Açıq","th.dark":"Tünd","th.auto":"Avtomatik",
@@ -32,6 +33,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"co.add":"Добавьте свою компанию",
 "noCars":"Объявлений пока нет","noCarsP":"Скоро здесь появятся автомобили прокатных компаний.",
 "foot.about":"Объединяем компании по аренде автомобилей в Азербайджане на одной платформе.","foot.group":"Проект Asgarov Group",
 "verified":"Проверенная компания","theme":"Тема","th.light":"Светлая","th.dark":"Тёмная","th.auto":"Авто",
@@ -64,6 +66,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"co.add":"Add your company",
 "noCars":"No listings yet","noCarsP":"Cars from rental companies will appear here soon.",
 "foot.about":"We bring car rental companies in Azerbaijan together on one platform.","foot.group":"An Asgarov Group project",
 "verified":"Verified company","theme":"Theme","th.light":"Light","th.dark":"Dark","th.auto":"Auto",
