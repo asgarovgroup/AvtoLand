@@ -5,7 +5,7 @@ var IC={phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
  plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
  cam:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>'};
 function digits(x){return String(x||'').replace(/\D/g,'')}
-function findCo(id){return DB.companies.filter(function(c){return c.id===id})[0]||(typeof DEMO_CO!=='undefined'&&DEMO?DEMO_CO.filter(function(c){return c.id===id})[0]:null)}
+function findCo(id){return DB.companies.filter(function(c){return c.id===id})[0]||null}
 
 /* ---------- ŞİRKƏT SƏHİFƏSİ ---------- */
 function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.hash='#/';return}
@@ -27,7 +27,7 @@ function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.
 
 /* ---------- ŞİRKƏT KABİNETİ ---------- */
 var CB={tab:'cars',form:null,photos:[],msg:'',ok:false,confirm:null};
-function cabCo(){var id=null;try{id=sessionStorage.getItem('al_co')}catch(e){}var c=id&&DB.companies.filter(function(x){return x.id===id})[0];return c&&c.active&&(DEMO||!c.demo)?c:null}
+function cabCo(){var id=null;try{id=sessionStorage.getItem('al_co')}catch(e){}var c=id&&DB.companies.filter(function(x){return x.id===id})[0];return c&&c.active?c:null}
 function cabOut(){try{sessionStorage.removeItem('al_co')}catch(e){}CB={tab:'cars',form:null,photos:[],msg:'',ok:false,confirm:null};renderCab()}
 function myCars(co){return DB.cars.filter(function(c){return c.co===co.id})}
 function saveDB2(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){return false}syncData();return true}
