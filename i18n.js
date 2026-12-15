@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"co.h":"ŞİRKƏTLƏR",
 "or":"və ya","a.showPass":"Şifrəni göstər",
 "co.add":"Şirkətinizi əlavə edin",
 "noCars":"Hələ elan yoxdur","noCarsP":"Tezliklə burada icarə şirkətlərinin avtomobilləri yerləşdiriləcək.",
@@ -34,6 +35,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"co.h":"КОМПАНИИ",
 "or":"или","a.showPass":"Показать пароль",
 "co.add":"Добавьте свою компанию",
 "noCars":"Объявлений пока нет","noCarsP":"Скоро здесь появятся автомобили прокатных компаний.",
@@ -68,6 +70,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"co.h":"COMPANIES",
 "or":"or","a.showPass":"Show password",
 "co.add":"Add your company",
 "noCars":"No listings yet","noCarsP":"Cars from rental companies will appear here soon.",
