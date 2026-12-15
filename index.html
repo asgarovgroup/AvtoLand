@@ -241,7 +241,8 @@ a.mrow:active,button.mrow:active{background:var(--soft)}
 .doc .upd{font-size:12px;color:var(--mute);margin-top:8px}
 .btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;margin-top:10px;transition:transform .15s}
 .btn-wa:active{transform:scale(.98)}
-#v-menu.on,#v-page.on,#v-admin.on{animation:slin .5s var(--ease)}
+#v-menu.on,#v-page.on,#v-admin.on{animation:soft .45s var(--ease)}
+@keyframes soft{from{opacity:0}to{opacity:1}}
 @keyframes slin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 body.full nav.tabs,body.full .fab{display:none}
 body.full .app{padding-bottom:env(safe-area-inset-bottom)}
