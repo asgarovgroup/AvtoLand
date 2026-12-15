@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"brand.sub":"Avtomobil icarəsi",
 "model.h":"MODEL","ads":"elan",
 "allModels":"Bütün modellər","models":"Modellər","noModels":"Bu marka üzrə hələ elan yoxdur",
 "fav.h":"SEÇİLMİŞLƏR",
@@ -38,6 +39,7 @@ az:{
 "wa.contact":"Salam! AvtoLand.az ilə bağlı sualım var."
 },
 ru:{
+"brand.sub":"Аренда автомобилей",
 "model.h":"МОДЕЛЬ","ads":"объявл.",
 "allModels":"Все модели","models":"Модели","noModels":"По этой марке пока нет объявлений",
 "fav.h":"ИЗБРАННОЕ",
@@ -76,6 +78,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"brand.sub":"Car rental",
 "model.h":"MODEL","ads":"listings",
 "allModels":"All models","models":"Models","noModels":"No listings for this brand yet",
 "fav.h":"FAVORITES",
