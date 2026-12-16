@@ -319,7 +319,7 @@ function premList(){var l=CARS.filter(function(c){return pubPromo(c)==='prem'});
 function renderPremPage(){var l=premList();$('premGrid').innerHTML=l.length?l.map(carHTML).join(''):emptyHTML(CARF,t('noCars'),'')}
 function renderPrem(){var e=$('premsec');if(!e)return;var l=premList();
  if(!l.length||anyFilter()){e.style.display='none';e.innerHTML='';return}e.style.display='';
- e.innerHTML='<div class="premtop"><a class="ulink" href="#/premium">'+t('more')+' →</a></div><div class="premrow"><div class="premtrack" data-n="'+Math.min(l.length,8)+'">'+(function(){var x=l.slice(0,8).map(function(c,i){return carHTML(c,i)}).join('');return l.length>2?x+x:x})()+'</div></div>'}
+ e.innerHTML='<div class="row-head"><h3 style="display:flex;align-items:center;gap:10px"><span class="hico gold">'+CROWN2+'</span><span class="rac">'+U(t('premH'))+'</span></h3><a class="ulink" href="#/premium">'+t('more')+'</a></div><div class="premrow"><div class="premtrack" data-n="'+Math.min(l.length,8)+'">'+(function(){var x=l.slice(0,8).map(function(c,i){return carHTML(c,i)}).join('');return l.length>2?x+x:x})()+'</div></div>'}
 
 /* ---- Statistika ---- */
 var ST=null;
