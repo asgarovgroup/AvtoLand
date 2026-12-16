@@ -649,6 +649,14 @@ body.hascmp .toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 .sheet.on,.side.on{visibility:visible}
 nav.tabs{padding-bottom:max(calc(env(safe-area-inset-bottom) - 14px),4px)!important}
 @media (max-width:520px){.scrim{background:transparent!important}}
+.view.on{animation:vin .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav.tabs{display:block!important;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .25s;will-change:transform}
+body.detail nav.tabs,body.full nav.tabs{transform:translateY(calc(100% + 2px));opacity:0;pointer-events:none}
+.abar{display:block!important;transform:translateY(calc(100% + 2px));opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .25s}
+body.detail .abar{transform:none;opacity:1;pointer-events:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}nav.tabs,.abar{transition:none}}
 </style>
 </head>
 <body>
@@ -789,9 +797,9 @@ nav.tabs{padding-bottom:max(calc(env(safe-area-inset-bottom) - 14px),4px)!import
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=88"></script>
-<script src="app.js?v=88"></script>
-<script src="admin.js?v=88"></script>
-<script src="company.js?v=88"></script>
+<script src="i18n.js?v=89"></script>
+<script src="app.js?v=89"></script>
+<script src="admin.js?v=89"></script>
+<script src="company.js?v=89"></script>
 </body>
 </html>
