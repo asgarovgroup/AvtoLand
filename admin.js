@@ -129,7 +129,6 @@ function renderAdmin(){
    else h+='<p class="count" style="margin:0">Şirkət kodu və şifrə avtomatik yaradılacaq.</p>';
    h+=err+'<div class="abtns"><button class="abtn blue" type="submit">'+(AD.form==='new'?'Şirkəti yarat':'Yadda saxla')+'</button><button class="abtn" type="button" onclick="AD.form=null;AD.err=\'\';renderAdmin()">Ləğv et</button></div></form>'}
   else h+='<button class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="admForm(\'new\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni şirkət</button>';
-  h+='<button class="abtn" style="align-self:center" onclick="if(hasSamples())delSamples();else addSamples();AD.enter=true;renderAdmin()">'+(hasSamples()?'Nümunə elanları sil':'Nümunə elanlar əlavə et')+'</button>';
   h+='<div class="sech">ŞİRKƏTLƏR · '+DB.companies.length+'</div>';
   h+=DB.companies.map(function(c){var sh=AD.shown[c.id],mo=AD.more&&AD.more[c.id];
    return '<div class="acard'+(c.active?'':' off')+'"><h4><span class="cn"><span class="coav xs">'+esc(c.name.charAt(0))+'</span>'+esc(c.name)+'</span><span class="badge'+(c.active?'':' off')+'">'+(c.active?'Aktiv':'Bloklanıb')+'</span></h4>'

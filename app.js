@@ -28,6 +28,7 @@ if(!Array.isArray(DB.hidden))DB.hidden=[];if(!Array.isArray(DB.cars))DB.cars=[];
 if((DB.v||0)<3){DB.companies=DB.companies.filter(function(c){return ['a','b','c','d'].indexOf(c.id)<0});DB.hidden=[];DB.v=3}
 function saveDB(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}syncData()}
 var COMPANIES=[],CARS=[];
+(function(){if(DB.cars.some(function(c){return c.sample})||DB.companies.some(function(c){return c.sample})){DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}})();
 (function(){var ch=false;DB.cars.forEach(function(c){if(c.sample&&c.photos&&c.photos.length){c.photos=[];ch=true}});if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}})();
 (function(){var d=DB.companies.filter(function(c){return c.id==='demo'}).map(function(c){return c.id});if(d.length){DB.companies=DB.companies.filter(function(c){return d.indexOf(c.id)<0});DB.cars=DB.cars.filter(function(c){return d.indexOf(c.co)<0})}})();
 function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co})})}
@@ -317,9 +318,10 @@ function coRank(id){var co=DB.companies.filter(function(x){return x.id===id})[0]
 function giftSync(co){if(planOf(co)==='free'||!co.plan.gAt)return;var ch=false;while(Date.now()-co.plan.gAt>=30*DAY){co.plan.gAt+=30*DAY;co.vip=PLANS[co.plan.t].gift;ch=true}if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}
 function premList(){var l=CARS.filter(function(c){return pubPromo(c)==='prem'});l.sort(function(a,b){return (b.promo.since||0)-(a.promo.since||0)||b.id-a.id});return l}
 function renderPremPage(){var l=premList();$('premGrid').innerHTML=l.length?l.map(carHTML).join(''):emptyHTML(CARF,t('noCars'),'')}
+function premGhost(){return '<div class="car prem ghost" aria-hidden="true"><div class="ph"><span class="vtag gd">Premium</span></div><div class="bd"><i class="sk" style="width:38%"></i><i class="sk" style="width:78%;height:12px"></i><i class="sk" style="width:58%"></i><i class="sk" style="width:46%;height:12px;margin-top:6px"></i></div></div>'}
 function renderPrem(){var e=$('premsec');if(!e)return;var l=premList();
- if(!l.length||anyFilter()){e.style.display='none';e.innerHTML='';return}e.style.display='';
- e.innerHTML='<div class="row-head"><h3 style="display:flex;align-items:center;gap:10px"><span class="hico gold">'+CROWN2+'</span><span class="rac">'+U(t('premH'))+'</span></h3><a class="ulink" href="#/premium">'+t('more')+'</a></div><div class="premrow"><div class="premtrack" data-n="'+Math.min(l.length,8)+'">'+(function(){var x=l.slice(0,8).map(function(c,i){return carHTML(c,i)}).join('');return l.length>2?x+x:x})()+'</div></div>'}
+ if(anyFilter()){e.style.display='none';e.innerHTML='';return}e.style.display='';
+ e.innerHTML='<div class="row-head"><h3 style="display:flex;align-items:center;gap:10px"><span class="hico gold">'+CROWN2+'</span><span class="rac">'+U(t('premH'))+'</span></h3><a class="ulink" href="#/premium">'+t('more')+'</a></div><div class="premrow"><div class="premtrack" data-n="'+Math.min(l.length,8)+'">'+(function(){if(!l.length)return premGhost()+premGhost();var x=l.slice(0,8).map(function(c,i){return carHTML(c,i)}).join('');return l.length>2?x+x:x})()+'</div></div>'}
 
 /* ---- Statistika ---- */
 var ST=null;
@@ -342,8 +344,6 @@ function morePrem(){if(!hasSamples())return;var n=DB.cars.filter(function(c){ret
 function delSamples(){DB.samplesOff=true;DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});saveDB()}
 function hasSamples(){return DB.cars.some(function(c){return c.sample})}
 
-if(!DB.samplesOff&&!hasSamples()){addSamples();morePrem();if(typeof render==='function'&&$('v-home').classList.contains('on'))render()}
-if(!DB.samplesOff&&hasSamples()){var _pn=DB.cars.filter(function(c){return c.sample&&c.promo&&c.promo.t==='prem'}).length;if(_pn<5){morePrem();if($('v-home').classList.contains('on'))render()}}
 
 /* Premium karusel: növbə ilə sürüşür, əllə də sürüşdürmək olar */
 (function(){var hold=0;
