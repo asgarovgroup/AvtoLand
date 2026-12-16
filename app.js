@@ -411,7 +411,10 @@ function dockFilter(){var f=$('sh-filter'),side=$('dside');if(!f||!side)return;v
 (function(){var uc=window.updCount;if(uc){window.updCount=updCount=function(){uc.apply(this,arguments);var f=$('sh-filter');if(f&&f.classList.contains('docked')&&$('v-home').classList.contains('on'))render()}}})();
 (function(){var rf=renderFilter;window.renderFilter=renderFilter=function(){rf();var f=$('sh-filter');if(f&&f.classList.contains('docked')&&$('v-home').classList.contains('on'))render()}})();
 function dLangNext(){var L=['az','ru','en'];setLang(L[(L.indexOf(LANG)+1)%3]);dHead()}
-function dHead(){var b=$('dLang');if(b)b.textContent=LANG.toUpperCase();var v=document.querySelector('.view.on');var id=v?v.id.slice(2):'';document.querySelectorAll('.dnav a[data-dt]').forEach(function(a){a.classList.toggle('on',a.dataset.dt===id)})}
+function dLangTog(e){e&&e.stopPropagation();var w=$('dLang').parentNode;w.classList.toggle('open')}
+document.addEventListener('click',function(e){var w=document.querySelector('.dlw.open');if(w&&!w.contains(e.target))w.classList.remove('open')});
+function dPick(l){document.querySelector('.dlw').classList.remove('open');setLang(l);dHead()}
+function dHead(){var b=$('dLang');if(b){b.innerHTML=FLAGS[LANG]+'<svg class="chv" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';b.setAttribute('aria-label',LNAME[LANG]);var m=$('dLm');if(m)m.innerHTML=['az','ru','en'].map(function(l){return '<button class="'+(l===LANG?'on':'')+'" onclick="dPick(\''+l+'\')">'+FLAGS[l]+'<span>'+LNAME[l]+'</span></button>'}).join('')}var v=document.querySelector('.view.on');var id=v?v.id.slice(2):'';document.querySelectorAll('.dnav a[data-dt]').forEach(function(a){a.classList.toggle('on',a.dataset.dt===id)})}
 if(DQ){DQ.addEventListener?DQ.addEventListener('change',dockFilter):DQ.addListener(dockFilter)}
 window.addEventListener('hashchange',function(){setTimeout(dHead,20)});
 dockFilter();dHead();applyI18n&&applyI18n();
