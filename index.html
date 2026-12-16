@@ -595,6 +595,26 @@ span.rac,b.rac{display:inline-block}
 #v-menu .mi svg{width:16px;height:16px}
 #v-menu .mlang{padding:8px 12px}
 #v-menu .mlbl{margin-bottom:6px}
+.cmpb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:14px;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);background:var(--bg)}
+.cmpb.on{justify-content:space-between;padding:0 6px 0 14px;border-color:var(--blue);background:var(--tint);color:var(--blue)}
+.cmpb.on span{display:flex;align-items:center;gap:8px}.cmpb.on a{margin-left:auto;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cmpb.on button{width:32px;height:32px;border-radius:10px;color:var(--mute);font-size:14px}
+#cmpbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:40;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 14px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.3s var(--ease)}
+#cmpbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#cmpbar b{min-width:22px;height:22px;border-radius:11px;background:var(--blue);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.cmpt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmph{display:grid;gap:8px;padding:10px}
+.cmpc{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cmpph{display:block;aspect-ratio:4/3;border-radius:10px;background:var(--ph);overflow:hidden}.cmpph img{width:100%;height:100%;object-fit:cover}
+.cmpn{font-size:13px;font-weight:700;line-height:1.25}
+.cmpx{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);color:var(--mute);font-size:11px;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cmpr{border-top:1px solid var(--line2);padding:8px 10px}
+.cmpl{font-size:11.5px;color:var(--mute);margin-bottom:4px}
+.cmpv{display:grid;gap:8px;font-size:13.5px;font-weight:600}
+.cmpv>div{min-width:0;overflow-wrap:anywhere}.cmpv small{font-weight:400;color:var(--mute);font-size:11px}
+.cmpv .win{color:#16A34A}
+.cmpadd{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;border:1.5px dashed var(--line);font-size:14px;font-weight:600;color:var(--blue)}
+body.hascmp .toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -636,6 +656,7 @@ span.rac,b.rac{display:inline-block}
 </div>
 </section>
 
+<section class="view" id="v-cmp"></section>
 <section class="view" id="v-fav">
 <div class="wrap" style="padding-top:16px;display:flex;flex-direction:column;gap:16px">
 <h1 class="page-title rac" style="font-size:20px;margin-top:8px" data-i="fav.h"></h1>
@@ -732,9 +753,9 @@ span.rac,b.rac{display:inline-block}
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=84"></script>
-<script src="app.js?v=84"></script>
-<script src="admin.js?v=84"></script>
-<script src="company.js?v=84"></script>
+<script src="i18n.js?v=85"></script>
+<script src="app.js?v=85"></script>
+<script src="admin.js?v=85"></script>
+<script src="company.js?v=85"></script>
 </body>
 </html>
