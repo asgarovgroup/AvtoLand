@@ -126,7 +126,7 @@ var LTAB='all';
 function setLTab(x){LTAB=x;render()}
 function renderLTabs(){var e=$('ltabs');if(!e)return;e.innerHTML='<button class="'+(LTAB==='all'?'on':'')+'" onclick="setLTab(\'all\')">'+t('all')+'</button><button class="gp'+(LTAB==='prem'?' on':'')+'" onclick="setLTab(\'prem\')"><span class="pc">'+CROWN+'</span>Premium</button>'}
 function render(){renderCompanies();renderPrem();renderLTabs();renderActive();var r=filtered();
- var any=anyFilter();if(LTAB==='prem'){r=r.filter(function(c){return pubPromo(c)==='prem'});if(!r.length){$('count').style.display='none';$('grid').innerHTML=premGhost()+premGhost();$('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav();return}}$('count').textContent=foundTxt(r.length);$('count').style.display=any?'block':'none';
+ var any=anyFilter();if(LTAB==='prem'){r=r.filter(function(c){return pubPromo(c)==='prem'});if(!r.length){$('count').style.display='none';$('grid').innerHTML=emptyHTML('<path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/>',t('noPrem'),t('noPremP'));$('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav();return}}$('count').textContent=foundTxt(r.length);$('count').style.display=any?'block':'none';
  $('grid').innerHTML=r.length?r.map(carHTML).join(''):!CARS.length?emptyHTML(CARF,t('noCars'),t('noCarsP')):emptyHTML('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',t('notFound'),t('notFoundP'));
  $('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav()}
 function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0});
