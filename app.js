@@ -122,8 +122,11 @@ function rmModel(key){toggle(S.models,key);var b=key.split('|')[0];if(!modelsOf(
 function brandLabelTxt(){return S.brands.map(function(b){var ms=modelsOf(b);return ms.length?b+' '+ms.join(', '):b}).join(' · ')}
 function emptyHTML(icon,h,p,extra){return '<div class="empty" style="grid-column:1/-1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg></div><h4>'+h+'</h4><p>'+p+'</p>'+(extra||'')+'</div>'}
 function anyFilter(){return !!(S.companies.length||S.brands.length||S.classes.length||S.trans.length||S.pmin!==''||S.pmax!=='')}
-function render(){renderCompanies();renderPrem();renderActive();var r=filtered();
- var any=anyFilter();if(!any)r=r.filter(function(c){return pubPromo(c)!=='prem'});$('count').textContent=foundTxt(r.length);$('count').style.display=any?'block':'none';
+var LTAB='all';
+function setLTab(x){LTAB=x;render()}
+function renderLTabs(){var e=$('ltabs');if(!e)return;e.innerHTML='<button class="'+(LTAB==='all'?'on':'')+'" onclick="setLTab(\'all\')">'+t('all')+'</button><button class="gp'+(LTAB==='prem'?' on':'')+'" onclick="setLTab(\'prem\')"><span class="pc">'+CROWN+'</span>Premium</button>'}
+function render(){renderCompanies();renderPrem();renderLTabs();renderActive();var r=filtered();
+ var any=anyFilter();if(LTAB==='prem'){r=r.filter(function(c){return pubPromo(c)==='prem'});if(!r.length){$('count').style.display='none';$('grid').innerHTML=premGhost()+premGhost();$('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav();return}}$('count').textContent=foundTxt(r.length);$('count').style.display=any?'block':'none';
  $('grid').innerHTML=r.length?r.map(carHTML).join(''):!CARS.length?emptyHTML(CARF,t('noCars'),t('noCarsP')):emptyHTML('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',t('notFound'),t('notFoundP'));
  $('brandLabel').textContent=S.brands.length?brandLabelTxt():t('allBrands');renderFav()}
 function renderFav(){var r=CARS.filter(function(c){return FAV.indexOf(c.id)>=0});
@@ -319,9 +322,7 @@ function giftSync(co){if(planOf(co)==='free'||!co.plan.gAt)return;var ch=false;w
 function premList(){var l=CARS.filter(function(c){return pubPromo(c)==='prem'});l.sort(function(a,b){return (b.promo.since||0)-(a.promo.since||0)||b.id-a.id});return l}
 function renderPremPage(){var l=premList();$('premGrid').innerHTML=l.length?l.map(carHTML).join(''):emptyHTML(CARF,t('noCars'),'')}
 function premGhost(){return '<div class="car prem ghost" aria-hidden="true"><div class="ph"><span class="vtag gd">Premium</span></div><div class="bd"><i class="sk" style="width:38%"></i><i class="sk" style="width:78%;height:12px"></i><i class="sk" style="width:58%"></i><i class="sk" style="width:46%;height:12px;margin-top:6px"></i></div></div>'}
-function renderPrem(){var e=$('premsec');if(!e)return;var l=premList();
- if(anyFilter()){e.style.display='none';e.innerHTML='';return}e.style.display='';
- e.innerHTML='<div class="row-head"><h3 style="display:flex;align-items:center;gap:10px"><span class="hico gold">'+CROWN2+'</span><span class="rac">'+U(t('premH'))+'</span></h3><a class="ulink" href="#/premium">'+t('more')+'</a></div><div class="premrow"><div class="premtrack" data-n="'+Math.min(l.length,8)+'">'+(function(){if(!l.length)return premGhost()+premGhost();var x=l.slice(0,8).map(function(c,i){return carHTML(c,i)}).join('');return l.length>2?x+x:x})()+'</div></div>'}
+function renderPrem(){var e=$('premsec');if(e){e.style.display='none';e.innerHTML=''}}
 
 /* ---- Statistika ---- */
 var ST=null;
