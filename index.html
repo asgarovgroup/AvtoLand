@@ -336,11 +336,11 @@ html.tt,html.tt *{transition:background-color .45s var(--ease),border-color .45s
 .opt.on .okc{opacity:1;transform:none}
 .opt.on{font-weight:600}
 #splash{display:none}
-html.splash #splash{display:flex;position:fixed;inset:0;z-index:200;background:var(--bg);align-items:center;justify-content:center;transition:opacity .4s var(--ease)}
+html.splash #splash{display:flex;position:fixed;inset:0;z-index:200;background:var(--bg);align-items:center;justify-content:center;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
 html.splash body{overflow:hidden}
 #splash.hide{opacity:0}
-.spl{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
-#splash.hide .spl{transform:scale(1.06);opacity:0}
+.spl{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .5s cubic-bezier(.4,0,.2,1)}
+#splash.hide .spl{transform:scale(1.03);opacity:0}
 .spw{font-family:Poppins,sans-serif;font-size:36px;line-height:1.1;color:#fff;letter-spacing:.3px;animation:spin2 .55s var(--ease) both}
 .logo b i,.spw b i{font-style:normal;margin-right:-.085em}
 .spby{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-family:Poppins,sans-serif;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:0;animation:spby .6s .35s var(--ease) forwards}
@@ -872,9 +872,9 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=99"></script>
-<script src="app.js?v=99"></script>
-<script src="admin.js?v=99"></script>
-<script src="company.js?v=99"></script>
+<script src="i18n.js?v=100"></script>
+<script src="app.js?v=100"></script>
+<script src="admin.js?v=100"></script>
+<script src="company.js?v=100"></script>
 </body>
 </html>

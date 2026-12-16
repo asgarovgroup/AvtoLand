@@ -310,7 +310,7 @@ window.addEventListener('hashchange',function(){var rm=window.matchMedia&&matchM
 FAV=FAV.filter(function(id){return CARS.some(function(c){return c.id===id})});try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}
 renderAds();applyI18n();render();route();
 (function(){var r=document.documentElement,sp=$('splash');if(!r.classList.contains('splash')||!sp)return;try{sessionStorage.setItem('al_sp','1')}catch(e){}
- setTimeout(function(){sp.classList.add('hide');setTimeout(function(){r.classList.remove('splash');applyTheme()},400)},1250)})();
+ setTimeout(function(){sp.classList.add('hide');setTimeout(function(){r.classList.remove('splash');applyTheme()},650)},1100)})();
 
 function toast(m){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1800)}
 function shareCar(id){var c=CARS.filter(function(x){return String(x.id)===String(id)})[0];if(!c)return;var url=location.href.split('#')[0]+'#/avto/'+c.id;var ttl=carName(c)+', '+c.year+' — AVTOLAND.AZ';var txt=carName(c)+', '+c.year+' · '+c.price+' AZN / '+t('perDay');
