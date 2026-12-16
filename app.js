@@ -402,3 +402,16 @@ function cmpHTML(){cmpClean();var L=CMP.map(function(id){return CARS.filter(func
  h+='<p class="count" style="margin:0;font-size:12px">'+t('cmp.note')+'</p></div>';
  return h}
 window.addEventListener('hashchange',function(){setTimeout(cmpBar,30)});setTimeout(cmpBar,300);
+
+/* ---- Kompüter versiyası ---- */
+var DQ=window.matchMedia?matchMedia('(min-width:1024px)'):null;
+function dockFilter(){var f=$('sh-filter'),side=$('dside');if(!f||!side)return;var on=DQ&&DQ.matches;
+ if(on&&f.parentNode!==side){side.appendChild(f);f.classList.add('docked');renderFilter()}
+ else if(!on&&f.parentNode===side){document.body.appendChild(f);f.classList.remove('docked','on')}}
+(function(){var uc=window.updCount;if(uc){window.updCount=updCount=function(){uc.apply(this,arguments);var f=$('sh-filter');if(f&&f.classList.contains('docked')&&$('v-home').classList.contains('on'))render()}}})();
+(function(){var rf=renderFilter;window.renderFilter=renderFilter=function(){rf();var f=$('sh-filter');if(f&&f.classList.contains('docked')&&$('v-home').classList.contains('on'))render()}})();
+function dLangNext(){var L=['az','ru','en'];setLang(L[(L.indexOf(LANG)+1)%3]);dHead()}
+function dHead(){var b=$('dLang');if(b)b.textContent=LANG.toUpperCase();var v=document.querySelector('.view.on');var id=v?v.id.slice(2):'';document.querySelectorAll('.dnav a[data-dt]').forEach(function(a){a.classList.toggle('on',a.dataset.dt===id)})}
+if(DQ){DQ.addEventListener?DQ.addEventListener('change',dockFilter):DQ.addListener(dockFilter)}
+window.addEventListener('hashchange',function(){setTimeout(dHead,20)});
+dockFilter();dHead();applyI18n&&applyI18n();
