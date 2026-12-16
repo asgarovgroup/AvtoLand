@@ -579,6 +579,12 @@ span.rac,b.rac{display:inline-block}
 
 .topbar .logo{font-size:30px!important}
 .foot .logo{font-size:19px!important}
+.sh-foot{grid-template-columns:1fr!important}
+.rlink{margin-left:auto;margin-right:10px;display:inline-flex;align-items:center;gap:5px;padding:6px 4px;font-size:14px;font-weight:600;color:var(--blue);transition:opacity .15s}
+.rlink:active{opacity:.55}
+.rlink svg{transition:transform .5s var(--ease)}
+.rlink.spin svg{transform:rotate(-360deg)}
+.rac{font-size:18px}.phead h1.rac{font-size:16px}.mhead h1.rac{font-size:21px}h2.rac{font-size:17px}.shh .rac{font-size:16px}.row-head h3 .rac{font-size:16px}.cobar .cbt .rac{font-size:15px}.cab h1{font-size:25px}
 </style>
 </head>
 <body>
@@ -679,33 +685,33 @@ span.rac,b.rac{display:inline-block}
 <!-- MARKA -->
 <div class="sheet" id="sh-brand" role="dialog" data-ia="brand">
 <span class="grab"></span>
-<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="brand"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="brand"></span></h3><button class="rlink" onclick="S.brands=[];S.models=[];renderBrands();;rlinkFx(this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i="reset"></span></button><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
 <input class="inp" type="search" data-ip="searchBrand" oninput="renderBrands(this.value)" id="bq">
 <div id="blist" style="display:flex;flex-direction:column;gap:12px"></div>
 </div>
-<div class="sh-foot"><button class="btn-line" onclick="S.brands=[];S.models=[];renderBrands();" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="bApply"></button></div>
+<div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="bApply"></button></div>
 </div>
 
 <!-- MODEL -->
 <div class="sheet sheet-r" id="sh-model" role="dialog" data-ia="model.h">
-<div class="sh-head"><h3 class="shh"><button class="rb mback" data-ia="back" onclick="backBrands()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="model.h"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><button class="rb mback" data-ia="back" onclick="backBrands()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="model.h"></span></h3><button class="rlink" onclick="resetModels();rlinkFx(this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i="reset"></span></button><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body"><div id="mlist" style="display:flex;flex-direction:column;gap:14px"></div></div>
-<div class="sh-foot"><button class="btn-line" onclick="resetModels()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="mApply"></button></div>
+<div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="mApply"></button></div>
 </div>
 
 <!-- ŞİRKƏTLƏR -->
 <div class="sheet" id="sh-company" role="dialog" data-ia="companies">
 <span class="grab"></span>
-<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="co.h"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.3 7.6 7Q8 5.9 9.2 5.9H14.8Q16 5.9 16.4 7L17.6 10.3"/><path d="M3.7 9.7Q4.4 9.4 5 9.8Q12 13 19 9.8Q19.6 9.4 20.3 9.7"/><path d="M5.6 10.9Q4.3 12.3 4.3 14.3V16.3Q4.3 17.3 5.3 17.3H18.7Q19.7 17.3 19.7 16.3V14.3Q19.7 12.3 18.4 10.9"/><circle cx="8.2" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.9" r="1.15" fill="currentColor" stroke="none"/><rect x="5.1" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/><rect x="16.6" y="17" width="2.3" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="rac" data-i="co.h"></span></h3><button class="rlink" onclick="S.companies=[];renderCompanySheet();rlinkFx(this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i="reset"></span></button><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body"><div class="blist" id="clist"></div></div>
-<div class="sh-foot"><button class="btn-line" onclick="S.companies=[];renderCompanySheet()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="cApply"></button></div>
+<div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="cApply"></button></div>
 </div>
 
 <!-- FİLTR -->
 <div class="sheet" id="sh-filter" role="dialog" data-ia="filters">
 <span class="grab"></span>
-<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span class="rac" data-i="filters"></span></h3><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh-head"><h3 class="shh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span class="rac" data-i="filters"></span></h3><button class="rlink" onclick="resetFilters();rlinkFx(this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i="reset"></span></button><button class="x" data-ia="close" onclick="closeAll()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sh-body">
 <div><div class="lbl" data-i="sort"></div><div class="slist" id="sortSeg"></div></div>
 <div><div class="lbl" data-i="priceDayCur"></div>
@@ -714,12 +720,12 @@ span.rac,b.rac{display:inline-block}
 <div><div class="lbl" data-i="class"></div><div class="pick" id="classPick"></div></div>
 <div><div class="lbl" data-i="trans"></div><div class="pick" id="transPick"></div></div>
 </div>
-<div class="sh-foot"><button class="btn-line" onclick="resetFilters()" data-i="reset"></button><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
+<div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=82"></script>
-<script src="app.js?v=82"></script>
-<script src="admin.js?v=82"></script>
-<script src="company.js?v=82"></script>
+<script src="i18n.js?v=83"></script>
+<script src="app.js?v=83"></script>
+<script src="admin.js?v=83"></script>
+<script src="company.js?v=83"></script>
 </body>
 </html>

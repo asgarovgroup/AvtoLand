@@ -353,3 +353,5 @@ function hasSamples(){return DB.cars.some(function(c){return c.sample})}
  setInterval(function(){var r=row();if(!r||!r.offsetParent||document.hidden||Date.now()-hold<4000)return;var h=half(r);if(!h)return;var c=r.querySelector('.car');if(!c)return;glide(r,c.offsetWidth+12)},3200);
  function glide(r,dx){var s=r.scrollLeft,t0=performance.now(),D=750;r.style.scrollSnapType='none';(function f(now){var p=Math.min(1,(now-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;r.scrollLeft=s+dx*e;if(p<1&&Date.now()-hold>300)requestAnimationFrame(f);else{var h=half(r);if(h&&r.scrollLeft>=h-1)r.scrollLeft-=h;r.style.scrollSnapType=''}})(t0)}
 })();
+
+function rlinkFx(b){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');setTimeout(function(){b.classList.remove('spin')},520)}
