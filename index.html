@@ -643,6 +643,10 @@ body.hascmp .toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 .cobar .hico svg{width:24px!important;height:24px!important}
 .logo .lo{display:inline-block;width:.573em;height:.573em;overflow:visible;margin:0 .1em 0 .035em;vertical-align:baseline;color:inherit}
 .lo path,.lo circle{transition:none}
+.scrim,.viewer{visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .36s}
+.scrim.on,.viewer.on{visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
+.sheet:not(.on),.side:not(.on){visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .36s}
+.sheet.on,.side.on{visibility:visible}
 </style>
 </head>
 <body>
