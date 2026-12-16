@@ -151,7 +151,7 @@ ads:[
 ["h","Necə sifariş etmək olar"],
 ["p","Bizimlə WhatsApp vasitəsilə əlaqə saxlayın. Qiymətlər, yerləşdirmə müddəti və bannerə dair tələblər barədə ətraflı məlumat verəcəyik."],
 ["h","Bannerin ölçüsü"],
-["p","1280 × 720 piksel (16:9 formatı), JPG və ya PNG. Bu, ən yayılmış formatdır — eyni şəkli YouTube və digər platformalar üçün də istifadə edə bilərsiniz. Mühüm mətni və loqonu kənarlardan bir az aralı yerləşdirin."],
+["p","1280 × 720 piksel (16:9), JPG və ya PNG."],
 ["wa","wa.ads"]
 ],
 contact:[
@@ -225,7 +225,7 @@ ads:[
 ["h","Как заказать"],
 ["p","Свяжитесь с нами через WhatsApp. Мы подробно расскажем о ценах, сроках размещения и требованиях к баннеру."],
 ["h","Размер баннера"],
-["p","1280 × 720 пикселей (формат 16:9), JPG или PNG. Это самый распространённый формат — то же изображение подойдёт для YouTube и других площадок. Важный текст и логотип размещайте немного подальше от краёв."],
+["p","1280 × 720 пикселей (16:9), JPG или PNG."],
 ["wa","wa.ads"]
 ],
 contact:[
@@ -299,7 +299,7 @@ ads:[
 ["h","How to order"],
 ["p","Contact us on WhatsApp. We will tell you more about prices, placement periods and banner requirements."],
 ["h","Banner size"],
-["p","1280 × 720 pixels (16:9), JPG or PNG. This is the most common format, so the same image also works for YouTube and other platforms. Keep important text and logos a little away from the edges."],
+["p","1280 × 720 pixels (16:9), JPG or PNG."],
 ["wa","wa.ads"]
 ],
 contact:[
