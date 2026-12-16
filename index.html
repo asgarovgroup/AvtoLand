@@ -657,16 +657,22 @@ body.detail nav.tabs,body.full nav.tabs{transform:translateY(calc(100% + 2px));o
 body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}nav.tabs,.abar{transition:none}}
-.banner.self{align-items:flex-start;justify-content:center;text-align:left;padding:0 22px;gap:6px}
-.banner.self::after{display:none}
-.banner.self h2{font:600 18px Poppins,sans-serif;letter-spacing:-.01em;line-height:1.2;max-width:92%}
-.banner.self p{margin:0;font-size:12px;line-height:1.4;opacity:.85;max-width:88%}
-.banner.s1{background:radial-gradient(120% 90% at 100% 0%,rgba(59,130,246,.45),transparent 60%),radial-gradient(80% 70% at 0% 100%,rgba(37,99,235,.35),transparent 60%),#0B1020}
-.banner.s2{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,#1D4ED8,#2563EB 55%,#3B82F6)}
-.banner .sl{font:600 17px Poppins,sans-serif;letter-spacing:-.02em;color:#fff;margin-bottom:2px}.banner .sl b{color:#3B82F6;font-weight:600}.banner .sl small{color:#3B82F6;font-size:.62em;font-weight:500}
-.banner .sbtn{margin-top:4px;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:12px;background:#2563EB;color:#fff;font-size:13px;font-weight:600}
-.banner .sbtn.w{background:#fff;color:#1D4ED8}
-.banner .chipx{display:inline-flex;height:24px;align-items:center;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:11px;font-weight:700;letter-spacing:.04em}
+.banner.cob{flex-direction:row;padding:0;gap:0;align-items:center;justify-content:flex-start;text-align:left;color:#fff;background:radial-gradient(90% 120% at 100% 40%,rgba(37,99,235,.38),transparent 62%),radial-gradient(60% 80% at 0% 100%,rgba(37,99,235,.14),transparent 60%),#090C14}
+.banner.cob::after{display:none}
+.banner.cob::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);z-index:1}
+.cob .tx{position:relative;z-index:3;padding:0 22px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;max-width:64%}
+.cob .ey{font:500 9.5px Inter,sans-serif;letter-spacing:.18em;color:#93B4FF;opacity:.9}
+.cob h3{margin:0;font:300 22px Poppins,sans-serif;letter-spacing:-.01em;line-height:1.12;color:#fff}
+.cob h3 em{font-style:normal;font-weight:500;background:linear-gradient(90deg,#fff,#A9C4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cob p{margin:0;font:300 11px/1.45 Inter,sans-serif;color:rgba(255,255,255,.62)}
+.cob .bt{margin-top:3px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;font:500 12px Inter,sans-serif;color:#fff;background:rgba(37,99,235,.92);box-shadow:0 6px 16px rgba(37,99,235,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.cob .cards{position:absolute;z-index:2;right:-6px;top:50%;margin-top:-44px;width:160px;height:92px;transform:scale(.86);transform-origin:right center}
+.cob .mc{position:absolute;left:0;top:0;width:70px;height:84px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px;box-sizing:border-box;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:translate(var(--x),var(--y)) rotate(var(--r));animation:mcfloat 4s ease-in-out infinite}
+.cob .mc i{display:block;height:36px;border-radius:7px;background:linear-gradient(135deg,rgba(59,130,246,.55),rgba(59,130,246,.12))}
+.cob .mc b{display:block;height:5px;width:80%;margin-top:8px;border-radius:3px;background:rgba(255,255,255,.3)}
+.cob .mc s{display:block;height:5px;width:46%;margin-top:6px;border-radius:3px;background:#3B82F6}
+@keyframes mcfloat{0%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r))}50%{transform:translate(var(--x),calc(var(--y) - 7px)) rotate(calc(var(--r) * .6))}}
+@media (prefers-reduced-motion:reduce){.cob .mc{animation:none}}
 </style>
 </head>
 <body>
@@ -807,9 +813,9 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=91"></script>
-<script src="app.js?v=91"></script>
-<script src="admin.js?v=91"></script>
-<script src="company.js?v=91"></script>
+<script src="i18n.js?v=92"></script>
+<script src="app.js?v=92"></script>
+<script src="admin.js?v=92"></script>
+<script src="company.js?v=92"></script>
 </body>
 </html>
