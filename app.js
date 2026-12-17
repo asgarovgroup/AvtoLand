@@ -436,3 +436,14 @@ function dHead(){var b=$('dLang');if(b){b.innerHTML=FLAGS[LANG]+'<svg class="chv
 if(DQ){DQ.addEventListener?DQ.addEventListener('change',dockFilter):DQ.addListener(dockFilter)}
 window.addEventListener('hashchange',function(){setTimeout(dHead,20)});
 dockFilter();dHead();applyI18n&&applyI18n();
+
+/* ---- Şəkillərə su nişanı: AVTOLAND.AZ ---- */
+function wmDraw(x,w,h){var s=Math.max(w,h);x.save();x.textAlign='center';x.textBaseline='middle';
+ x.font='600 '+Math.round(w*0.085)+'px Poppins, Arial, sans-serif';x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=Math.round(s*0.006);
+ x.fillStyle='rgba(255,255,255,.30)';try{x.letterSpacing=Math.round(w*0.006)+'px'}catch(e){}x.fillText('AVTOLAND.AZ',w/2,h/2);
+x.restore()}
+function wmPhoto(src){return new Promise(function(ok){var im=new Image();im.onload=function(){try{var cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;var x=cv.getContext('2d');x.drawImage(im,0,0);wmDraw(x,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.72))}catch(e){ok(src)}};im.onerror=function(){ok(src)};im.src=src})}
+(function wmMigrate(){var todo=DB.cars.filter(function(c){return !c.wm&&c.photos&&c.photos.length&&String(c.photos[0]).indexOf('data:')===0});if(!todo.length)return;
+ var go=function(){var c=todo.shift();if(!c){try{syncData()}catch(e){}saveDB();if($('v-home').classList.contains('on'))render();return}
+  Promise.all(c.photos.map(function(p){return String(p).indexOf('data:')===0?wmPhoto(p):Promise.resolve(p)})).then(function(r){c.photos=r;c.wm=1;go()})};
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(go,800)})})();
