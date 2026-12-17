@@ -1,6 +1,7 @@
 /* AvtoLand.az — tərcümələr / переводы / translations */
 var I18N={
 az:{
+"hp":"At gücü (a.g.)","u.hp":"a.g.","allPh":"Bütün şəkillər","coList":"Şirkətlər","coListP":"Platformadakı icarə şirkətləri",
 "co.t":"Şirkətlər",
 "color":"Rəng",
 "b.demoPay":"Demo ödəniş — real pul silinmir","b.paidT":"Ödəniş qəbul edildi","b.paidBill":"Elanlarınız {d} tarixinədək aktivdir","b.paidPromo":"Reklam aktivləşdi — {d} tarixinədək",
@@ -45,6 +46,7 @@ az:{
 "wa.contact":""
 },
 ru:{
+"hp":"Мощность (л.с.)","u.hp":"л.с.","allPh":"Все фото","coList":"Компании","coListP":"Прокатные компании на платформе",
 "co.t":"Компании",
 "color":"Цвет","v.Ağ":"Белый","v.Qara":"Чёрный","v.Gümüşü":"Серебристый","v.Boz":"Серый","v.Göy":"Синий","v.Mavi":"Голубой","v.Qırmızı":"Красный","v.Bordo":"Бордовый","v.Yaşıl":"Зелёный","v.Qəhvəyi":"Коричневый","v.Bej":"Бежевый","v.Sarı":"Жёлтый","v.Narıncı":"Оранжевый","v.Bənövşəyi":"Фиолетовый",
 "b.demoPay":"Демо-оплата — реальные деньги не списываются","b.paidT":"Оплата принята","b.paidBill":"Ваши объявления активны до {d}","b.paidPromo":"Реклама включена — до {d}",
@@ -90,6 +92,7 @@ ru:{
 "v.Ekonom":"Эконом","v.Sedan":"Седан","v.SUV":"Внедорожник","v.Biznes":"Бизнес","v.Minivan":"Минивэн","v.Avtomat":"Автомат","v.Mexanika":"Механика","v.Benzin":"Бензин","v.Hibrid":"Гибрид","v.Dizel":"Дизель","v.Bakı":"Баку"
 },
 en:{
+"hp":"Horsepower (hp)","u.hp":"hp","allPh":"All photos","coList":"Companies","coListP":"Rental companies on the platform",
 "co.t":"Companies",
 "color":"Color","v.Ağ":"White","v.Qara":"Black","v.Gümüşü":"Silver","v.Boz":"Grey","v.Göy":"Blue","v.Mavi":"Light blue","v.Qırmızı":"Red","v.Bordo":"Burgundy","v.Yaşıl":"Green","v.Qəhvəyi":"Brown","v.Bej":"Beige","v.Sarı":"Yellow","v.Narıncı":"Orange","v.Bənövşəyi":"Purple",
 "b.demoPay":"Demo payment — no real money is charged","b.paidT":"Payment received","b.paidBill":"Your listings are active until {d}","b.paidPromo":"Promotion activated — until {d}",
