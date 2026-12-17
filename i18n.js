@@ -160,7 +160,7 @@ ads:[
 ["h","Necə sifariş etmək olar"],
 ["p","Bizimlə WhatsApp vasitəsilə əlaqə saxlayın. Qiymətlər, yerləşdirmə müddəti və bannerə dair tələblər barədə ətraflı məlumat verəcəyik."],
 ["h","Bannerin ölçüsü"],
-["p","1280 × 720 piksel (16:9), JPG və ya PNG."],
+["p","1280 × 640 piksel (2:1), JPG və ya PNG."],
 ["wa","wa.ads"]
 ],
 contact:[
@@ -213,7 +213,7 @@ ads:[
 ["h","Как заказать"],
 ["p","Свяжитесь с нами через WhatsApp. Мы подробно расскажем о ценах, сроках размещения и требованиях к баннеру."],
 ["h","Размер баннера"],
-["p","1280 × 720 пикселей (16:9), JPG или PNG."],
+["p","1280 × 640 пикселей (2:1), JPG или PNG."],
 ["wa","wa.ads"]
 ],
 contact:[
@@ -266,7 +266,7 @@ ads:[
 ["h","How to order"],
 ["p","Contact us on WhatsApp. We will tell you more about prices, placement periods and banner requirements."],
 ["h","Banner size"],
-["p","1280 × 720 pixels (16:9), JPG or PNG."],
+["p","1280 × 640 pixels (2:1), JPG or PNG."],
 ["wa","wa.ads"]
 ],
 contact:[
