@@ -259,7 +259,7 @@ var CI={wa:WA_SVG.replace(/22/g,'20'),phone:'<svg width="20" height="20" viewBox
 function waLink(key){return 'https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(t(key))}
 function contactRows(){var L={wa:'WhatsApp',phone:t('phone'),instagram:'Instagram',email:t('email')};
  return '<div class="mgroup" style="margin-top:6px">'+['wa','instagram','email'].map(function(k){var v=CONTACT[k],href='';
-  if(v){href=k==='wa'?waLink('wa.contact'):k==='phone'?'tel:+'+v.replace(/\D/g,''):k==='instagram'?'https://instagram.com/'+v.replace('@',''):'mailto:'+v}
+  if(v){href=k==='wa'?'https://wa.me/'+v.replace(/\D/g,''):k==='phone'?'tel:+'+v.replace(/\D/g,''):k==='instagram'?'https://instagram.com/'+v.replace('@',''):'mailto:'+v}
   var inner='<span class="mi">'+CI[k]+'</span><span class="tx">'+L[k]+'<small>'+(v?(k==='wa'?t('waBtn'):v):t('soon'))+'</small></span>'+(v?CHEV:'');
   return v?'<a class="mrow" href="'+href+'"'+(k==='wa'||k==='instagram'?' target="_blank" rel="noopener"':'')+'>'+inner+'</a>':'<div class="mrow">'+inner+'</div>'}).join('')+'</div>'}
 function renderPage(k){var P=(PAGES[LANG]||PAGES.az)[k];if(!P){location.hash='#/menyu';return}
