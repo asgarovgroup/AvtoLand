@@ -230,7 +230,7 @@ function openAll(){var w=$('allph');if(!w){w=document.createElement('div');w.id=
 function allClose(){var w=$('allph');if(w)w.classList.remove('on');document.body.style.overflow=''}
 function galSync(){var g=$('gtrack'),i=Math.round(g.scrollLeft/g.clientWidth);var gc=$('gcnt');if(gc)gc.textContent=(i+1)+'/'+g.children.length;document.querySelectorAll('#gdots i').forEach(function(d,k){d.classList.toggle('on',k===i)});document.querySelectorAll('.thumbs .th').forEach(function(d,k){d.classList.toggle('on',k===i)})}
 function galGo(i){var g=$('gtrack');g.scrollTo({left:i*g.clientWidth,behavior:'smooth'})}
-function openViewer(i){var v=$('viewer');$('vtrack').innerHTML=GP.map(function(p){return '<div class="vph"><div class="vimg'+(typeof p==='string'?' hasimg':'')+'">'+(typeof p==='string'?'<img alt="" src="'+p+'">':'')+'</div></div>'}).join('');zReset(false);v.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){$('vtrack').scrollLeft=i*$('vtrack').clientWidth;vSync()},10)}
+function openViewer(i){var v=$('viewer');$('vtrack').innerHTML=GP.map(function(p){return '<div class="vph"><div class="vimg'+(typeof p==='string'?' hasimg':'')+'">'+(typeof p==='string'?'<img alt="" src="'+p+'"><span class="vwm">AVTOLAND.AZ</span>':'')+'</div></div>'}).join('');zReset(false);v.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){$('vtrack').scrollLeft=i*$('vtrack').clientWidth;vSync()},10)}
 function closeViewer(){$('viewer').classList.remove('on');document.body.style.overflow='';zReset(false)}
 function vSync(){var g=$('vtrack');$('vcnt').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+GP.length;if(Z.s>1&&Z.el&&Z.el!==curImg())zReset(true)}
 /* Şəkil böyütmə (pinch / iki dəfə toxunma) */
@@ -443,10 +443,7 @@ function wmDraw(x,w,h){var s=Math.max(w,h);x.save();x.textAlign='center';x.textB
  x.fillStyle='rgba(255,255,255,.30)';try{x.letterSpacing=Math.round(w*0.006)+'px'}catch(e){}x.fillText('AVTOLAND.AZ',w/2,h/2);
 x.restore()}
 function wmPhoto(src){return new Promise(function(ok){var im=new Image();im.onload=function(){try{var cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;var x=cv.getContext('2d');x.drawImage(im,0,0);wmDraw(x,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.72))}catch(e){ok(src)}};im.onerror=function(){ok(src)};im.src=src})}
-(function wmMigrate(){var todo=DB.cars.filter(function(c){return !c.wm&&c.photos&&c.photos.length&&String(c.photos[0]).indexOf('data:')===0});if(!todo.length)return;
- var go=function(){var c=todo.shift();if(!c){try{syncData()}catch(e){}saveDB();if($('v-home').classList.contains('on'))render();return}
-  Promise.all(c.photos.map(function(p){return String(p).indexOf('data:')===0?wmPhoto(p):Promise.resolve(p)})).then(function(r){c.photos=r;c.wm=1;go()})};
- (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(go,800)})})();
+
 
 /* ---- Təsadüfi kliklərin qarşısı: sürüşdürmədən sonra klik sayılmır ---- */
 (function(){var sx=0,sy=0,moved=false,t0=0;
