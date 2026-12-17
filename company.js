@@ -35,7 +35,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
  if(!co){lw.style.display='';d.style.display='none';d.innerHTML='';return}
  lw.style.display='none';d.style.display='';var en=CB.enter;CB.enter=false;d.classList.toggle('enter',!!en);var sf=CB.soft;CB.soft=false;d.classList.toggle('softin',!en&&!!sf);
  var cars=myCars(co),act=cars.filter(function(c){return c.status==='active'}).length,pen=cars.filter(function(c){return c.status==='pending'}).length,busy=cars.filter(function(c){return c.busy}).length;
- var h='<div class="dhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLocaleLowerCase(LANG==='az'?'az-AZ':undefined)+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
+ var h='<div class="cbhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLocaleLowerCase(LANG==='az'?'az-AZ':undefined)+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
  +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'+billNotice(co)
  
  if(CB.form){h+=carForm(co)}
