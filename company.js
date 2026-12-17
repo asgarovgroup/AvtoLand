@@ -15,7 +15,7 @@ function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.
  +'<div class="cohero"><span class="coav">'+esc2(co.name.charAt(0))+'</span>'+'<h1>'+esc2(co.name)+'</h1><p>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(cars.length)+'</p>'
  +(co.about?'<p class="coabout">'+esc2(co.about)+'</p>':'')
  +'<div class="coact">'
- +(tel?'<a class="ab-call" href="tel:+'+tel+'">'+IC.phone+t('call')+'</a>':'')
+ +((tel||wa)?'<a class="ab-call" href="tel:+'+(tel||wa)+'">'+IC.phone+t('call')+'</a>':'')
  +'<a class="ab-wa" href="https://wa.me/'+wa+'?text='+encodeURIComponent(t('wa.co'))+'" target="_blank" rel="noopener">'+WA_SVG+'WhatsApp</a>'
  +'</div>'
  +(co.addr?'<a class="comap" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(co.addr+', Azərbaycan')+'" target="_blank" rel="noopener">'+IC.pin+t('map')+'</a>':'')

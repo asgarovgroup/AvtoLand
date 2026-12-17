@@ -218,7 +218,7 @@ function renderCar(id){var c=CARS.filter(function(x){return x.id===id})[0];if(!c
  +(sim.length?'<div class="simsec"><h2 class="h2 rac">'+U(t('similar'))+'</h2><div class="grid">'+sim.map(carHTML).join('')+'</div></div>':'')
  +'</div>';
  $('v-car').innerHTML=h;
- var tel=co.phone?co.phone.replace(/\D/g,''):'';
+ var tel=(co.phone||co.wa||'').replace(/\D/g,'');
  $('abCall').href=tel?'tel:+'+tel:'tel:';var wtel=co.wa?co.wa.replace(/\D/g,''):tel;
  $('abWa').href='https://wa.me/'+wtel+'?text='+encodeURIComponent(t('wa.car').replace('{car}',carName(c)+' ('+c.year+')'));
  cmpBar();
