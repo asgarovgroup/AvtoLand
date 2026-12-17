@@ -12,7 +12,7 @@ function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.
  var cars=CARS.filter(function(c){return c.co===id}),tel=digits(co.phone),wa=digits(co.wa)||tel;
  var h='<div class="wrap" style="display:flex;flex-direction:column;gap:18px;padding-bottom:24px">'
  +'<div class="gtop2"><button class="rb" aria-label="'+t('back')+'" onclick="goBack()">'+IC.back+'</button></div>'
- +'<div class="cohero"><span class="coav">'+esc2(co.name.charAt(0))+'</span>'+'<h1>'+esc2(co.name)+'</h1><p>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(cars.length)+'</p>'
+ +'<div class="cohero">'+coAv(co)+'<h1>'+esc2(co.name)+'</h1><p>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(cars.length)+'</p>'
  +(co.about?'<p class="coabout">'+esc2(co.about)+'</p>':'')
  +'<div class="coact">'
  +((tel||wa)?'<a class="ab-call" href="tel:+'+(tel||wa)+'">'+IC.phone+t('call')+'</a>':'')
@@ -34,7 +34,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
  if(!co){lw.style.display='';d.style.display='none';d.innerHTML='';return}
  lw.style.display='none';d.style.display='';var en=CB.enter;CB.enter=false;d.classList.toggle('enter',!!en);var sf=CB.soft;CB.soft=false;d.classList.toggle('softin',!en&&!!sf);
  var cars=myCars(co),act=cars.filter(function(c){return c.status==='active'}).length,pen=cars.filter(function(c){return c.status==='pending'}).length,busy=cars.filter(function(c){return c.busy}).length;
- var h='<div class="cbhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLocaleLowerCase(LANG==='az'?'az-AZ':undefined)+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
+ var h='<div class="cbhead">'+coAv(co,'sm')+'<span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLocaleLowerCase(LANG==='az'?'az-AZ':undefined)+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
  +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'+billNotice(co)
  
  if(CB.form){h+=carForm(co)}
@@ -49,7 +49,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
     return '<div class="acard dcar"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':IC.cam)+'</span><span style="flex:1;min-width:0"><b>'+esc2(carName(c))+', '+c.year+'</b><small>'+money(c.price)+' / '+t('perDay')+'</small></span>'+st+'</div>'
     +promoLine(c)+(c.status==='rejected'&&c.reason?'<p class="rjr">'+t('d.reason')+': '+esc2(c.reason)+'</p>':'')+'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button>'+(c.status==='active'&&SET().promo?'<button class="abtn'+(CB.pr&&CB.pr.id===c.id?' dark':' gold')+'" onclick="cabPromo('+c.id+')">'+CROWN+(pubPromo(c)?t('d.extend'):promoEnded(c)?t('d.reorder'):t('d.promo'))+'</button>':'')+''+'<button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div>'+(CB.pr&&CB.pr.id===c.id?cabPromoPanel(co,c):'')+'</div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
   }else if(CB.tab==='pay'){h+=payTab(co)}else{
-   h+='<form class="acard" onsubmit="return saveProfile(this)">'
+   h+='<div class="acard">'+avaBlock(co,'renderCab')+'</div><form class="acard" onsubmit="return saveProfile(this)">'
    +fld2(t('phone'),'phone',co.phone,'type="tel" placeholder="+994 50 000 00 00"')
    +fld2('WhatsApp','wa',co.wa,'type="tel" placeholder="+994 50 000 00 00"')
    +fld2(t('p.addr'),'addr',co.addr,'maxlength="80"')
@@ -159,6 +159,6 @@ function payGo(btn){var w=document.getElementById('paysh'),k=w._k;w.querySelecto
 function renderCoList(){try{syncData()}catch(e){}var ids={};var list=DB.companies.filter(function(x){return x&&x.active!==false&&x.name&&!ids[x.id]&&(ids[x.id]=1)}).sort(function(a,b){var na=CARS.filter(function(c){return c.co===a.id}).length,nb=CARS.filter(function(c){return c.co===b.id}).length;return nb-na||a.name.localeCompare(b.name)});
  var h='<div class="wrap" style="display:flex;flex-direction:column;gap:18px;padding-bottom:24px">'
  +'<div class="cotop"><button class="rb" style="background:var(--soft);flex:none" aria-label="'+t('back')+'" onclick="goBack()">'+IC.back+'</button><h1>'+t('coList')+'</h1></div>'
- +(list.length?'<div class="colist">'+list.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;return '<button class="coitem" onclick="location.hash=\'#/sirket/'+co.id+'\'"><span class="lg colg">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(n)+'</small></span>'+CHEV+'</button>'}).join('')+'</div>':'<p class="count" style="text-align:center;padding:30px 0">'+t('soon')+'</p>')
+ +(list.length?'<div class="colist">'+list.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;return '<button class="coitem" onclick="location.hash=\'#/sirket/'+co.id+'\'">'+coAv(co,'lg colg')+'<span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(n)+'</small></span>'+CHEV+'</button>'}).join('')+'</div>':'<p class="count" style="text-align:center;padding:30px 0">'+t('soon')+'</p>')
  +'</div>';
  $('v-co').innerHTML=h}
