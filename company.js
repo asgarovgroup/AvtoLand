@@ -49,7 +49,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
     return '<div class="acard dcar"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':IC.cam)+'</span><span style="flex:1;min-width:0"><b>'+esc2(carName(c))+', '+c.year+'</b><small>'+money(c.price)+' / '+t('perDay')+'</small></span>'+st+'</div>'
     +promoLine(c)+(c.status==='rejected'&&c.reason?'<p class="rjr">'+t('d.reason')+': '+esc2(c.reason)+'</p>':'')+'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button>'+(c.status==='active'&&SET().promo?'<button class="abtn'+(CB.pr&&CB.pr.id===c.id?' dark':' gold')+'" onclick="cabPromo('+c.id+')">'+CROWN+(pubPromo(c)?t('d.extend'):promoEnded(c)?t('d.reorder'):t('d.promo'))+'</button>':'')+''+'<button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div>'+(CB.pr&&CB.pr.id===c.id?cabPromoPanel(co,c):'')+'</div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
   }else if(CB.tab==='pay'){h+=payTab(co)}else{
-   h+='<div class="acard">'+avaBlock(co,'renderCab')+'</div><form class="acard" onsubmit="return saveProfile(this)">'
+   h+='<div class="acard">'+avaBlock(co)+'</div><form class="acard" onsubmit="return saveProfile(this)">'
    +fld2(t('phone'),'phone',co.phone,'type="tel" placeholder="+994 50 000 00 00"')
    +fld2('WhatsApp','wa',co.wa,'type="tel" placeholder="+994 50 000 00 00"')
    +fld2(t('p.addr'),'addr',co.addr,'maxlength="80"')

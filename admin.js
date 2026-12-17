@@ -39,12 +39,12 @@ function reviewHTML(c){var co=coById(c.co)||{},ph=pics(c)||[],wa=String(co.wa||c
  +'<div class="acard"><h4>Qərar</h4><label class="afield">Rədd etmə səbəbi (şirkət görəcək)<textarea class="inp ta" id="rvReason" rows="3" maxlength="200" placeholder="Məs.: şəkillər avtomobilə aid deyil">'+esc(c.reason||'')+'</textarea></label>'
  +'<div class="abtns">'+(c.status!=='active'?'<button class="abtn blue" onclick="admDecide('+c.id+',\'active\')">Təsdiqlə</button>':'')+(c.status!=='rejected'?'<button class="abtn red" onclick="admDecide('+c.id+',\'rejected\')">Rədd et</button>':'')+'</div></div>'}
 function admCar(id){var i=DB.hidden.indexOf(id);if(i<0)DB.hidden.push(id);else DB.hidden.splice(i,1);saveDB();renderAdmin()}
-function admForm(id){AD.form=id;AD.err='';AD.created=null;AD.confirm=null;renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+function admForm(id){AD.form=id;AD.newAva='';AD.err='';AD.created=null;AD.confirm=null;renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
 function admGen(f,which){f.elements[which].value=which==='code'?genCode():genPass()}
 function admSave(f){var e=f.elements,name=clean(e.name.value);
  if(!name){AD.err='Şirkətin adını daxil edin.';renderAdmin();return false}
  var d={name:name,addr:clean(e.addr.value)||'Bakı',phone:clean(e.phone.value),wa:clean(e.wa.value)};
- if(AD.form==='new'){var c={id:'c'+Date.now(),code:genCode(),pass:genPass(),active:true,created:Date.now()};for(var k in d)c[k]=d[k];DB.companies.unshift(c);AD.created=c.id}
+ if(AD.form==='new'){var c={id:'c'+Date.now(),code:genCode(),pass:genPass(),active:true,created:Date.now()};for(var k in d)c[k]=d[k];if(AD.newAva)c.ava=AD.newAva;AD.newAva='';DB.companies.unshift(c);AD.created=c.id}
  else{var c2=coById(AD.form),code=e.code.value.trim(),pass=e.pass.value.trim();
   if(!/^\d{8}$/.test(code)){AD.err='Şirkət kodu 8 rəqəmdən ibarət olmalıdır.';renderAdmin();return false}
   if(DB.companies.some(function(x){return x.code===code&&x.id!==c2.id})){AD.err='Bu kod artıq başqa şirkətə verilib.';renderAdmin();return false}
@@ -116,7 +116,8 @@ function renderAdmin(){
   if(AD.form){var c=AD.form==='new'?{name:'',addr:'Bakı',phone:'',wa:''}:coById(AD.form);
    h+='<form class="acard new" onsubmit="return admSave(this)"><h4>'+(AD.form==='new'?'Yeni şirkət':'Düzəliş: '+esc(c.name))+'</h4>'
    +fld('Şirkətin adı *','name',c.name,'maxlength="40"')+fld('Ünvan','addr',c.addr,'maxlength="60"')+fld('Telefon','phone',c.phone,'type="tel" placeholder="+994 50 000 00 00"')+fld('WhatsApp','wa',c.wa,'type="tel" placeholder="+994 50 000 00 00"');
-   if(AD.form!=='new')h+=avaBlock(c,'renderAdmin')+fld('Şirkət kodu','code',c.code,'inputmode="numeric" maxlength="8"','<button type="button" class="abtn" onclick="admGen(this.form,\'code\')">Yeni</button>')+fld('Şifrə','pass',c.pass,'maxlength="20"','<button type="button" class="abtn" onclick="admGen(this.form,\'pass\')">Yeni</button>');
+   h+=avaBlock(AD.form==='new'?{id:'new',name:'?',ava:AD.newAva||''}:c);
+   if(AD.form!=='new')h+=fld('Şirkət kodu','code',c.code,'inputmode="numeric" maxlength="8"','<button type="button" class="abtn" onclick="admGen(this.form,\'code\')">Yeni</button>')+fld('Şifrə','pass',c.pass,'maxlength="20"','<button type="button" class="abtn" onclick="admGen(this.form,\'pass\')">Yeni</button>');
    else h+='<p class="count" style="margin:0">Şirkət kodu və şifrə avtomatik yaradılacaq.</p>';
    h+=err+'<div class="abtns"><button class="abtn blue" type="submit">'+(AD.form==='new'?'Şirkəti yarat':'Yadda saxla')+'</button><button class="abtn" type="button" onclick="AD.form=null;AD.err=\'\';renderAdmin()">Ləğv et</button></div></form>'}
   else h+='<button class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="admForm(\'new\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni şirkət</button>';
