@@ -8,15 +8,13 @@ var CMP=[];try{CMP=JSON.parse(localStorage.getItem('al_cmp'))||[]}catch(e){}
 var SCALE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7 20h10M5 7h14M12 5v2"/><path d="M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z"/></svg>';
 var DOCI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M10 8h6M10 12h6M10 16h4"/><path d="M6 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2"/></svg>';
 var CMPI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18"/><path d="M4 8l4-4 4 4M12 16l4 4 4-4"/></svg>';
-var PLANS={free:{n:'Pulsuz',p:0,max:3,gift:0,r:0},basic:{n:'Basic',p:29,max:30,gift:1,r:1},biznes:{n:'Biznes',p:59,max:70,gift:3,r:2},platinum:{n:'Platinum',p:99,max:1e9,gift:10,r:3}};
-var PROMO={vip:{n:'VIP',d:{7:5,15:9,30:15}},prem:{n:'Premium',d:{7:12,15:22,30:35}}};
-function promoSave(t,d){var P=PROMO[t].d;return d===7?0:Math.round((1-P[d]/(P[7]/7*d))*100)}
+var PROMO={vip:{n:'VIP',d:{1:3,5:10,15:19,30:29}},prem:{n:'Premium',d:{1:5,5:15,15:32,30:49}}};var PDAYS=[1,5,15,30];
+function promoSave(t,d){var P=PROMO[t].d;return d===1?0:Math.round((1-P[d]/(P[1]*d))*100)}
 function applyPromo(c,t,d){var now=Date.now(),same=promoOf(c)===t;c.promo={t:t,until:(same?c.promo.until:now)+d*DAY,since:same&&c.promo.since?c.promo.since:now};return c.promo}
 function promoEnded(c){return c&&c.promo&&c.promo.until<=Date.now()&&Date.now()-c.promo.until<7*DAY?c.promo.t:null}
 function promoLine(c,p){var nm=function(x){return x==='prem'?ICP+'Premium':ICV+'VIP'};
  if(p){var n=daysLeft(c.promo.until),soon=n<=2;return '<div class="promoln '+p+(soon?' soon':'')+'"><b>'+nm(p)+'</b><span>'+t('d.until').replace('{d}',dmy(c.promo.until))+' · '+(soon?t('d.soon'):t('d.daysLeft').replace('{n}',n))+'</span></div>'}
  var e=promoEnded(c);if(e)return '<div class="promoln end"><b>'+nm(e)+'</b><span>'+t('d.endedP').replace('{d}',dmy(c.promo.until))+'</span></div>';return ''}
-var SUBS=false; /* abunə tarifləri hələlik söndürülüb */
 var DAY=864e5;
 var CROWN2='<svg width="18" height="18" viewBox="0 0 24 24" fill="#2B1D00"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg>';
 var CROWN='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg>';
@@ -32,10 +30,21 @@ if(!Array.isArray(DB.hidden))DB.hidden=[];if(!Array.isArray(DB.cars))DB.cars=[];
 if((DB.v||0)<3){DB.companies=DB.companies.filter(function(c){return ['a','b','c','d'].indexOf(c.id)<0});DB.hidden=[];DB.v=3}
 function saveDB(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}syncData()}
 var COMPANIES=[],CARS=[];
-(function(){if(DB.cars.some(function(c){return c.sample})||DB.companies.some(function(c){return c.sample})){DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}})();
+(function(){if(!DB.demoOn&&(DB.cars.some(function(c){return c.sample})||DB.companies.some(function(c){return c.sample}))){DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}})();
 (function(){var ch=false;DB.cars.forEach(function(c){if(c.sample&&c.photos&&c.photos.length){c.photos=[];ch=true}});if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}})();
 (function(){var d=DB.companies.filter(function(c){return c.id==='demo'}).map(function(c){return c.id});if(d.length){DB.companies=DB.companies.filter(function(c){return d.indexOf(c.id)<0});DB.cars=DB.cars.filter(function(c){return d.indexOf(c.co)<0})}})();
-function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co})})}
+/* ---- Elan haqqı: hər aktiv elan ayda 10 ₼, bir ümumi hesab ---- */
+var FEE=10,GRACE=5;
+function SET(){if(!DB.set)DB.set={fee:false,feeFrom:0,promo:true};return DB.set}
+function feeOn(){var s=SET();return !!(s.fee&&s.feeFrom&&Date.now()>=s.feeFrom)}
+function feeSoon(){var s=SET();return !!(s.fee&&s.feeFrom>Date.now()&&s.feeFrom-Date.now()<=14*864e5)}
+function nextFirst(ts){var d=new Date(ts);return new Date(d.getFullYear(),d.getMonth()+1,1).getTime()}
+function billUntil(co){return Math.max(co.bill&&co.bill.until||0,SET().feeFrom||0)}
+function billCount(co){return DB.cars.filter(function(c){return c.co===co.id&&c.status==='active'}).length}
+function billSum(co){return billCount(co)*FEE}
+function billState(co){if(!feeOn())return 'off';if(!billCount(co))return 'none';var u=billUntil(co),n=Date.now();if(n<u-3*864e5)return 'ok';if(n<u)return 'soon';if(n<u+GRACE*864e5)return 'due';return 'hold'}
+function billPay(co,sum){var n=Date.now(),u=billUntil(co),base=n<u+GRACE*864e5?Math.max(u,SET().feeFrom||n):n;if(base<n&&u<n-GRACE*864e5)base=n;co.bill=co.bill||{};co.bill.until=nextFirst(base);DB.pays=DB.pays||[];DB.pays.push({at:n,co:co.id,car:null,what:'bill',sum:sum,n:billCount(co)})}
+function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co&&billState(x)!=='hold'})})}
 syncData();try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}
 var TOP=['Hyundai','Kia','Toyota','Chevrolet','Mercedes-Benz','Changan','Nissan','BMW'];
 var CLASSES=['Ekonom','Sedan','SUV','Biznes','Minivan'],TRANS=['Avtomat','Mexanika'];
@@ -107,10 +116,10 @@ function filtered(st){st=st||S;var r=CARS.filter(function(c){
  if(st.trans.length&&st.trans.indexOf(c.tr)<0)return false;
  if(st.pmin!==''&&c.price<+st.pmin)return false;
  if(st.pmax!==''&&c.price>+st.pmax)return false;return true});
- var W={prem:0,vip:1};r.sort(function(a,b){var pa=W[pubPromo(a)],pb=W[pubPromo(b)];pa=pa==null?2:pa;pb=pb==null?2:pb;if(pa!==pb)return pa-pb;if(st.sort==='cheap')return a.price-b.price;if(st.sort==='exp')return b.price-a.price;var ra=coRank(a.co),rb=coRank(b.co);if(ra!==rb)return rb-ra;return b.id-a.id});return r}
+ var W={prem:0,vip:1};r.sort(function(a,b){var pa=W[pubPromo(a)],pb=W[pubPromo(b)];pa=pa==null?2:pa;pb=pb==null?2:pb;if(pa!==pb)return pa-pb;if(st.sort==='cheap')return a.price-b.price;if(st.sort==='exp')return b.price-a.price;return b.id-a.id});return r}
 function pics(c){return c.photos&&c.photos.length?c.photos:null}
 function carHTML(c,i){var on=FAV.indexOf(c.id)>=0,pm=pubPromo(c);return '<article class="car'+(pm==='vip'?' vip':pm==='prem'?' prem':'')+'" style="--i:'+(i||0)+'" role="link" tabindex="0" onclick="location.hash=\'#/avto/'+c.id+'\'"><div class="ph">'+(pm==='prem'?'<span class="vtag gd">Premium</span>':pm==='vip'?'<span class="vtag">VIP</span>':'')+(pics(c)?'<img class="phimg" loading="lazy" decoding="async" alt="" src="'+c.photos[0]+'">':'')+(c.busy?'<span class="busyb">'+t('busy')+'</span>':'')+(coName(c.co)?'<span class="cobadge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13.5V21h14v-7.5"/></svg>'+coName(c.co)+'</span>':'')+'<button class="heart'+(on?' on':'')+'" aria-label="'+t('addFav')+'" aria-pressed="'+on+'" onclick="event.stopPropagation();favToggle('+c.id+',this)">'+STAR.replace(/20/g,'18')+'</button></div><div class="bd"><span class="cl">'+vv(c.cls)+'</span><span class="nm">'+c.brand.replace('Mercedes-Benz','Mercedes')+' '+c.model+'</span><span class="mt">'+vv(c.tr)+' | '+vv(c.fuel)+'</span><span class="pr">'+money(c.price)+' <small>/ '+t('perDay')+'</small></span></div></article>'}
-function renderCompanies(){var sb=$('cobarSub');if(sb)sb.textContent=S.companies.length?COMPANIES.filter(function(c){return S.companies.indexOf(c.id)>=0}).map(function(c){return c.name}).join(', '):(COMPANIES.length?t('coCount').replace('{n}',COMPANIES.length):t('soon'));if(!COMPANIES.length){$('companies').innerHTML=[0,1,2,3].map(function(){return '<div class="co co-empty" aria-hidden="true"><small>'+t('soon')+'</small></div>'}).join('');return}$('companies').innerHTML=COMPANIES.slice().sort(function(x,y){return PLANS[pubPlan(y)].r-PLANS[pubPlan(x)].r}).map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var sel=S.companies.indexOf(co.id)>=0;return '<button class="co'+(sel?' sel':'')+(PLANS[pubPlan(co)].r>=2?' pro':'')+'" aria-label="'+co.name+'" aria-pressed="'+sel+'" onclick="location.hash=\'#/sirket/'+co.id+'\'"><span class="ck">'+CK+'</span><b class="coname">'+co.name+'</b></button>'}).join('')}
+function renderCompanies(){var sb=$('cobarSub');if(sb)sb.textContent=S.companies.length?COMPANIES.filter(function(c){return S.companies.indexOf(c.id)>=0}).map(function(c){return c.name}).join(', '):(COMPANIES.length?t('coCount').replace('{n}',COMPANIES.length):t('soon'));if(!COMPANIES.length){$('companies').innerHTML=[0,1,2,3].map(function(){return '<div class="co co-empty" aria-hidden="true"><small>'+t('soon')+'</small></div>'}).join('');return}$('companies').innerHTML=COMPANIES.slice().map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;var sel=S.companies.indexOf(co.id)>=0;return '<button class="co'+(sel?' sel':'')+'" aria-label="'+co.name+'" aria-pressed="'+sel+'" onclick="location.hash=\'#/sirket/'+co.id+'\'"><span class="ck">'+CK+'</span><b class="coname">'+co.name+'</b></button>'}).join('')}
 function renderActive(){var h=[];
  S.companies.forEach(function(v){h.push(chip(coName(v),"rm('companies','"+v+"')"))});
  S.brands.forEach(function(v){var ms=modelsOf(v);if(ms.length)ms.forEach(function(m){h.push(chip(v+' '+m,"rmModel('"+esq(v+'|'+m)+"')"))});else h.push(chip(v,"rm('brands','"+esq(v)+"')"))});
@@ -325,11 +334,7 @@ function trialLeft(co){return Math.ceil((trialEnd(co)-Date.now())/864e5)}
 /* ---- Tariflər və reklam ---- */
 function daysLeft(ts){return Math.max(0,Math.ceil((ts-Date.now())/DAY))}
 function promoOf(c){return c&&c.promo&&c.promo.until>Date.now()?c.promo.t:null}
-function pubPromo(c){return promoOf(c)}
-function pubPlan(co){return SUBS?planOf(co):'free'}
-function planOf(co){return co&&co.plan&&co.plan.until>Date.now()?co.plan.t:'free'}
-function coRank(id){var co=DB.companies.filter(function(x){return x.id===id})[0];return PLANS[pubPlan(co)].r}
-function giftSync(co){if(planOf(co)==='free'||!co.plan.gAt)return;var ch=false;while(Date.now()-co.plan.gAt>=30*DAY){co.plan.gAt+=30*DAY;co.vip=PLANS[co.plan.t].gift;ch=true}if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}}
+function pubPromo(c){return SET().promo?promoOf(c):null}
 function premList(){var l=CARS.filter(function(c){return pubPromo(c)==='prem'});l.sort(function(a,b){return (b.promo.since||0)-(a.promo.since||0)||b.id-a.id});return l}
 function renderPremPage(){var l=premList();$('premGrid').innerHTML=l.length?l.map(carHTML).join(''):emptyHTML(CARF,t('noCars'),'')}
 function premGhost(){return '<div class="car prem ghost" aria-hidden="true"><div class="ph"><span class="vtag gd">Premium</span></div><div class="bd"><i class="sk" style="width:38%"></i><i class="sk" style="width:78%;height:12px"></i><i class="sk" style="width:58%"></i><i class="sk" style="width:46%;height:12px;margin-top:6px"></i></div></div>'}
@@ -348,12 +353,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* ---- Nümunə elanlar (yalnız admin cihazında) ---- */
 function sampleImg(c1,c2,body){var s='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="800" height="520" fill="url(#g)"/><ellipse cx="400" cy="420" rx="330" ry="26" fill="rgba(0,0,0,.18)"/><g transform="translate(100,190)"><path fill="'+body+'" d="M50 170 L80 100 Q100 58 160 52 L400 45 Q470 45 520 100 L585 128 Q625 135 625 175 L625 195 L35 195 Q20 195 28 175 Z"/><path fill="#dbe4f0" opacity=".9" d="M178 72 L280 66 L280 120 L148 124 Z M300 65 L395 64 Q440 67 474 116 L300 120 Z"/><circle cx="160" cy="195" r="46" fill="#111"/><circle cx="160" cy="195" r="20" fill="#a3aab5"/><circle cx="505" cy="195" r="46" fill="#111"/><circle cx="505" cy="195" r="20" fill="#a3aab5"/></g></svg>';return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
 function addSamples(){var t=Date.now();
- [['s1','Baku Rent','Bakı, Nərimanov','11111111','demo1111'],['s2','City Cars','Bakı, Yasamal','22222222','demo2222'],['s3','Caspian Rent','Bakı, Xətai','33333333','demo3333']].forEach(function(x){if(!DB.companies.some(function(c){return c.id===x[0]}))DB.companies.push({id:x[0],sample:true,name:x[1],addr:x[2],phone:'+994 50 000 00 00',wa:'+994 50 000 00 00',code:x[3],pass:x[4],active:true,created:t})});DB.samplesOff=false;
+ [['s1','Baku Rent','Bakı, Nərimanov','11111111','demo1111'],['s2','City Cars','Bakı, Yasamal','22222222','demo2222'],['s3','Caspian Rent','Bakı, Xətai','33333333','demo3333']].forEach(function(x){if(!DB.companies.some(function(c){return c.id===x[0]}))DB.companies.push({id:x[0],sample:true,name:x[1],addr:x[2],phone:'+994 50 000 00 00',wa:'+994 50 000 00 00',code:x[3],pass:x[4],active:true,created:t})});DB.samplesOff=false;DB.demoOn=true;
  var L=[['Mercedes-Benz','E-Class','Biznes',150,'s1','prem','#dbeafe','#93c5fd','#1f2937'],['Toyota','Land Cruiser','SUV',180,'s3','prem','#e5e7eb','#9ca3af','#111827'],['Kia','Sportage','SUV',90,'s2','vip','#dcfce7','#86efac','#334155'],['Hyundai','Elantra','Sedan',60,'s1','vip','#fef3c7','#fcd34d','#7f1d1d'],['Toyota','Camry','Biznes',95,'s3','','#ede9fe','#c4b5fd','#1e293b'],['Hyundai','Accent','Ekonom',40,'s2','','#e0f2fe','#7dd3fc','#f8fafc'],['Chevrolet','Malibu','Sedan',65,'s1','','#fce7f3','#f9a8d4','#374151'],['Kia','Rio','Ekonom',45,'s3','','#f1f5f9','#cbd5e1','#991b1b']];
- L.forEach(function(x,i){var c={id:t+i,co:x[4],sample:true,brand:x[0],model:x[1],cls:x[2],price:x[3],year:2024,tr:'Avtomat',fuel:'Benzin',seats:x[2]==='SUV'?7:5,eng:'2.0 L',dep:x[3]*2,age:21,exp:2,km:250,del:i%2===0,photos:[],status:'active',busy:false,created:t};if(x[5])c.promo={t:x[5],until:t+(x[5]==='prem'?25:6)*DAY,since:t};DB.cars.push(c)});saveDB()}
+ L.forEach(function(x,i){var c={id:t+i,co:x[4],sample:true,brand:x[0],model:x[1],cls:x[2],price:x[3],year:2024,tr:'Avtomat',fuel:'Benzin',seats:x[2]==='SUV'?7:5,eng:'2.0 L',dep:x[3]*2,age:21,exp:2,km:250,del:i%2===0,photos:[],status:'active',busy:false,created:t};if(x[5])c.promo={t:x[5],until:t+(x[5]==='prem'?25:6)*DAY,since:t};DB.cars.push(c)});
+ DB.cars.push({id:t+40,co:'s2',sample:true,brand:'Nissan',model:'Qashqai',cls:'SUV',price:70,year:2023,tr:'Avtomat',fuel:'Benzin',seats:5,eng:'1.6 L',dep:140,age:21,exp:2,km:250,del:false,photos:[],status:'pending',busy:false,created:t});
+ DB.companies.forEach(function(c){if(c.id==='s1')c.bill={until:nextFirst(t),auto:true};if(c.id==='s3')c.bill={until:t+2*DAY,auto:false}});
+ DB.pays=DB.pays||[];DB.pays.push({at:t-20*DAY,co:'s1',car:null,what:'bill',sum:40,n:4,sample:true},{at:t-3*DAY,co:'s1',car:t,what:'Premium · 30 gün',sum:49,sample:true});saveDB()}
 function morePrem(){if(!hasSamples())return;var n=DB.cars.filter(function(c){return c.sample&&c.promo&&c.promo.t==='prem'}).length;if(n>=5)return;var t=Date.now();
  [['BMW','5 Series','Biznes',140,'s2'],['Lexus','RX','SUV',170,'s1'],['Toyota','Prado','SUV',130,'s3']].slice(0,5-n).forEach(function(x,i){DB.cars.push({id:t+50+i,co:x[4],sample:true,brand:x[0],model:x[1],cls:x[2],price:x[3],year:2024,tr:'Avtomat',fuel:'Benzin',seats:x[2]==='SUV'?7:5,eng:'2.5 L',dep:x[3]*2,age:23,exp:3,km:250,del:true,photos:[],status:'active',busy:false,created:t,promo:{t:'prem',until:t+(20+i*3)*DAY,since:t-i}})});saveDB()}
-function delSamples(){DB.samplesOff=true;DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});saveDB()}
+function delSamples(){DB.samplesOff=true;DB.demoOn=false;DB.pays=(DB.pays||[]).filter(function(p){return !p.sample});DB.companies=DB.companies.filter(function(c){return !c.sample});DB.cars=DB.cars.filter(function(c){return !c.sample});saveDB()}
 function hasSamples(){return DB.cars.some(function(c){return c.sample})}
 
 
