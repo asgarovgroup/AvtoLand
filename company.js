@@ -139,7 +139,7 @@ function payActivate(co,kind,info){var now=Date.now();DB.pays=DB.pays||[];
  saveDB2()}
 function cabPay(kind){var co=cabCo();if(!co)return;var info;
  if(kind==='bill')info={sum:billSum(co)};else{var s=CB.pr;info={id:s.id,t:s.t,d:s.d,sum:PROMO[s.t].d[s.d]}}
- if(!PAY_LIVE&&!co.sample){toast(t('d.paySoon'));return}
+ if(!PAY_LIVE){toast(t('d.paySoon'));return}
  paySheet(co,kind,info)}
 function paySheet(co,kind,info){var w=document.getElementById('paysh');if(!w){w=document.createElement('div');w.id='paysh';document.body.appendChild(w)}
  var ttl=kind==='bill'?t('b.month')+' · '+billCount(co)+' × '+FEE+' ₼':(info.t==='prem'?'Premium':'VIP')+' · '+t('d.days').replace('{n}',info.d);
@@ -148,7 +148,7 @@ function paySheet(co,kind,info){var w=document.getElementById('paysh');if(!w){w=
  +m('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>','Apple Pay')
  +m('<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.4H3.1a10 10 0 0 0 0 9.1z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4l3.3 2.6C7.2 7.7 9.4 6 12 6z"/></svg>','Google Pay')
  +m(cardI(),t('d.card'))
- +(co.sample&&!PAY_LIVE?'<p class="pdemo">'+t('b.demoPay')+'</p>':'')+'<button class="pcancel" onclick="payClose()">'+t('d.cancel')+'</button></div>';
+ +'<button class="pcancel" onclick="payClose()">'+t('d.cancel')+'</button></div>';
  w._k={co:co.id,kind:kind,info:info};requestAnimationFrame(function(){w.classList.add('on')})}
 function payClose(){var w=document.getElementById('paysh');if(w)w.classList.remove('on')}
 function payGo(btn){var w=document.getElementById('paysh'),k=w._k;w.querySelectorAll('.pmeth').forEach(function(b){b.disabled=true});btn.classList.add('busy');
