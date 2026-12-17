@@ -33,7 +33,7 @@ function myCars(co){return DB.cars.filter(function(c){return c.co===co.id})}
 function saveDB2(){try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){return false}syncData();return true}
 function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap'),d=$('cabDash');if(!lw||!d)return;
  if(!co){lw.style.display='';d.style.display='none';d.innerHTML='';return}
- lw.style.display='none';d.style.display='';var en=CB.enter;CB.enter=false;d.classList.toggle('enter',!!en);
+ lw.style.display='none';d.style.display='';var en=CB.enter;CB.enter=false;d.classList.toggle('enter',!!en);var sf=CB.soft;CB.soft=false;d.classList.toggle('softin',!en&&!!sf);
  var cars=myCars(co),act=cars.filter(function(c){return c.status==='active'}).length,pen=cars.filter(function(c){return c.status==='pending'}).length,busy=cars.filter(function(c){return c.busy}).length;
  var h='<div class="dhead"><span class="coav sm">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+t('cab.h').charAt(0)+t('cab.h').slice(1).toLocaleLowerCase(LANG==='az'?'az-AZ':undefined)+' · '+co.code+'</small></span><button class="abtn" onclick="cabOut()">'+t('d.logout')+'</button></div>'
  +'<div class="stat"><div><b>'+cars.length+'</b><small>'+t('d.total')+'</small></div><div><b>'+act+'</b><small>'+t('d.active')+'</small></div><div><b>'+pen+'</b><small>'+t('d.pending')+'</small></div></div>'+billNotice(co)
@@ -65,14 +65,14 @@ function sel2(label,name,opts,val,lab){return '<label class="afield">'+label+'<s
 function clean2(x){return String(x||'').replace(/[<>"'`]/g,'').trim()}
 function saveProfile(f){var co=cabCo();if(!co)return false;var e=f.elements;co.phone=clean2(e.phone.value);co.wa=clean2(e.wa.value);co.addr=clean2(e.addr.value)||'Bakı';co.about=clean2(e.about.value);
  CB.ok=saveDB2();CB.msg=CB.ok?t('f.saved'):t('f.full');renderCab();return false}
-function toggleBusy(id){var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;c.busy=!c.busy;saveDB2();renderCab()}
-function delCar(id){if(CB.confirm!==id){CB.confirm=id;renderCab();return}DB.cars=DB.cars.filter(function(x){return x.id!==id});CB.confirm=null;saveDB2();renderCab()}
+function toggleBusy(id){CB.soft=true;var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;c.busy=!c.busy;saveDB2();renderCab()}
+function delCar(id){CB.soft=true;if(CB.confirm!==id){CB.confirm=id;renderCab();return}DB.cars=DB.cars.filter(function(x){return x.id!==id});CB.confirm=null;saveDB2();renderCab()}
 function carLimit(co){return 1e9}
-function cabPromo(id){var c=DB.cars.filter(function(x){return x.id===id})[0];CB.pr=CB.pr&&CB.pr.id===id?null:{id:id,t:promoOf(c)||promoEnded(c)||'vip',d:30};renderCab()}
+function cabPromo(id){var c=DB.cars.filter(function(x){return x.id===id})[0];CB.pr=CB.pr&&CB.pr.id===id?null:{id:id,t:promoOf(c)||promoEnded(c)||'vip',d:30,n:1};renderCab()}
 function cabPromoSel(k,v){CB.pr[k]=v;renderCab()}
-function cabPromoPanel(co,c){var s=CB.pr,T=PROMO[s.t],sum=T.d[s.d],nm=s.t==='prem'?'Premium':'VIP';
+function cabPromoPanel(co,c){var s=CB.pr,T=PROMO[s.t],sum=T.d[s.d],nm=s.t==='prem'?'Premium':'VIP';var nw=s.n;s.n=0;
  var msg=t(pubPromo(c)===s.t?'wa.promoExt':'wa.promo').replace('{co}',co.name).replace('{car}',carName(c)+', '+c.year).replace('{p}',nm).replace('{n}',s.d).replace('{sum}',sum);
- return '<div class="ppanel"><div class="pchips"><button class="pchip'+(s.t==='vip'?' on':'')+'" onclick="cabPromoSel(\'t\',\'vip\')">'+ICV+'VIP<small>'+t('d.vipD')+'</small></button><button class="pchip gold'+(s.t==='prem'?' on':'')+'" onclick="cabPromoSel(\'t\',\'prem\')">'+ICP+'Premium<small>'+t('d.premD')+'</small></button></div>'
+ return '<div class="ppanel'+(nw?' pin':'')+'"><div class="pchips"><button class="pchip'+(s.t==='vip'?' on':'')+'" onclick="cabPromoSel(\'t\',\'vip\')">'+ICV+'VIP<small>'+t('d.vipD')+'</small></button><button class="pchip gold'+(s.t==='prem'?' on':'')+'" onclick="cabPromoSel(\'t\',\'prem\')">'+ICP+'Premium<small>'+t('d.premD')+'</small></button></div>'
  +'<div class="pchips p4">'+PDAYS.map(function(n){var sv=promoSave(s.t,n);return '<button class="pchip'+(s.t==='prem'?' gold':'')+(s.d===n?' on':'')+'" onclick="cabPromoSel(\'d\','+n+')">'+t('d.days').replace('{n}',n)+(sv?'<em class="sv">−'+sv+'%</em>':'')+'<small>'+T.d[n]+' ₼</small></button>'}).join('')+'</div>'
  +(promoSave(s.t,s.d)?'<p class="svnote">'+t('d.saveNote').replace('{x}',Math.round((T.d[1]*s.d-sum)*100)/100)+'</p>':'')
  +'<button class="btn-main paybtn" onclick="toast(t(\'d.paySoon\'))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>'+t('d.pay')+' · '+sum+' ₼</button><p class="paynote">Apple Pay · Google Pay · '+t('d.card')+'</p><a class="walink" target="_blank" rel="noopener" href="https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(msg)+'">'+t('d.orderWa')+'</a></div>'}
