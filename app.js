@@ -5,7 +5,7 @@ var CONTACT={wa:'+994 55 391 20 20',phone:'',instagram:'',email:'info@avtoland.a
 var DEFAULT_CO=[];
 var ALL_CARS=[];
 var CMP=[];try{CMP=JSON.parse(localStorage.getItem('al_cmp'))||[]}catch(e){}
-var SCALE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7 20h10M5 7h14M12 5v2"/><path d="M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z"/></svg>';
+var SCALE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><circle cx="12" cy="3.1" r="1.5" fill="currentColor" stroke="none"/><path d="M12 4.6V19.4M3.8 6.9h16.4"/><path d="M3.8 6.9 1.1 13.3M3.8 6.9 6.5 13.3M20.2 6.9 17.5 13.3M20.2 6.9 22.9 13.3" stroke-width="1.3"/><path d="M0.4 13.1h6.8a3.4 3.4 0 0 1-6.8 0zM16.8 13.1h6.8a3.4 3.4 0 0 1-6.8 0z" fill="currentColor" stroke="none"/><path d="M8.3 19h7.4l1.2 2.6H7.1z" fill="currentColor" stroke="currentColor" stroke-width="1"/></svg>';
 var DOCI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M10 8h6M10 12h6M10 16h4"/><path d="M6 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2"/></svg>';
 var CMPI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18"/><path d="M4 8l4-4 4 4M12 16l4 4 4-4"/></svg>';
 var PROMO={vip:{n:'VIP',d:{1:3,5:10,15:19,30:29}},prem:{n:'Premium',d:{1:5,5:15,15:32,30:49}}};var PDAYS=[1,5,15,30];
