@@ -741,7 +741,7 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 :root[data-theme=dark] .bnote.warn{background:#2A1F08;border-color:#7A5B12}:root[data-theme=dark] .bnote.bad{background:#2A1010;border-color:#7F1D1D}
 .bill .bl1{display:flex;align-items:center;justify-content:space-between;gap:8px}.bill .bl1 small{font-size:12.5px;color:var(--mute)}
 .bsum{display:block;font-size:30px;font-weight:700;letter-spacing:-.5px;margin:2px 0 6px}.bsum span{font-size:14px;font-weight:500;color:var(--mute)}
-.brow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px}.brow span{color:var(--mute)}.brow b{font-weight:600;white-space:nowrap}
+.bkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px}.bkrow span{color:var(--mute)}.bkrow b{font-weight:600;white-space:nowrap}
 .bhint{font-size:12.5px;line-height:1.5;color:var(--mute);margin:6px 0 0}
 .swrow{display:flex;align-items:center;gap:12px;cursor:pointer}.swrow>span{flex:1;min-width:0}.swrow b{display:block;font-size:14px}.swrow small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.45}
 .sw{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background-color .2s;margin:0}
@@ -758,10 +758,10 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 .aline{margin:0;font-size:13px;color:var(--mute)}
 .drow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);padding-top:10px;font-size:14px;color:var(--mute)}
 .inp.dinp{height:40px;width:auto;max-width:60%;flex:none;padding:0 12px;background-image:none;font-size:15px;text-align:center}
-.plist{gap:0;padding:2px 14px}
-.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0;border-top:1px solid var(--line2)}.prow:first-child{border-top:0}
-.pn{flex:1;min-width:0}.pn b{display:block;font-size:14.5px;font-weight:600}.pn small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-.pact{display:flex;gap:6px;width:100%;justify-content:flex-end}.pact .abtn{height:32px;font-size:13px}
+.pylist{gap:0;padding:2px 14px}
+.pyrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0;border-top:1px solid var(--line2)}.pyrow:first-child{border-top:0}
+.pyn{flex:1;min-width:0}.pyn b{display:block;font-size:14.5px;font-weight:600}.pyn small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.pyact{display:flex;gap:6px;width:100%;justify-content:flex-end}.pyact .abtn{height:32px;font-size:13px}
 .swrow b .badge{margin-left:6px;vertical-align:1px}
 
 #paysh{position:fixed;inset:0;z-index:120;visibility:hidden;pointer-events:none}
@@ -784,6 +784,11 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 .pok{width:60px;height:60px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;margin:14px 0 4px;animation:pin .4s var(--ease) both}
 .igrid.info{background:var(--soft);border-radius:12px;padding:12px;animation:pin .3s var(--ease) both}
 .pv{font-weight:600;white-space:nowrap}
+
+.cdot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);vertical-align:-2px}
+.pick button.cpick{display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 10px}
+.pick button.cpick.on{background:var(--tint);border-color:var(--blue);color:var(--ink)}
+.spec b .cdot{margin-right:6px}
 </style>
 </head>
 <body>
@@ -922,14 +927,14 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 <div class="two"><label class="cap"><span data-i="min"></span><input class="inp" id="pmin" type="number" inputmode="numeric" placeholder="0" oninput="S.pmin=this.value;updCount()"></label><label class="cap"><span data-i="max"></span><input class="inp" id="pmax" type="number" inputmode="numeric" placeholder="—" oninput="S.pmax=this.value;updCount()"></label></div>
 <div class="pick" style="margin-top:10px" id="pquick"></div></div>
 <div><div class="lbl" data-i="class"></div><div class="pick" id="classPick"></div></div>
-<div><div class="lbl" data-i="trans"></div><div class="pick" id="transPick"></div></div>
+<div><div class="lbl" data-i="trans"></div><div class="pick" id="transPick"></div></div><div><div class="lbl" data-i="color"></div><div class="pick cpk" id="colorPick"></div></div>
 </div>
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=109"></script>
-<script src="app.js?v=109"></script>
-<script src="admin.js?v=109"></script>
-<script src="company.js?v=109"></script>
+<script src="i18n.js?v=110"></script>
+<script src="app.js?v=110"></script>
+<script src="admin.js?v=110"></script>
+<script src="company.js?v=110"></script>
 </body>
 </html>
