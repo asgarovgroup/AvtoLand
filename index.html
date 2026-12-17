@@ -874,6 +874,15 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 .cotop{padding-top:14px}
 .pic{line-height:0!important;box-sizing:border-box;aspect-ratio:1}.pic svg{display:block;flex:none}
 .pmk .pic svg,.gpm .pic svg{width:10px;height:10px}
+
+/* sabit üst panel (avtomobil səhifəsi) */
+.ctop{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;margin:0 -20px -20px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:var(--bg)}
+.ctop .rb{width:42px;height:42px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ctop .cact{display:flex;gap:6px}
+.ctop .rb.on svg{fill:var(--blue);stroke:var(--blue)}.ctop .rb.on,.ctop .rb.glow{background:transparent!important}
+.ctop .fcmp.on{color:var(--blue)}
+.ctop .fcmp.on svg{fill:currentColor!important;stroke:currentColor!important}
+@media (min-width:1024px){.ctop{margin:0 0 -20px;padding:6px 0}}
 </style>
 </head>
 <body>
@@ -1017,9 +1026,9 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=134"></script>
-<script src="app.js?v=134"></script>
-<script src="admin.js?v=134"></script>
-<script src="company.js?v=134"></script>
+<script src="i18n.js?v=135"></script>
+<script src="app.js?v=135"></script>
+<script src="admin.js?v=135"></script>
+<script src="company.js?v=135"></script>
 </body>
 </html>
