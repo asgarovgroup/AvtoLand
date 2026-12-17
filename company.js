@@ -20,7 +20,6 @@ function renderCoPage(id){var co=findCo(id);if(!co||co.active===false){location.
  +'</div>'
  +(co.addr?'<a class="comap" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(co.addr+', Azərbaycan')+'" target="_blank" rel="noopener">'+IC.pin+t('map')+'</a>':'')
  +'</div>'
- +'<h2 class="h2 rac">'+U(t('coCars'))+'</h2>'
  +(cars.length?'<div class="grid">'+cars.map(carHTML).join('')+'</div>':'<p class="count" style="text-align:center;padding:24px 0">'+t('noCoCars')+'</p>')
  +'</div>';
  $('v-co').innerHTML=h}
