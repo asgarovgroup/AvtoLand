@@ -34,7 +34,7 @@ var COMPANIES=[],CARS=[];
 (function(){var ch=false;DB.cars.forEach(function(c){if(c.sample&&c.photos&&c.photos.length){c.photos=[];ch=true}});if(ch)try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}})();
 (function(){var d=DB.companies.filter(function(c){return c.id==='demo'}).map(function(c){return c.id});if(d.length){DB.companies=DB.companies.filter(function(c){return d.indexOf(c.id)<0});DB.cars=DB.cars.filter(function(c){return d.indexOf(c.co)<0})}})();
 /* ---- Elan haqqı: hər aktiv elan ayda 10 ₼, bir ümumi hesab ---- */
-var FEE=10,GRACE=5;
+var FEE=10,GRACE=0;
 function SET(){if(!DB.set)DB.set={fee:false,feeFrom:0,promo:true};return DB.set}
 function feeOn(){var s=SET();return !!(s.fee&&s.feeFrom&&Date.now()>=s.feeFrom)}
 function feeSoon(){var s=SET();return !!(s.fee&&s.feeFrom>Date.now()&&s.feeFrom-Date.now()<=14*864e5)}
