@@ -124,7 +124,8 @@ function renderAdmin(){
    return '<div class="acard'+(c.active?'':' off')+'"><h4><span class="cn"><span class="coav xs">'+esc(c.name.charAt(0))+'</span>'+esc(c.name)+'</span><span class="badge'+(c.active?'':' off')+'">'+(c.active?'Aktiv':'Bloklanıb')+'</span></h4>'
    +'<div class="igrid"><div><span>Kod</span><b>'+c.code+'</b></div><div><span>Şifrə</span><b class="pw">'+(sh?esc(c.pass):'••••••••')+'<button aria-label="Şifrəni göstər" onclick="AD.shown[\''+c.id+'\']=!AD.shown[\''+c.id+'\'];renderAdmin()">'+EYE+'</button></b></div></div><p class="aline">'+esc(c.phone||'Telefon yoxdur')+' · '+carsOf(c.id)+' elan</p>'
    +'<div class="abtns"><button class="abtn" onclick="admForm(\''+c.id+'\')">Düzəliş et</button><a class="abtn" href="'+credWa(c)+'" target="_blank" rel="noopener">Girişi göndər</a>'+'<button class="abtn" onclick="AD.more=AD.more||{};AD.more[\''+c.id+'\']=!AD.more[\''+c.id+'\'];renderAdmin()">'+(mo?'Daha az':'Daha çox')+'</button></div>'
-   +(mo?coInfo(c):'')+(mo?'<div class="abtns more"><button class="abtn" onclick="admCopy(\''+c.id+'\')">'+(AD.flash===c.id?'Kopyalandı ✓':'Girişi kopyala')+'</button><a class="abtn" href="#/sirket/'+c.id+'">Səhifəsi</a><button class="abtn" onclick="admToggle(\''+c.id+'\')">'+(c.active?'Blokla':'Aktivləşdir')+'</button><button class="abtn red" onclick="admDel(\''+c.id+'\')">'+(AD.confirm===c.id?'Silinsin? Təsdiqlə':'Sil')+'</button></div>':'')+'</div>'}).join('')||'<div class="emptybox">Hələ şirkət yoxdur.</div>'}
+   +(mo?coInfo(c):'')+(mo?'<div class="abtns more"><button class="abtn" onclick="admCopy(\''+c.id+'\')">'+(AD.flash===c.id?'Kopyalandı ✓':'Girişi kopyala')+'</button><a class="abtn" href="#/sirket/'+c.id+'">Səhifəsi</a><button class="abtn" onclick="admToggle(\''+c.id+'\')">'+(c.active?'Blokla':'Aktivləşdir')+'</button><button class="abtn red" onclick="admDel(\''+c.id+'\')">'+(AD.confirm===c.id?'Silinsin? Təsdiqlə':'Sil')+'</button></div>':'')+'</div>'}).join('')||'<div class="emptybox">Hələ şirkət yoxdur.</div>'
+  h+=admTools();}
  else{
   var groups=[['active','SAYTDA'],['rejected','RƏDD EDİLMİŞ']];
   groups.forEach(function(g){var list=DB.cars.filter(function(c){return c.status===g[0]}).sort(function(x,y){return y.id-x.id});if(!list.length)return;
@@ -164,3 +165,22 @@ function payAdmHTML(){var s=SET(),h='';
  var ps=(DB.pays||[]).slice().sort(function(a,b){return b.at-a.at});
  h+='<div class="sech">Son ödənişlər</div>'+(ps.length?'<div class="acard pylist">'+ps.slice(0,AD.allPays?100:6).map(function(x){var co=coById(x.co),car=x.car&&DB.cars.filter(function(y){return y.id===x.car})[0];return '<div class="pyrow"><span class="pyn"><b>'+esc(co?co.name:'—')+'</b><small>'+dmy(x.at)+' · '+(x.what==='bill'?'Aylıq hesab · '+(x.n||0)+' elan':esc(x.what)+(car?' · '+esc(carName(car)):''))+'</small></span><b class="pv">'+x.sum+' ₼</b></div>'}).join('')+'</div>'+(ps.length>6?'<button class="abtn" style="align-self:center" onclick="AD.allPays=!AD.allPays;AD.soft=true;renderAdmin()">'+(AD.allPays?'Daha az':'Hamısı · '+ps.length)+'</button>':''):'<div class="emptybox">Hələ ödəniş yoxdur.</div>');
  return h}
+
+/* ---------- ADMIN ALƏTLƏRİ: şifrə və təmizləmə ---------- */
+function admTools(){var h='<div class="sech">ADMİN</div>';
+ h+='<form class="acard" onsubmit="return admPass(this)"><h4>Admin şifrəsini dəyiş</h4>'
+ +'<label class="afield">Hazırkı şifrə<input class="inp" name="o" type="password" autocomplete="current-password"></label>'
+ +'<label class="afield">Yeni şifrə (ən azı 6 simvol)<input class="inp" name="n" type="password" autocomplete="new-password"></label>'
+ +'<label class="afield">Yeni şifrəni təkrarlayın<input class="inp" name="n2" type="password" autocomplete="new-password"></label>'
+ +(AD.perr?'<p class="aerr">'+AD.perr+'</p>':'')+(AD.pok?'<p class="aok">Şifrə dəyişdirildi ✓</p>':'')
+ +'<div class="abtns"><button class="abtn blue" type="submit">Şifrəni dəyiş</button></div></form>';
+ h+='<div class="acard"><h4>Bütün şirkətləri sil</h4><p class="aline">Bütün şirkətlər, onların elanları və ödəniş tarixçəsi silinəcək. Bu əməliyyat geri qaytarılmır.</p><div class="abtns"><button class="abtn red" onclick="admWipe()">'+(AD.confirm==='wipe'?'Təsdiqlə — hamısını sil':'Hamısını sil · '+DB.companies.length)+'</button>'+(AD.confirm==='wipe'?'<button class="abtn" onclick="AD.confirm=null;renderAdmin()">Ləğv et</button>':'')+'</div></div>';
+ return h}
+function admPass(f){var o=f.elements.o.value,n=f.elements.n.value,n2=f.elements.n2.value;AD.pok=false;
+ if(n.length<6){AD.perr='Yeni şifrə ən azı 6 simvoldan ibarət olmalıdır.';renderAdmin();return false}
+ if(n!==n2){AD.perr='Yeni şifrələr eyni deyil.';renderAdmin();return false}
+ sha(o).then(function(x){if(x!==admHash()){AD.perr='Hazırkı şifrə yanlışdır.';renderAdmin();return}
+  sha(n).then(function(y){try{localStorage.setItem('al_admin_hash',y)}catch(e){}AD.perr='';AD.pok=true;renderAdmin()})});return false}
+function admWipe(){if(AD.confirm!=='wipe'){AD.confirm='wipe';renderAdmin();return}
+ var ids=DB.companies.map(function(c){return c.id});DB.cars=DB.cars.filter(function(c){return ids.indexOf(c.co)<0});DB.companies=[];DB.pays=[];DB.hidden=[];
+ S.companies=[];AD.confirm=null;AD.created=null;AD.form=null;AD.flashMsg='Bütün şirkətlər və elanlar silindi.';try{sessionStorage.removeItem('al_co')}catch(e){}saveDB();renderAdmin()}
