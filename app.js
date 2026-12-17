@@ -281,7 +281,7 @@ function cabLogin(f){var code=f.elements[0].value.trim(),pass=f.elements[1].valu
  m.className='cabmsg';m.textContent=!c?t('cab.err'):t('cab.blocked');m.style.display='block';return false}
 
 /* ---------- TEMA ---------- */
-var THEME='light';try{THEME=localStorage.getItem('theme')||'light'}catch(e){}
+var THEME='auto';try{THEME=localStorage.getItem('theme')||'auto'}catch(e){}
 var MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(anim){var d=THEME==='dark'||(THEME==='auto'&&MQ&&MQ.matches),r=document.documentElement;
  if(anim){r.classList.add('tt');setTimeout(function(){r.classList.remove('tt')},500)}
