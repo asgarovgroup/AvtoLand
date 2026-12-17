@@ -157,7 +157,7 @@ function payGo(btn){var w=document.getElementById('paysh'),k=w._k;w.querySelecto
   CB.pr=null;CB.soft=true;renderCab();setTimeout(payClose,1700)},900)}
 
 /* ---------- ŞİRKƏTLƏR SİYAHISI ---------- */
-function renderCoList(){var list=COMPANIES.slice().sort(function(a,b){var na=CARS.filter(function(c){return c.co===a.id}).length,nb=CARS.filter(function(c){return c.co===b.id}).length;return nb-na||a.name.localeCompare(b.name)});
+function renderCoList(){try{syncData()}catch(e){}var ids={};var list=DB.companies.filter(function(x){return x&&x.active!==false&&x.name&&!ids[x.id]&&(ids[x.id]=1)}).sort(function(a,b){var na=CARS.filter(function(c){return c.co===a.id}).length,nb=CARS.filter(function(c){return c.co===b.id}).length;return nb-na||a.name.localeCompare(b.name)});
  var h='<div class="wrap" style="display:flex;flex-direction:column;gap:18px;padding-bottom:24px">'
  +'<div class="cotop"><button class="rb" style="background:var(--soft);flex:none" aria-label="'+t('back')+'" onclick="goBack()">'+IC.back+'</button><h1>'+t('coList')+'</h1></div>'
  +(list.length?'<div class="colist">'+list.map(function(co){var n=CARS.filter(function(c){return c.co===co.id}).length;return '<button class="coitem" onclick="location.hash=\'#/sirket/'+co.id+'\'"><span class="lg colg">'+esc2(co.name.charAt(0))+'</span><span style="flex:1;min-width:0"><b>'+esc2(co.name)+'</b><small>'+esc2(vv(co.addr||'Bakı'))+' · '+nCars(n)+'</small></span>'+CHEV+'</button>'}).join('')+'</div>':'<p class="count" style="text-align:center;padding:30px 0">'+t('soon')+'</p>')

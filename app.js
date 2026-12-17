@@ -50,7 +50,7 @@ function billCount(co){return DB.cars.filter(function(c){return c.co===co.id&&c.
 function billSum(co){return billCount(co)*FEE}
 function billState(co){if(!feeOn())return 'off';if(!billCount(co))return 'none';var u=billUntil(co),n=Date.now();if(n<u-3*864e5)return 'ok';if(n<u)return 'soon';if(n<u+GRACE*864e5)return 'due';return 'hold'}
 function billPay(co,sum){var n=Date.now(),u=billUntil(co),base=n<u+GRACE*864e5?Math.max(u,SET().feeFrom||n):n;if(base<n&&u<n-GRACE*864e5)base=n;co.bill=co.bill||{};co.bill.until=nextFirst(base);DB.pays=DB.pays||[];DB.pays.push({at:n,co:co.id,car:null,what:'bill',sum:sum,n:billCount(co)})}
-function syncData(){COMPANIES=DB.companies.filter(function(c){return c.active});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co&&billState(x)!=='hold'})})}
+function syncData(){COMPANIES=DB.companies.filter(function(c){return c&&c.active!==false});CARS=ALL_CARS.concat(DB.cars.filter(function(c){return c.status==='active'})).filter(function(c){return DB.hidden.indexOf(c.id)<0&&COMPANIES.some(function(x){return x.id===c.co&&billState(x)!=='hold'})})}
 syncData();try{localStorage.setItem('al_db',JSON.stringify(DB))}catch(e){}
 var TOP=['Hyundai','Kia','Toyota','Chevrolet','Mercedes-Benz','Changan','Nissan','BMW'];
 var CLASSES=['Ekonom','Sedan','SUV','Biznes','Minivan'],TRANS=['Avtomat','Mexanika'];
