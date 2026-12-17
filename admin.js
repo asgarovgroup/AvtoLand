@@ -4,7 +4,8 @@ try{AD.logged=sessionStorage.getItem('al_admin')==='1'}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function clean(s){return String(s||'').replace(/[<>"'`]/g,'').trim()}
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('avtoland:'+s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
-function admHash(){try{return localStorage.getItem('al_admin_hash')}catch(e){return null}}
+var ADM_H='108adc33287330801b59ab5e57e4f42c109ac4ddf23eeceda0aace60b4963eff';
+function admHash(){return ADM_H}
 function admLogin(f){var p=f.elements.p.value,p2=f.elements.p2?f.elements.p2.value:null,h=admHash();
  if(!h){if(p.length<6){AD.err='Şifrə ən azı 6 simvoldan ibarət olmalıdır.';renderAdmin();return false}
   if(p!==p2){AD.err='Şifrələr eyni deyil.';renderAdmin();return false}
@@ -168,12 +169,6 @@ function payAdmHTML(){var s=SET(),h='';
 
 /* ---------- ADMIN ALƏTLƏRİ: şifrə və təmizləmə ---------- */
 function admTools(){var h='<div class="sech">ADMİN</div>';
- h+='<form class="acard" onsubmit="return admPass(this)"><h4>Admin şifrəsini dəyiş</h4>'
- +'<label class="afield">Hazırkı şifrə<input class="inp" name="o" type="password" autocomplete="current-password"></label>'
- +'<label class="afield">Yeni şifrə (ən azı 6 simvol)<input class="inp" name="n" type="password" autocomplete="new-password"></label>'
- +'<label class="afield">Yeni şifrəni təkrarlayın<input class="inp" name="n2" type="password" autocomplete="new-password"></label>'
- +(AD.perr?'<p class="aerr">'+AD.perr+'</p>':'')+(AD.pok?'<p class="aok">Şifrə dəyişdirildi ✓</p>':'')
- +'<div class="abtns"><button class="abtn blue" type="submit">Şifrəni dəyiş</button></div></form>';
  h+='<div class="acard"><h4>Bütün şirkətləri sil</h4><p class="aline">Bütün şirkətlər, onların elanları və ödəniş tarixçəsi silinəcək. Bu əməliyyat geri qaytarılmır.</p><div class="abtns"><button class="abtn red" onclick="admWipe()">'+(AD.confirm==='wipe'?'Təsdiqlə — hamısını sil':'Hamısını sil · '+DB.companies.length)+'</button>'+(AD.confirm==='wipe'?'<button class="abtn" onclick="AD.confirm=null;renderAdmin()">Ləğv et</button>':'')+'</div></div>';
  return h}
 function admPass(f){var o=f.elements.o.value,n=f.elements.n.value,n2=f.elements.n2.value;AD.pok=false;
