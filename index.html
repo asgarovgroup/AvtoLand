@@ -763,6 +763,27 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 .pn{flex:1;min-width:0}.pn b{display:block;font-size:14.5px;font-weight:600}.pn small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .pact{display:flex;gap:6px;width:100%;justify-content:flex-end}.pact .abtn{height:32px;font-size:13px}
 .swrow b .badge{margin-left:6px;vertical-align:1px}
+
+#paysh{position:fixed;inset:0;z-index:120;visibility:hidden;pointer-events:none}
+#paysh.on{visibility:visible;pointer-events:auto}
+.pshade{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
+#paysh.on .pshade{opacity:1}
+.pbox{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateY(100%);transition:transform .38s var(--ease)}
+#paysh.on .pbox{transform:none}
+.pgrab{width:38px;height:4px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.pbox>small{font-size:12.5px;color:var(--mute)}
+.psum{font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1}
+.pttl{margin:0 0 6px;font-size:13.5px;color:var(--mute);text-align:center}
+.pmeth{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s,opacity .2s}
+.pmeth:first-of-type{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.pmeth:disabled{opacity:.5}.pmeth.busy{opacity:1}
+.pmeth.busy span:after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pdemo{margin:2px 0 0;font-size:12px;color:#B45309;background:#FEF3C7;border-radius:10px;padding:6px 10px}
+.pcancel{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;padding:8px;cursor:pointer}
+.pok{width:60px;height:60px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;margin:14px 0 4px;animation:pin .4s var(--ease) both}
+.igrid.info{background:var(--soft);border-radius:12px;padding:12px;animation:pin .3s var(--ease) both}
+.pv{font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -906,9 +927,9 @@ body.detail .abar{transform:none;opacity:1;pointer-events:auto}
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=107"></script>
-<script src="app.js?v=107"></script>
-<script src="admin.js?v=107"></script>
-<script src="company.js?v=107"></script>
+<script src="i18n.js?v=108"></script>
+<script src="app.js?v=108"></script>
+<script src="admin.js?v=108"></script>
+<script src="company.js?v=108"></script>
 </body>
 </html>

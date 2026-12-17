@@ -75,7 +75,7 @@ function cabPromoPanel(co,c){var s=CB.pr,T=PROMO[s.t],sum=T.d[s.d],nm=s.t==='pre
  return '<div class="ppanel'+(nw?' pin':'')+'"><div class="pchips"><button class="pchip'+(s.t==='vip'?' on':'')+'" onclick="cabPromoSel(\'t\',\'vip\')">'+ICV+'VIP<small>'+t('d.vipD')+'</small></button><button class="pchip gold'+(s.t==='prem'?' on':'')+'" onclick="cabPromoSel(\'t\',\'prem\')">'+ICP+'Premium<small>'+t('d.premD')+'</small></button></div>'
  +'<div class="pchips p4">'+PDAYS.map(function(n){var sv=promoSave(s.t,n);return '<button class="pchip'+(s.t==='prem'?' gold':'')+(s.d===n?' on':'')+'" onclick="cabPromoSel(\'d\','+n+')">'+t('d.days').replace('{n}',n)+(sv?'<em class="sv">−'+sv+'%</em>':'')+'<small>'+T.d[n]+' ₼</small></button>'}).join('')+'</div>'
  +(promoSave(s.t,s.d)?'<p class="svnote">'+t('d.saveNote').replace('{x}',Math.round((T.d[1]*s.d-sum)*100)/100)+'</p>':'')
- +'<button class="btn-main paybtn" onclick="toast(t(\'d.paySoon\'))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>'+t('d.pay')+' · '+sum+' ₼</button><p class="paynote">Apple Pay · Google Pay · '+t('d.card')+'</p><a class="walink" target="_blank" rel="noopener" href="https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(msg)+'">'+t('d.orderWa')+'</a></div>'}
+ +'<button class="btn-main paybtn" onclick="cabPay(\'promo\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>'+t('d.pay')+' · '+sum+' ₼</button><p class="paynote">Apple Pay · Google Pay · '+t('d.card')+'</p><a class="walink" target="_blank" rel="noopener" href="https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(msg)+'">'+t('d.orderWa')+'</a></div>'}
 function openCarForm(id){if(id==='new'){var co=cabCo();if(co&&myCars(co).length>=carLimit(co)){CB.msg=t('d.limit');CB.ok=false;renderCab();window.scrollTo({top:0,behavior:'smooth'});return}}CB.enter=true;CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
 function carForm(co){var c=CB.form==='new'?{brand:'Toyota',model:'',year:new Date().getFullYear(),cls:'Sedan',tr:'Avtomat',fuel:'Benzin',seats:5,eng:'',price:'',dep:100,age:21,exp:2,km:250,del:false}:DB.cars.filter(function(x){return x.id===CB.form})[0];
  var yrs=[];for(var y=new Date().getFullYear()+1;y>=2005;y--)yrs.push(y);
@@ -123,10 +123,34 @@ function payTab(co){var st=billState(co),s=SET(),n=billCount(co),sum=billSum(co)
  +'<div class="brow"><span>'+t('b.active')+'</span><b>'+n+' × '+FEE+' ₼</b></div>'
  +'<div class="brow"><span>'+t('b.next')+'</span><b>'+dmy(st==='off'?s.feeFrom:u)+'</b></div>'
  +'<p class="bhint">'+t('b.hint')+'</p>'
- +(st!=='off'&&st!=='ok'&&st!=='none'?'<button class="btn-main paybtn" onclick="toast(t(\'d.paySoon\'))">'+cardI()+t('b.payAll')+' · '+sum+' ₼</button><p class="paynote">Apple Pay · Google Pay · '+t('d.card')+'</p><a class="walink" target="_blank" rel="noopener" href="https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(billMsg(co))+'">'+t('b.payWa')+'</a>':'')
+ +(st!=='off'&&st!=='ok'&&st!=='none'?'<button class="btn-main paybtn" onclick="cabPay(\'bill\')">'+cardI()+t('b.payAll')+' · '+sum+' ₼</button><p class="paynote">Apple Pay · Google Pay · '+t('d.card')+'</p><a class="walink" target="_blank" rel="noopener" href="https://wa.me/'+CONTACT.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(billMsg(co))+'">'+t('b.payWa')+'</a>':'')
  +'</div>'
  +'<div class="acard"><label class="swrow"><span><b>'+t('b.auto')+'</b><small>'+t('b.autoP')+'</small></span><input type="checkbox" class="sw" '+(auto?'checked':'')+' onchange="cabAuto(this.checked)"></label></div>';
  var ps=(DB.pays||[]).filter(function(p){return p.co===co.id}).sort(function(a,b){return b.at-a.at});
  h+='<div class="sech">'+U(t('b.hist'))+'</div>'+(ps.length?'<div class="acard">'+ps.slice(0,12).map(function(p){return '<div class="brow"><span>'+dmy(p.at)+' · '+(p.what==='bill'?t('b.histBill').replace('{n}',p.n||0):esc2(p.what))+'</span><b>'+p.sum+' ₼</b></div>'}).join('')+'</div>':'<p class="count" style="text-align:center;padding:14px 0">'+t('b.histEmpty')+'</p>');
  return h}
 function cabAuto(v){var co=cabCo();if(!co)return;co.bill=co.bill||{};co.bill.auto=!!v;saveDB2();toast(v?t('b.autoOn'):t('b.autoOff'))}
+
+/* ---------- ÖDƏNİŞ AXINI: ödəniş olan kimi hər şey avtomatik aktivləşir ---------- */
+var PAY_LIVE=false; /* ödəniş şirkəti qoşulanda true olacaq */
+function payActivate(co,kind,info){var now=Date.now();DB.pays=DB.pays||[];
+ if(kind==='bill'){billPay(co,info.sum);if(co.sample)DB.pays[DB.pays.length-1].sample=true}
+ else{var c=DB.cars.filter(function(x){return x.id===info.id})[0];if(!c)return;applyPromo(c,info.t,info.d);DB.pays.push({at:now,co:co.id,car:c.id,what:PROMO[info.t].n+' · '+info.d+' gün',sum:info.sum,sample:!!co.sample})}
+ saveDB2()}
+function cabPay(kind){var co=cabCo();if(!co)return;var info;
+ if(kind==='bill')info={sum:billSum(co)};else{var s=CB.pr;info={id:s.id,t:s.t,d:s.d,sum:PROMO[s.t].d[s.d]}}
+ if(!PAY_LIVE&&!co.sample){toast(t('d.paySoon'));return}
+ paySheet(co,kind,info)}
+function paySheet(co,kind,info){var w=document.getElementById('paysh');if(!w){w=document.createElement('div');w.id='paysh';document.body.appendChild(w)}
+ var ttl=kind==='bill'?t('b.month')+' · '+billCount(co)+' × '+FEE+' ₼':(info.t==='prem'?'Premium':'VIP')+' · '+t('d.days').replace('{n}',info.d);
+ var m=function(ic,n){return '<button class="pmeth" onclick="payGo(this)">'+ic+'<span>'+n+'</span></button>'};
+ w.innerHTML='<div class="pshade" onclick="payClose()"></div><div class="pbox"><i class="pgrab"></i><small>'+esc2(co.name)+'</small><b class="psum">'+info.sum+' ₼</b><p class="pttl">'+ttl+'</p>'
+ +m('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>','Apple Pay')
+ +m('<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.4H3.1a10 10 0 0 0 0 9.1z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4l3.3 2.6C7.2 7.7 9.4 6 12 6z"/></svg>','Google Pay')
+ +m(cardI(),t('d.card'))
+ +(co.sample&&!PAY_LIVE?'<p class="pdemo">'+t('b.demoPay')+'</p>':'')+'<button class="pcancel" onclick="payClose()">'+t('d.cancel')+'</button></div>';
+ w._k={co:co.id,kind:kind,info:info};requestAnimationFrame(function(){w.classList.add('on')})}
+function payClose(){var w=document.getElementById('paysh');if(w)w.classList.remove('on')}
+function payGo(btn){var w=document.getElementById('paysh'),k=w._k;w.querySelectorAll('.pmeth').forEach(function(b){b.disabled=true});btn.classList.add('busy');
+ setTimeout(function(){var co=findCo(k.co);payActivate(co,k.kind,k.info);var b=w.querySelector('.pbox');b.innerHTML='<span class="pok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="psum" style="font-size:20px">'+t('b.paidT')+'</b><p class="pttl">'+(k.kind==='bill'?t('b.paidBill').replace('{d}',dmy(co.bill.until)):t('b.paidPromo').replace('{d}',dmy(DB.cars.filter(function(x){return x.id===k.info.id})[0].promo.until)))+'</p>';
+  CB.pr=null;CB.soft=true;renderCab();setTimeout(payClose,1700)},900)}
