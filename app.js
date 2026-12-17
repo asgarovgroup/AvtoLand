@@ -447,3 +447,9 @@ function wmPhoto(src){return new Promise(function(ok){var im=new Image();im.onlo
  var go=function(){var c=todo.shift();if(!c){try{syncData()}catch(e){}saveDB();if($('v-home').classList.contains('on'))render();return}
   Promise.all(c.photos.map(function(p){return String(p).indexOf('data:')===0?wmPhoto(p):Promise.resolve(p)})).then(function(r){c.photos=r;c.wm=1;go()})};
  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(go,800)})})();
+
+/* ---- Təsadüfi kliklərin qarşısı: sürüşdürmədən sonra klik sayılmır ---- */
+(function(){var sx=0,sy=0,moved=false,t0=0;
+ document.addEventListener('touchstart',function(e){var p=e.touches[0];sx=p.clientX;sy=p.clientY;moved=false;t0=Date.now()},{passive:true,capture:true});
+ document.addEventListener('touchmove',function(e){var p=e.touches[0];if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10)moved=true},{passive:true,capture:true});
+ document.addEventListener('click',function(e){if(moved&&Date.now()-t0<1200){e.stopPropagation();e.preventDefault();moved=false}},true)})();

@@ -917,6 +917,9 @@ body{transition:background-color .35s var(--ease),color .35s var(--ease)}
 .inp,select.inp,textarea.inp{transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease)}
 .inp:focus{box-shadow:0 0 0 3px rgba(37,99,235,.15)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{overscroll-behavior-x:none}
+.track,.adtrack,.vtrack,.gview .track{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.sheet,.side,#allph,.viewer{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -1060,9 +1063,9 @@ body{transition:background-color .35s var(--ease),color .35s var(--ease)}
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=146"></script>
-<script src="app.js?v=146"></script>
-<script src="admin.js?v=146"></script>
-<script src="company.js?v=146"></script>
+<script src="i18n.js?v=147"></script>
+<script src="app.js?v=147"></script>
+<script src="admin.js?v=147"></script>
+<script src="company.js?v=147"></script>
 </body>
 </html>
