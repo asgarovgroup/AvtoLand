@@ -221,9 +221,10 @@ function renderCar(id){var c=CARS.filter(function(x){return x.id===id})[0];if(!c
  +'</div></div>'
  +(c.busy?'<div class="busynote">'+t('busyNote')+'</div>':'')
  +'<div class="dh"><div class="prow"><div class="pr">'+money(c.price)+' <small>/ '+t('perDay')+'</small></div></div><h1>'+carName(c)+', '+c.year+'</h1></div>'
+ +'<button class="rzbtn" onclick="rzOpen('+c.id+')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+t('rz.btn')+'</button>'
  +rowsHTML([[t('class'),vv(c.cls)],[t('year'),c.year],[t('color'),c.color?vv(c.color):'—'],[t('seats'),c.seats||'—'],[t('eng'),engTxt(c)],[t('trans'),vv(c.tr)]])
- +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="rac">'+U(t('terms'))+'</span></h2>'+rowsHTML([[t('dep'),money(c.dep)],[t('minAge'),ageTxt(c.age)],[t('exp'),expTxt(c.exp)],[t('km'),c.km+' '+t('u.km')],[t('del'),c.del?t('yes'):t('no')]])+'</div>'
- +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+CARF+'</svg></span><span class="rac">'+U(t('company'))+'</span></h2><button class="cobox" onclick="location.hash=\'#/sirket/'+co.id+'\'" style="text-align:left;width:100%">'+coAv(co,'lg colg')+'<span style="flex:1"><b>'+co.name+'</b><small>'+vv(co.addr)+' · '+nCars(CARS.filter(function(x){return x.co===co.id}).length)+'</small></span>'+CHEV+'</button></div>'
+ +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="rac nc">'+t('terms')+'</span></h2>'+rowsHTML([[t('dep'),money(c.dep)],[t('minAge'),ageTxt(c.age)],[t('exp'),expTxt(c.exp)],[t('km'),c.km+' '+t('u.km')],[t('del'),c.del?t('yes'):t('no')]])+'</div>'
+ +'<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2 hh"><span class="hico" style="color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+CARF+'</svg></span><span class="rac nc">'+t('company')+'</span></h2><button class="cobox" onclick="location.hash=\'#/sirket/'+co.id+'\'" style="text-align:left;width:100%">'+coAv(co,'lg colg')+'<span style="flex:1"><b>'+co.name+'</b><small>'+vv(co.addr)+' · '+nCars(CARS.filter(function(x){return x.co===co.id}).length)+'</small></span>'+CHEV+'</button></div>'
  +(sim.length?'<div class="simsec"><h2 class="h2 rac">'+U(t('similar'))+'</h2><div class="grid">'+sim.map(carHTML).join('')+'</div></div>':'')
  +'</div>';
  $('v-car').innerHTML=h;
@@ -459,3 +460,25 @@ function wmPhoto(src){return new Promise(function(ok){var im=new Image();im.onlo
  document.addEventListener('touchstart',function(e){var p=e.touches[0];sx=p.clientX;sy=p.clientY;moved=false;t0=Date.now()},{passive:true,capture:true});
  document.addEventListener('touchmove',function(e){var p=e.touches[0];if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10)moved=true},{passive:true,capture:true});
  document.addEventListener('click',function(e){if(moved&&Date.now()-t0<1200){e.stopPropagation();e.preventDefault();moved=false}},true)})();
+
+/* ---------- REZERVASİYA ---------- */
+function isoDay(add){var d=new Date();d.setDate(d.getDate()+(add||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function isoTxt(s){return s.split('-').reverse().join('.')}
+function bookings(c){var n=isoDay(0);return (c.bookings||[]).filter(function(b){return b.t>=n}).sort(function(a,b){return a.f<b.f?-1:1})}
+function rzCar(id){return CARS.filter(function(x){return x.id===id})[0]}
+function rzOpen(id){var c=rzCar(id);if(!c)return;rzClose();var b=bookings(c),d=document.createElement('div');d.id='rzv';
+ d.innerHTML='<div class="rzbg" onclick="rzClose()"></div><div class="rzbox" role="dialog" aria-modal="true"><div class="rzhd"><b>'+t('rz.h')+'</b><button aria-label="×" onclick="rzClose()">×</button></div><p class="rzcar">'+esc2(carName(c))+', '+c.year+' · '+money(c.price)+' / '+t('perDay')+'</p>'
+ +'<div class="two"><label class="afield">'+t('rz.from')+'<input class="inp" type="date" id="rzf" min="'+isoDay(0)+'" value="'+isoDay(1)+'" onchange="rzCalc('+id+')"></label><label class="afield">'+t('rz.to')+'<input class="inp" type="date" id="rzt" min="'+isoDay(1)+'" value="'+isoDay(2)+'" onchange="rzCalc('+id+')"></label></div>'
+ +(b.length?'<div class="rzbusy"><small>'+t('rz.busy')+'</small>'+b.map(function(x){return '<span>'+isoTxt(x.f)+' – '+isoTxt(x.t)+'</span>'}).join('')+'</div>':'')
+ +'<div class="cond rows" id="rzsum"></div><p class="rzerr" id="rzerr"></p><button class="btn-main" id="rzgo" onclick="rzSend('+id+')">'+t('rz.send')+'</button><p class="rznote">'+t('rz.note')+'</p></div>';
+ document.body.appendChild(d);rzCalc(id)}
+function rzClose(){var d=document.getElementById('rzv');if(d)d.remove()}
+function rzInfo(c){var f=$('rzf').value,to=$('rzt').value;if(!f||!to||f<isoDay(0)||to<=f)return {err:t('rz.err')};
+ var n=Math.round((Date.parse(to)-Date.parse(f))/864e5);
+ var clash=bookings(c).some(function(b){return f<b.t&&to>b.f||f===b.f});
+ return {f:f,t:to,n:n,sum:n*c.price,err:clash?t('rz.over'):''}}
+function rzCalc(id){var c=rzCar(id),r=rzInfo(c);$('rzsum').innerHTML=r.n?'<div><span>'+t('rz.days')+'</span><b>'+r.n+'</b></div><div><span>'+t('rz.total')+'</span><b>'+money(r.sum)+'</b></div>':'';$('rzsum').style.display=r.n?'':'none';$('rzerr').textContent=r.err;$('rzgo').disabled=!!r.err}
+function rzSend(id){var c=rzCar(id),r=rzInfo(c);if(r.err){rzCalc(id);return}var co=coOf(c.co),tel=String(co.wa||co.phone||'').replace(/\D/g,'');
+ var m=t('rz.wa').replace('{co}',co.name).replace('{car}',carName(c)+' ('+c.year+')').replace('{f}',isoTxt(r.f)).replace('{t}',isoTxt(r.t)).replace('{n}',r.n).replace('{sum}',r.sum);
+ window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(m),'_blank');rzClose()}
+window.addEventListener('hashchange',rzClose);

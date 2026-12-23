@@ -47,7 +47,7 @@ function renderCab(){var co=cabCo(),lw=document.querySelector('#v-cab .cabwrap')
    if(cars.length)h+='<div class="sech">'+U(t('d.myCars'))+' · '+cars.length+'</div>';
    h+=cars.length?cars.slice().reverse().map(function(c){var hold=billState(co)==='hold';var st=c.status==='active'?(hold?'<span class="badge pend">'+t('b.hold')+'</span>':'<span class="badge">'+t('d.active')+'</span>'):c.status==='rejected'?'<span class="badge off">'+t('d.rejected')+'</span>':'<span class="badge pend">'+t('d.pending')+'</span>';
     return '<div class="acard dcar"><div class="dcrow"><span class="dthumb">'+(pics(c)?'<img alt="" src="'+c.photos[0]+'">':IC.cam)+'</span><span style="flex:1;min-width:0"><b>'+esc2(carName(c))+', '+c.year+'</b><small>'+money(c.price)+' / '+t('perDay')+'</small></span>'+st+'</div>'
-    +promoLine(c)+(c.status==='rejected'&&c.reason?'<p class="rjr">'+t('d.reason')+': '+esc2(c.reason)+'</p>':'')+'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button>'+(c.status==='active'&&SET().promo?'<button class="abtn'+(CB.pr&&CB.pr.id===c.id?' dark':' gold')+'" onclick="cabPromo('+c.id+')">'+CROWN+(pubPromo(c)?t('d.extend'):promoEnded(c)?t('d.reorder'):t('d.promo'))+'</button>':'')+''+'<button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div>'+(CB.pr&&CB.pr.id===c.id?cabPromoPanel(co,c):'')+'</div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
+    +promoLine(c)+(c.status==='rejected'&&c.reason?'<p class="rjr">'+t('d.reason')+': '+esc2(c.reason)+'</p>':'')+'<div class="abtns"><button class="abtn'+(c.busy?' dark':'')+'" onclick="toggleBusy('+c.id+')">'+(c.busy?t('busy'):t('free'))+'</button><button class="abtn'+(CB.bk===c.id?' dark':'')+'" onclick="bkToggle('+c.id+')">'+t('rz.cab')+(bookings(c).length?' · '+bookings(c).length:'')+'</button><button class="abtn" onclick="openCarForm('+c.id+')">'+t('d.edit')+'</button>'+(c.status==='active'&&SET().promo?'<button class="abtn'+(CB.pr&&CB.pr.id===c.id?' dark':' gold')+'" onclick="cabPromo('+c.id+')">'+CROWN+(pubPromo(c)?t('d.extend'):promoEnded(c)?t('d.reorder'):t('d.promo'))+'</button>':'')+''+'<button class="abtn red" onclick="delCar('+c.id+')">'+(CB.confirm===c.id?t('d.delQ'):t('d.del'))+'</button></div>'+(CB.pr&&CB.pr.id===c.id?cabPromoPanel(co,c):'')+(CB.bk===c.id?bkPanel(c):'')+'</div>'}).join(''):'<p class="count" style="text-align:center;padding:20px 0">'+t('d.empty')+'</p>';
   }else if(CB.tab==='pay'){h+=payTab(co)}else{
    h+='<div class="acard">'+avaBlock(co)+'</div><form class="acard" onsubmit="return saveProfile(this)">'
    +fld2(t('phone'),'phone',co.phone,'type="tel" placeholder="+994 50 000 00 00"')
@@ -64,6 +64,17 @@ function sel2(label,name,opts,val,lab){return '<label class="afield">'+label+'<s
 function clean2(x){return String(x||'').replace(/[<>"'`]/g,'').trim()}
 function saveProfile(f){var co=cabCo();if(!co)return false;var e=f.elements;co.phone=clean2(e.phone.value);co.wa=clean2(e.wa.value);co.addr=clean2(e.addr.value)||'Bakı';co.about=clean2(e.about.value);
  CB.ok=saveDB2();CB.msg=CB.ok?t('f.saved'):t('f.full');renderCab();return false}
+function bkCar(id){return DB.cars.filter(function(x){return x.id===id})[0]}
+function bkToggle(id){CB.soft=true;CB.bk=CB.bk===id?null:id;renderCab()}
+function bkPanel(c){var b=bookings(c);return '<div class="bkp">'+(b.length?b.map(function(x){return '<div class="bkit"><span>'+isoTxt(x.f)+' – '+isoTxt(x.t)+'</span><button onclick="bkDel('+c.id+',\''+x.f+'\',\''+x.t+'\')" aria-label="'+t('d.del')+'">×</button></div>'}).join(''):'<p class="rznote">'+t('rz.none')+'</p>')
+ +'<div class="two"><label class="afield">'+t('rz.from')+'<input class="inp" type="date" id="bkf" min="'+isoDay(0)+'"></label><label class="afield">'+t('rz.to')+'<input class="inp" type="date" id="bkt" min="'+isoDay(0)+'"></label></div><button class="abtn blue" onclick="bkAdd('+c.id+')">'+t('rz.add')+'</button></div>'}
+function bkAdd(id){var f=$('bkf').value,to=$('bkt').value,c=bkCar(id);if(!f||!to||to<=f||to<isoDay(0)){toast(t('rz.err'));return}
+ if(bookings(c).some(function(b){return f<b.t&&to>b.f})){toast(t('rz.over'));return}
+ (c.bookings=c.bookings||[]).push({f:f,t:to});saveDB2();CB.soft=true;renderCab()}
+function bkDel(id,f,to){var c=bkCar(id);c.bookings=(c.bookings||[]).filter(function(b){return !(b.f===f&&b.t===to)});saveDB2();CB.soft=true;renderCab()}
+function engList(cur){var a=[''];for(var i=10;i<=60;i++)a.push((i/10).toFixed(1)+' L');a.push('6.2 L','6.3 L','6.5 L','6.7 L');if(cur&&a.indexOf(cur)<0)a.push(cur);return a}
+function engNorm(x){var m=String(x||'').replace(',','.').match(/\d+(\.\d+)?/);return m?(+m[0]).toFixed(1)+' L':''}
+function carMiss(f){var e=f.elements,el=e.fuel.value==='Elektrik',bad=[];['color','eng','hp'].forEach(function(n){var m=!(n==='eng'&&el)&&!(n==='hp'?parseInt(e[n].value,10)>0:e[n].value);e[n].classList.toggle('miss',m);if(m)bad.push(e[n])});return bad}
 function toggleBusy(id){CB.soft=true;var c=DB.cars.filter(function(x){return x.id===id})[0];if(!c)return;c.busy=!c.busy;saveDB2();renderCab()}
 function delCar(id){CB.soft=true;if(CB.confirm!==id){CB.confirm=id;renderCab();return}DB.cars=DB.cars.filter(function(x){return x.id!==id});CB.confirm=null;saveDB2();renderCab()}
 function carLimit(co){return 1e9}
@@ -75,17 +86,17 @@ function cabPromoPanel(co,c){var s=CB.pr,T=PROMO[s.t],sum=T.d[s.d],nm=s.t==='pre
  +'<div class="pchips p4">'+PDAYS.map(function(n){var sv=promoSave(s.t,n);return '<button class="pchip'+(s.t==='prem'?' gold':'')+(s.d===n?' on':'')+'" onclick="cabPromoSel(\'d\','+n+')">'+t('d.days').replace('{n}',n)+(sv?'<em class="sv">−'+sv+'%</em>':'')+'<small>'+T.d[n]+' ₼</small></button>'}).join('')+'</div>'
  +(promoSave(s.t,s.d)?'<p class="svnote">'+t('d.saveNote').replace('{x}',Math.round((T.d[1]*s.d-sum)*100)/100)+'</p>':'')
  +'<button class="btn-main paybtn" onclick="cabPay(\'promo\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>'+(promoHas(c,s.t)?t('d.extend'):t('d.pay'))+' · '+sum+' ₼</button></div>'}
-function openCarForm(id){if(id==='new'){var co=cabCo();if(co&&myCars(co).length>=carLimit(co)){CB.msg=t('d.limit');CB.ok=false;renderCab();window.scrollTo({top:0,behavior:'smooth'});return}}CB.enter=true;CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
+function openCarForm(id){if(id!=='new')setTimeout(function(){var f=document.querySelector('form.acard.new');if(f)carMiss(f)},0);if(id==='new'){var co=cabCo();if(co&&myCars(co).length>=carLimit(co)){CB.msg=t('d.limit');CB.ok=false;renderCab();window.scrollTo({top:0,behavior:'smooth'});return}}CB.enter=true;CB.form=id;CB.msg='';CB.confirm=null;var c=id==='new'?null:DB.cars.filter(function(x){return x.id===id})[0];CB.photos=c&&c.photos?c.photos.slice():[];renderCab();window.scrollTo({top:0,behavior:'smooth'})}
 function carForm(co){var c=CB.form==='new'?{brand:'Toyota',model:'',year:new Date().getFullYear(),cls:'Sedan',tr:'Avtomat',fuel:'Benzin',seats:5,eng:'',price:'',dep:100,age:21,exp:2,km:250,del:false}:DB.cars.filter(function(x){return x.id===CB.form})[0];
  var yrs=[];for(var y=new Date().getFullYear()+1;y>=2005;y--)yrs.push(y);
- return '<form class="acard new" onsubmit="return saveCar(this)"><h4>'+(CB.form==='new'?t('d.newCar'):t('d.editCar'))+'</h4>'
+ return '<form class="acard new" onsubmit="return saveCar(this)" oninput="if(this.querySelector(\'.miss\'))carMiss(this)"><h4>'+(CB.form==='new'?t('d.newCar'):t('d.editCar'))+'</h4>'
  +'<div class="afield">'+t('f.photos')+'<div class="pstrip" id="pstrip">'+photoStrip()+'</div></div>'
  +'<div class="two">'+sel2(t('f.brand'),'brand',BRANDS.map(function(b){return b.n}),c.brand)+fld2(t('f.model'),'model',c.model,'maxlength="30" placeholder="Camry"')+'</div>'
  +'<div class="two">'+sel2(t('year'),'year',yrs,c.year)+fld2(t('priceDayCur'),'price',c.price,'type="number" inputmode="numeric" min="1"')+'</div>'
  +'<div class="two">'+sel2(t('class'),'cls',CLASSES,c.cls,vv)+sel2(t('trans'),'tr',TRANS,c.tr,vv)+'</div>'
  +'<div class="two">'+sel2(t('fuel'),'fuel',['Benzin','Dizel','Hibrid','Elektrik','Qaz'],c.fuel,vv)+sel2(t('seats'),'seats',[2,4,5,7,8,9],c.seats)+'</div>'
- +'<div class="two">'+sel2(t('color'),'color',Object.keys(COLORS),c.color||'Ağ',vv)+fld2(t('hp'),'hp',c.hp||'','type="number" inputmode="numeric" min="0" max="2000" placeholder="150"')+'</div>'
- +'<div class="two">'+fld2(t('eng'),'eng',c.eng,'maxlength="10" placeholder="2.0 L"')+fld2(t('dep')+', ₼','dep',c.dep,'type="number" inputmode="numeric" min="0"')+'</div>'
+ +'<div class="two">'+sel2(t('color')+' *','color',[''].concat(Object.keys(COLORS)),c.color||'',function(o){return o?vv(o):t('f.pick')})+fld2(t('hp')+' *','hp',c.hp||'','type="number" inputmode="numeric" min="0" max="2000" placeholder="150"')+'</div>'
+ +'<div class="two">'+sel2(t('eng')+' *','eng',engList(engNorm(c.eng)),engNorm(c.eng),function(o){return o||t('f.pick')})+fld2(t('dep')+', ₼','dep',c.dep,'type="number" inputmode="numeric" min="0"')+'</div>'
  +'<div class="two">'+fld2(t('minAge'),'age',c.age,'type="number" inputmode="numeric" min="18"')+fld2(t('exp'),'exp',c.exp,'type="number" inputmode="numeric" min="0"')+'</div>'
  +'<div class="two">'+fld2(t('km')+', '+t('u.km'),'km',c.km,'type="number" inputmode="numeric" min="0"')+sel2(t('del'),'del',['1','0'],c.del?'1':'0',function(o){return o==='1'?t('yes'):t('no')})+'</div>'
  +(CB.msg?'<p class="cabmsg" style="display:block;margin:0">'+esc2(CB.msg)+'</p>':'')
@@ -97,6 +108,7 @@ function addPhotos(inp){var files=[].slice.call(inp.files||[]).slice(0,6-CB.phot
    if(CB.photos.length<6)CB.photos.push(cv.toDataURL('image/jpeg',.72));if(--left===0)$('pstrip').innerHTML=photoStrip()};im.onerror=function(){if(--left===0)$('pstrip').innerHTML=photoStrip()};im.src=rd.result};rd.readAsDataURL(f)});inp.value=''}
 function saveCar(f){var co=cabCo();if(!co)return false;var e=f.elements,num=function(n,d){var v=parseInt(e[n].value,10);return isNaN(v)?d:v};
  var d={wm:1,color:e.color.value,brand:e.brand.value,model:clean2(e.model.value),year:num('year',2020),cls:e.cls.value,tr:e.tr.value,fuel:e.fuel.value,seats:num('seats',5),eng:clean2(e.eng.value),hp:Math.max(0,parseInt(e.hp.value,10)||0)||'',price:num('price',0),dep:num('dep',0),age:num('age',21),exp:num('exp',0),km:num('km',0),del:e.del.value==='1',photos:CB.photos.slice()};
+ var miss=carMiss(f);if(miss.length){toast(t('f.miss'));miss[0].scrollIntoView({block:'center',behavior:'smooth'});return false}
  if(!d.model||!d.price){CB.msg=t('f.req');renderCab();return false}
  var c;if(CB.form==='new'){c={id:Date.now(),co:co.id,status:'pending',busy:false,created:Date.now()};DB.cars.push(c)}else{c=DB.cars.filter(function(x){return x.id===CB.form})[0];if(c.status==='rejected')c.status='pending'}
  for(var k in d)c[k]=d[k];
