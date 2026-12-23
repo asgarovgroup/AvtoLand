@@ -938,6 +938,10 @@ html,body{overscroll-behavior-x:none}
 .bkp{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line2);padding-top:12px;margin-top:12px}
 .bkit{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}.bkit button{border:0;background:none;color:#EF4444;font-size:22px;line-height:1;cursor:pointer}
 .inp.miss{border-color:#EF4444!important;box-shadow:0 0 0 1px #EF4444}
+.cgo{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font-family:inherit;font-size:14.5px;cursor:pointer;text-align:left}
+.cgo small{flex:1;text-align:right;color:var(--mute);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cgo svg{flex:none;color:var(--mute)}
+.sh-body.csub>*:not(#colorSec){display:none!important}
+.cback{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;padding:4px 0 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1076,14 +1080,14 @@ html,body{overscroll-behavior-x:none}
 <div class="two"><label class="cap"><span data-i="min"></span><input class="inp" id="pmin" type="number" inputmode="numeric" placeholder="0" oninput="S.pmin=this.value;updCount()"></label><label class="cap"><span data-i="max"></span><input class="inp" id="pmax" type="number" inputmode="numeric" placeholder="—" oninput="S.pmax=this.value;updCount()"></label></div>
 <div class="pick" style="margin-top:10px" id="pquick"></div></div>
 <div><div class="lbl" data-i="class"></div><div class="pick" id="classPick"></div></div>
-<div><div class="lbl" data-i="trans"></div><div class="pick" id="transPick"></div></div><div><div class="lbl" data-i="color"></div><div class="pick cpk" id="colorPick"></div></div>
+<div><div class="lbl" data-i="trans"></div><div class="pick" id="transPick"></div></div><div id="colorSec"><div id="colorPick"></div></div>
 </div>
 <div class="sh-foot"><button class="btn-main" onclick="applyAll()" id="fApply"></button></div>
 </div>
 
-<script src="i18n.js?v=157"></script>
-<script src="app.js?v=157"></script>
-<script src="admin.js?v=157"></script>
-<script src="company.js?v=157"></script>
+<script src="i18n.js?v=158"></script>
+<script src="app.js?v=158"></script>
+<script src="admin.js?v=158"></script>
+<script src="company.js?v=158"></script>
 </body>
 </html>
