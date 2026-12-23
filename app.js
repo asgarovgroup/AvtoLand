@@ -109,10 +109,12 @@ function selfSlides(){var ar='<svg width="14" height="14" viewBox="0 0 24 24" fi
  var cards=[[0,12,-8,0],[62,-6,0,1],[124,14,8,2]].map(function(c){return '<div class="mc" style="--x:'+c[0]+'px;--y:'+c[1]+'px;--r:'+c[2]+'deg;animation-delay:-'+(c[3]*1.3)+'s"><i></i><b></b><s></s></div>'}).join('');
  return ['<a class="banner cob" href="#/menyu/qeydiyyat"><div class="cards">'+cards+'</div><div class="tx"><span class="ey" data-i="cob.ey"></span><h3><span data-i="cob.h1"></span><br><em data-i="cob.h2"></em></h3><p data-i="cob.p"></p><span class="bt"><span data-i="cob.b"></span>'+ar+'</span></div></a>','<div class="banner cob b2"><img class="b2img" src="ban2.jpg?v=1" alt="" decoding="async"><i class="b2sh"></i><div class="b2tx" data-ih="b2.t"></div></div>']}
 function renderAds(){var sl=ADS.length?ADS.map(function(a){return '<a class="banner adimg" href="'+a.href+'" target="_blank" rel="noopener"><img src="'+a.img+'" alt=""><span class="adlbl" data-i="ad.tag"></span></a>'}):['<a class="banner" href="#/menyu/reklam"><span class="adlbl" data-i="ad.tag"></span><h2 data-ih="ad.h"></h2><span class="btn-dark" data-i="ad.btn"></span></a>'];if(!ADS.length)sl=selfSlides();else sl=selfSlides().concat(sl);
- $('adtrack').innerHTML=sl.join('');$('addots').innerHTML=sl.length>1?sl.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join(''):'';
- clearInterval(adTimer);if(sl.length>1){adTimer=setInterval(function(){if(adHold||!$('v-home').classList.contains('on'))return;var tr=$('adtrack'),n=tr.children.length;adIdx=(Math.round(tr.scrollLeft/tr.clientWidth)+1)%n;tr.scrollTo({left:adIdx*tr.clientWidth,behavior:'smooth'})},5000);
+ $('adtrack').innerHTML=sl.join('')+(sl.length>1?sl[0]:'');$('addots').innerHTML=sl.length>1?sl.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join(''):'';
+ clearInterval(adTimer);if(sl.length>1){adTimer=setInterval(function(){if(adHold||!$('v-home').classList.contains('on'))return;var tr=$('adtrack');adWrap();adIdx=Math.round(tr.scrollLeft/tr.clientWidth)+1;tr.scrollTo({left:adIdx*tr.clientWidth,behavior:'smooth'})},5000);
   var tr=$('adtrack');tr.addEventListener('touchstart',function(){adHold=true},{passive:true});tr.addEventListener('touchend',function(){setTimeout(function(){adHold=false},3000)},{passive:true})}}
-function adSync(){var tr=$('adtrack'),i=Math.round(tr.scrollLeft/tr.clientWidth);document.querySelectorAll('#addots i').forEach(function(d,k){d.classList.toggle('on',k===i)})}
+var adEnd=null;
+function adWrap(){var tr=$('adtrack'),n=tr.children.length-1;if(n>1&&tr.clientWidth&&tr.scrollLeft>=n*tr.clientWidth-2)tr.scrollTo({left:0,behavior:'instant'})}
+function adSync(){var tr=$('adtrack'),n=tr.children.length,i=Math.round(tr.scrollLeft/tr.clientWidth);if(n>1)i%=n-1;clearTimeout(adEnd);adEnd=setTimeout(function(){if(!adHold)adWrap()},140);document.querySelectorAll('#addots i').forEach(function(d,k){d.classList.toggle('on',k===i)})}
 
 /* ---------- KATALOQ ---------- */
 function filtered(st){st=st||S;var r=CARS.filter(function(c){
